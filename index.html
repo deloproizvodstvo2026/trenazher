@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тренажёр делопроизводителя</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #eef2f7; padding: 20px; min-height: 100vh; }
+  .container { max-width: 1100px; margin: 0 auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+  
+  header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 25px 30px; }
+  header h1 { font-size: 26px; margin-bottom: 5px; }
+  header p { opacity: 0.9; font-size: 14px; }
+  
+  .menu { display: flex; gap: 8px; padding: 15px; background: #f8fafc; border-bottom: 2px solid #e2e8f0; flex-wrap: wrap; }
+  .menu button { padding: 10px 18px; background: white; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 14px; transition: all 0.2s; }
+  .menu button:hover { background: #eff6ff; border-color: #3b82f6; }
+  .menu button.active { background: #1e3a8a; color: white; border-color: #1e3a8a; font-weight: bold; }
+  
+  .content { padding: 30px; min-height: 500px; }
+  
+  .timer { background: #1e3a8a; color: white; padding: 10px 20px; border-radius: 6px; display: inline-block; margin-bottom: 20px; font-weight: bold; font-size: 16px; }
+  .timer.warning { background: #dc2626; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+  
+  .case h2 { color: #1e3a8a; margin-bottom: 15px; font-size: 22px; }
+  .source { background: #fef3c7; padding: 18px; border-left: 4px solid #f59e0b; margin-bottom: 25px; border-radius: 4px; line-height: 1.6; }
+  .source strong { color: #92400e; }
+  
+  .step { background: #f9fafb; padding: 18px; margin-bottom: 12px; border-radius: 8px; border: 2px solid #e5e7eb; transition: all 0.3s; }
+  .step.correct { border-color: #10b981; background: #d1fae5; }
+  .step.wrong { border-color: #ef4444; background: #fee2e2; }
+  .step p { font-weight: 600; margin-bottom: 12px; color: #1f2937; }
+  
+  .step label { display: block; padding: 10px 12px; cursor: pointer; border-radius: 4px; margin-bottom: 4px; transition: background 0.2s; }
+  .step label:hover { background: #e0e7ff; }
+  .step label input { margin-right: 10px; }
+  
+  .feedback { margin-top: 12px; padding: 12px; border-radius: 4px; font-size: 14px; display: none; line-height: 1.5; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+  .feedback.err { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+  
+  .check-btn { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 14px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; margin-top: 25px; transition: transform 0.2s; }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+  
+  .reset-btn { background: #6b7280; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; margin-left: 10px; }
+  .reset-btn:hover { background: #4b5563; }
+  
+  .result { margin-top: 25px; padding: 25px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 8px; display: none; border: 2px solid #3b82f6; }
+  .result.show { display: block; }
+  .result h3 { color: #1e3a8a; margin-bottom: 10px; font-size: 20px; }
+  .result .score { font-size: 32px; font-weight: bold; color: #10b981; margin: 10px 0; }
+  .result .score.low { color: #ef4444; }
+  .result .score.mid { color: #f59e0b; }
+  .result ul { margin-top: 15px; padding-left: 20px; }
+  .result li { margin-bottom: 8px; line-height: 1.5; }
+  
+  .footer { text-align: center; padding: 20px; background: #f8fafc; color: #64748b; font-size: 13px; border-top: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎮 Тренажёр делопроизводителя</h1>
+    <p>Интерактивные кейсы по ГОСТ Р 7.0.97-2016 и методическим рекомендациям ВНИИДАД</p>
+  </header>
+  
+  <div class="menu" id="menu"></div>
+  
+  <div class="content" id="content"></div>
+  
+  <div class="footer">
+    © 2026 Тренажёр делопроизводителя | Основано на ГОСТ Р 7.0.97-2016
+  </div>
+</div>
+
+<script>
+// ============================================
+// ВСЕ 7 КЕЙСОВ — МЕНЯЙ ТЕКСТ ЗДЕСЬ
+// ============================================
+const cases = [
+  {
+    title: "Кейс 1: Регистрация входящего письма",
+    source: "В канцелярию администрации муниципального района поступило письмо от регионального министерства с пометкой «Срочно». В тексте: требование в 3-дневный срок представить информацию о ходе реализации программы. Письмо адресовано главе администрации, доставлено на бумажном носителе утром в понедельник.",
+    timeLimit: 300,
+    steps: [
+      {
+        question: "Что вы делаете в первую очередь с поступившим письмом?",
+        options: [
+          { text: "Вскрываю конверт, проверяю комплектность (письмо + приложения)", correct: true, feedback: "✅ Верно! По методическим рекомендациям ВНИИДАД сначала проверяется комплектность документа." },
+          { text: "Сразу регистрирую в журнале входящих", correct: false, feedback: "❌ Ошибка! Сначала нужно вскрыть конверт и проверить комплектность — это обязательный первый шаг." },
+          { text: "Передаю руководителю без вскрытия", correct: false, feedback: "❌ Ошибка! Канцелярия обязана проверить комплектность перед передачей руководителю." }
+        ]
+      },
+      {
+        question: "Где и как проставляется отметка о поступлении?",
+        options: [
+          { text: "На первом листе в правом нижнем углу с датой поступления", correct: true, feedback: "✅ Верно! Отметка о поступлении проставляется на первом листе в правом нижнем углу." },
+          { text: "На конверте, в котором пришло письмо", correct: false, feedback: "❌ Ошибка! Отметка ставится на самом документе, а не на конверте." },
+          { text: "На последнем листе документа", correct: false, feedback: "❌ Ошибка! Отметка о поступлении ставится на первом листе." }
+        ]
+      },
+      {
+        question: "Когда нужно зарегистрировать документ?",
+        options: [
+          { text: "В день поступления или на следующий рабочий день", correct: true, feedback: "✅ Верно! Регистрация однократная, в день поступления или на следующий рабочий день." },
+          { text: "В течение 3 рабочих дней", correct: false, feedback: "❌ Ошибка! 3 дня — это срок исполнения, а регистрация должна быть в день поступления или на следующий день." },
+          { text: "После наложения резолюции руководителем", correct: false, feedback: "❌ Ошибка! Регистрация происходит ДО резолюции руководителя." }
+        ]
+      },
+      {
+        question: "Нужно ли сканировать бумажный оригинал?",
+        options: [
+          { text: "Да, обязательно приложить электронную копию к карточке в СЭД", correct: true, feedback: "✅ Верно! Электронная копия бумажного оригинала обязательна в современной СЭД." },
+          { text: "Нет, работаем только с бумагой", correct: false, feedback: "❌ Ошибка! В СЭД обязательно должна быть электронная копия бумажного документа." },
+          { text: "Только если документ срочный", correct: false, feedback: "❌ Ошибка! Сканирование обязательно для ВСЕХ бумажных документов, независимо от срочности." }
+        ]
+      },
+      {
+        question: "Что делать с пометкой «Срочно»?",
+        options: [
+          { text: "Учесть при регистрации и передать руководителю вне очереди", correct: true, feedback: "✅ Верно! Пометка о срочности учитывается при регистрации и влияет на порядок рассмотрения." },
+          { text: "Проигнорировать, это просто пометка отправителя", correct: false, feedback: "❌ Ошибка! Пометка «Срочно» обязательна к учёту — это влияет на сроки исполнения." },
+          { text: "Передать сразу исполнителю, минуя руководителя", correct: false, feedback: "❌ Ошибка! Даже срочные документы проходят через руководителя для резолюции." }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Кейс 2: Резолюция и контроль",
+    source: "Глава администрации рассмотрел входящее письмо из Кейса 1. Требуется оформить резолюцию: поручить начальнику отдела экономического развития подготовить ответ в установленный срок. Документ должен быть поставлен на контроль.",
+    timeLimit: 240,
+    steps: [
+      {
+        question: "Где размещается резолюция руководителя?",
+        options: [
+          { text: "В верхней части первого листа на свободном от текста месте", correct: true, feedback: "✅ Верно! Резолюция размещается сверху на свободном поле или на отдельном бланке-фишке." },
+          { text: "Внизу документа под текстом", correct: false, feedback: "❌ Ошибка! Резолюция всегда размещается в верхней части документа." },
+          { text: "На оборотной стороне документа", correct: false, feedback: "❌ Ошибка! Резолюция — на лицевой стороне первого листа или на бланке-фишке." }
+        ]
+      },
+      {
+        question: "Какие элементы ОБЯЗАТЕЛЬНО должны быть в резолюции?",
+        options: [
+          { text: "Фамилия исполнителя, содержание поручения, срок, подпись, дата", correct: true, feedback: "✅ Верно! Все 5 элементов обязательны: исполнитель, поручение, срок, подпись руководителя, дата." },
+          { text: "Только фамилия исполнителя и срок", correct: false, feedback: "❌ Ошибка! Не хватает содержания поручения, подписи и даты — это обязательные элементы." },
+          { text: "Текст поручения и подпись", correct: false, feedback: "❌ Ошибка! Не хватает исполнителя, срока и даты — без них резолюция неполная." }
+        ]
+      },
+      {
+        question: "Как исчисляется срок исполнения?",
+        options: [
+          { text: "В календарных днях со дня, следующего за днём регистрации документа", correct: true, feedback: "✅ Верно! По умолчанию — календарные дни, начиная со следующего дня после регистрации." },
+          { text: "В рабочих днях со дня регистрации", correct: false, feedback: "❌ Ошибка! По умолчанию сроки исчисляются в календарных днях, а не рабочих." },
+          { text: "Со дня поступления документа в канцелярию", correct: false, feedback: "❌ Ошибка! Срок исчисляется со дня, следующего за днём регистрации, а не поступления." }
+        ]
+      },
+      {
+        question: "Как оформляется постановка на контроль?",
+        options: [
+          { text: "Штамп «К» или «Контроль» в правом верхнем углу + срок исполнения", correct: true, feedback: "✅ Верно! Отметка о контроле — штамп «К» и срок в правом верхнем углу + запись в СЭД." },
+          { text: "Только устная договорённость с исполнителем", correct: false, feedback: "❌ Ошибка! Контроль должен быть оформлен документально — штампом и записью в СЭД." },
+          { text: "Достаточно пометки в резолюции", correct: false, feedback: "❌ Ошибка! Нужна отдельная отметка о контроле — штамп на документе и запись в СЭД." }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Кейс 3: Исходящее письмо-ответ",
+    source: "Исполнитель (отдел экономического развития) подготовил проект ответа на письмо министерства. Необходимо оформить исходящее письмо на бланке администрации, проверить реквизиты и отправить адресату.",
+    timeLimit: 300,
+    steps: [
+      {
+        question: "Какой бланк выбрать для письма от имени главы администрации?",
+        options: [
+          { text: "Бланк органа власти (администрации)", correct: true, feedback: "✅ Верно! Если письмо подписывает руководитель органа — используется бланк органа." },
+          { text: "Бланк структурного подразделения (отдела)", correct: false, feedback: "❌ Ошибка! Бланк подразделения — только для писем от имени подразделения. Здесь — бланк органа." },
+          { text: "Любой бланк, какой есть под рукой", correct: false, feedback: "❌ Ошибка! Бланк должен соответствовать уровню подписанта — это требование ГОСТа." }
+        ]
+      },
+      {
+        question: "Какие реквизиты ОБЯЗАТЕЛЬНЫ по ГОСТ Р 7.0.97-2016?",
+        options: [
+          { text: "Наименование организации, дата, номер, адресат, заголовок, текст, подпись, исполнитель", correct: true, feedback: "✅ Верно! Все перечисленные реквизиты обязательны для письма по ГОСТу." },
+          { text: "Только дата, текст и подпись", correct: false, feedback: "❌ Ошибка! Не хватает адресата, номера, заголовка и исполнителя — это обязательные реквизиты." },
+          { text: "Адресат, текст и исходящий номер", correct: false, feedback: "❌ Ошибка! Не хватает наименования организации, даты, заголовка, подписи и исполнителя." }
+        ]
+      },
+      {
+        question: "Что обязательно должно быть в письме-ответе?",
+        options: [
+          { text: "Ссылка на регистрационный номер и дату входящего документа", correct: true, feedback: "✅ Верно! В ответе обязательно указывается ссылка на входящий документ — это требование деловой практики." },
+          { text: "Только текст ответа без ссылок", correct: false, feedback: "❌ Ошибка! Ссылка на входящий документ обязательна — иначе адресат не поймёт, на что ответ." },
+          { text: "Копия входящего письма", correct: false, feedback: "❌ Ошибка! Копия не нужна, нужна только ссылка на номер и дату входящего." }
+        ]
+      },
+      {
+        question: "Когда регистрируется исходящий документ?",
+        options: [
+          { text: "В день подписания руководителем", correct: true, feedback: "✅ Верно! Исходящий документ регистрируется в день подписания или отправления." },
+          { text: "До подписания, сразу после подготовки", correct: false, feedback: "❌ Ошибка! Регистрация — после подписания, иначе номер присваивается неподписанному документу." },
+          { text: "Через 3 дня после отправления", correct: false, feedback: "❌ Ошибка! Регистрация должна быть в день подписания/отправления, не позже." }
+        ]
+      },
+      {
+        question: "Как связать исходящий документ с входящим в СЭД?",
+        options: [
+          { text: "Создать связку «ответ на» между документами", correct: true, feedback: "✅ Верно! В СЭД обязательно создаётся связка между входящим и исходящим документами." },
+          { text: "Ничего не делать, они и так связаны по номеру", correct: false, feedback: "❌ Ошибка! В СЭД нужно явно создать связку — иначе документы не связаны в системе." },
+          { text: "Указать номер входящего только в тексте письма", correct: false, feedback: "❌ Ошибка! Связка должна быть и в тексте, и в СЭД — для отслеживания переписки." }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Кейс 4: Приказ по личному составу",
+    source: "Отдел кадров подготовил проект приказа о приёме нового сотрудника на должность специалиста 1 разряда. Приказ подписан руководителем. Требуется зарегистрировать его и подшить в дело.",
+    timeLimit: 240,
+    steps: [
+      {
+        question: "На каком бланке оформляется приказ по личному составу?",
+        options: [
+          { text: "На специальном бланке для приказов по личному составу (или общем с указанием вида)", correct: true, feedback: "✅ Верно! Для кадровых приказов — отдельный бланк или общий с указанием вида документа." },
+          { text: "На любом бланке организации", correct: false, feedback: "❌ Ошибка! Приказы по личному составу требуют специального бланка или указания вида." },
+          { text: "На бланке письма", correct: false, feedback: "❌ Ошибка! Бланк письма — для писем. Приказы оформляются на бланке приказа." }
+        ]
+      },
+      {
+        question: "Как нумеруются приказы по личному составу?",
+        options: [
+          { text: "Отдельно от приказов по основной деятельности, часто с индексом «л/с»", correct: true, feedback: "✅ Верно! Кадровые приказы имеют отдельную нумерацию, часто с индексом «л/с»." },
+          { text: "В общем журнале с приказами по основной деятельности", correct: false, feedback: "❌ Ошибка! Приказы по личному составу нумеруются ОТДЕЛЬНО — это требование делопроизводства." },
+          { text: "По алфавиту фамилий сотрудников", correct: false, feedback: "❌ Ошибка! Нумерация — хронологическая, по порядку издания, а не по алфавиту." }
+        ]
+      },
+      {
+        question: "Когда регистрируется приказ?",
+        options: [
+          { text: "В день подписания руководителем", correct: true, feedback: "✅ Верно! Приказ регистрируется в день подписания — это обязательное требование." },
+          { text: "В течение 3 дней после подписания", correct: false, feedback: "❌ Ошибка! Регистрация — в день подписания, задержка недопустима." },
+          { text: "После ознакомления сотрудника под роспись", correct: false, feedback: "❌ Ошибка! Регистрация — в день подписания, ознакомление происходит позже." }
+        ]
+      },
+      {
+        question: "Куда подшивается приказ после регистрации?",
+        options: [
+          { text: "В дело по номенклатуре дел «Приказы по личному составу»", correct: true, feedback: "✅ Верно! Приказ подшивается в дело согласно номенклатуре дел — для кадровых приказов это отдельное дело." },
+          { text: "В любое свободное дело", correct: false, feedback: "❌ Ошибка! Подшивка — строго по номенклатуре дел, а не в любое свободное дело." },
+          { text: "Оставляется в отделе кадров без подшивки", correct: false, feedback: "❌ Ошибка! Все приказы должны быть подшиты в дело согласно номенклатуре." }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Кейс 5: Обращение гражданина",
+    source: "В администрацию поступило письменное обращение гражданина с жалобой на некачественный ремонт дороги. Обращение адресовано главе, доставлено почтой. Содержит вопросы, относящиеся к компетенции органа.",
+    timeLimit: 300,
+    steps: [
+      {
+        question: "В какой срок нужно зарегистрировать обращение?",
+        options: [
+          { text: "В течение 3 дней с момента поступления", correct: true, feedback: "✅ Верно! По ФЗ-59 обращение регистрируется в течение 3 дней с момента поступления." },
+          { text: "В день поступления", correct: false, feedback: "❌ Ошибка! Срок регистрации — 3 дня с момента поступления, не обязательно в день поступления." },
+          { text: "В течение 7 дней", correct: false, feedback: "❌ Ошибка! 7 дней — это срок перенаправления в другой орган, а регистрация — 3 дня." }
+        ]
+      },
+      {
+        question: "Какие данные обязательны в карточке обращения?",
+        options: [
+          { text: "ФИО, адрес, категория вопроса, краткое содержание", correct: true, feedback: "✅ Верно! Все перечисленные данные обязательны для регистрации обращения." },
+          { text: "Только ФИО и текст обращения", correct: false, feedback: "❌ Ошибка! Не хватает адреса и категории вопроса — это обязательные поля." },
+          { text: "Только краткое содержание", correct: false, feedback: "❌ Ошибка! Обязательно указание ФИО, адреса и категории — без них обращение некорректно." }
+        ]
+      },
+      {
+        question: "Какой срок рассмотрения обращения?",
+        options: [
+          { text: "30 дней со дня регистрации", correct: true, feedback: "✅ Верно! По ФЗ-59 срок рассмотрения — 30 дней со дня регистрации обращения." },
+          { text: "30 дней со дня поступления", correct: false, feedback: "❌ Ошибка! Срок исчисляется со дня РЕГИСТРАЦИИ, а не поступления." },
+          { text: "15 дней со дня регистрации", correct: false, feedback: "❌ Ошибка! Стандартный срок — 30 дней, 15 дней — только для обращений, не требующих дополнительной проверки." }
+        ]
+      },
+      {
+        question: "Как направить ответ гражданину?",
+        options: [
+          { text: "По почтовому адресу, указанному в обращении (если гражданин просил письменный ответ)", correct: true, feedback: "✅ Верно! Ответ направляется по адресу, указанному в обращении, в той форме, которую просил гражданин." },
+          { text: "По электронной почте, даже если гражданин просил письмо", correct: false, feedback: "❌ Ошибка! Если гражданин просил письменный ответ по почте — нужно направить по почте, а не по email." },
+          { text: "Передать через курьера лично в руки", correct: false, feedback: "❌ Ошибка! Ответ направляется по почте или через СЭД — курьерская доставка не предусмотрена." }
+        ]
+      },
+      {
+        question: "Что делать после направления ответа?",
+        options: [
+          { text: "Закрыть обращение в СЭД с указанием результата рассмотрения", correct: true, feedback: "✅ Верно! Обращение закрывается в СЭД с указанием результата — это обязательный финальный шаг." },
+          { text: "Оставить обращение открытым для возможных уточнений", correct: false, feedback: "❌ Ошибка! После ответа обращение закрывается — иначе оно «висит» как неисполненное." },
+          { text: "Удалить обращение из СЭД", correct: false, feedback: "❌ Ошибка! Обращения не удаляются — они закрываются с указанием результата для истории." }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Кейс 6: Формирование дел",
+    source: "Закончился календарный год. Секретарю необходимо сформировать исполненные документы в дела согласно номенклатуре дел, провести первичный отбор документов с истёкшими сроками хранения для последующей экспертизы ценности.",
+    timeLimit: 300,
+    steps: [
+      {
+        question: "Что делать в первую очередь при формировании дел?",
+        options: [
+          { text: "Проверить, что все исполненные документы подшиты в дела согласно номенклатуре", correct: true, feedback: "✅ Верно! Сначала проверяется полнота подшивки согласно номенклатуре дел." },
+          { text: "Сразу уничтожить документы с истёкшими сроками", correct: false, feedback: "❌ Ошибка! Уничтожение — после экспертизы ценности и утверждения акта ЭПК, не раньше." },
+          { text: "Передать все документы в архив", correct: false, feedback: "❌ Ошибка! Сначала формируется дело по номенклатуре, потом — передача в архив." }
+        ]
+      },
+      {
+        question: "Как систематизировать документы внутри дела?",
+        options: [
+          { text: "По хронологии, по номерам или по алфавиту — в зависимости от вида дела", correct: true, feedback: "✅ Верно! Систематизация зависит от вида дела — это определяется номенклатурой." },
+          { text: "В произвольном порядке, как попали", correct: false, feedback: "❌ Ошибка! Документы систематизируются по определённому принципу, а не вперемешку." },
+          { text: "Только по алфавиту для всех дел", correct: false, feedback: "❌ Ошибка! Алфавит — не единственный принцип. Для многих дел важна хронология или нумерация." }
+        ]
+      },
+      {
+        question: "Где хранятся документы с временными сроками хранения (до 10 лет)?",
+        options: [
+          { text: "В структурных подразделениях, по истечении сроков — к уничтожению", correct: true, feedback: "✅ Верно! Документы с временными сроками хранятся в подразделениях, потом — к уничтожению." },
+          { text: "Сразу передаются в государственный архив", correct: false, feedback: "❌ Ошибка! В госархив передаются только документы постоянного хранения (более 10 лет)." },
+          { text: "Хранятся в канцелярии бессрочно", correct: false, feedback: "❌ Ошибка! Документы с временными сроками подлежат уничтожению после истечения срока." }
+        ]
+      },
+      {
+        question: "Что нужно для уничтожения документов?",
+        options: [
+          { text: "Акт о выделении к уничтожению, утверждённый ЭПК", correct: true, feedback: "✅ Верно! Уничтожение — только после утверждения акта экспертно-проверочной комиссией." },
+          { text: "Решение руководителя без акта", correct: false, feedback: "❌ Ошибка! Уничтожение требует акта ЭПК — решение руководителя недостаточно." },
+          { text: "Просто выбросить после истечения срока хранения", correct: false, feedback: "❌ Ошибка! Уничтожение — по установленному порядку с актом ЭПК, не просто выброс." }
+        ]
+      }
+    ]
+  },
+  {
+    title: "Кейс 7: Электронный документ с ЭП",
+    source: "В СЭД администрации по каналу МЭДО поступил электронный документ от другого органа власти — информационное письмо, подписанное усиленной квалифицированной электронной подписью (УКЭП). Требуется принять документ, проверить подпись и зарегистрировать его.",
+    timeLimit: 240,
+    steps: [
+      {
+        question: "Что нужно проверить в первую очередь?",
+        options: [
+          { text: "Статус электронной подписи (валидность, срок действия, отсутствие отзыва)", correct: true, feedback: "✅ Верно! Сначала проверяется статус ЭП — это основа юридической значимости документа." },
+          { text: "Содержание документа", correct: false, feedback: "❌ Ошибка! Сначала проверяется подпись — без валидной ЭП документ не имеет юридической силы." },
+          { text: "Распечатать документ для ознакомления", correct: false, feedback: "❌ Ошибка! Электронный документ работает в электронном виде, печать — только при необходимости." }
+        ]
+      },
+      {
+        question: "Какие реквизиты обязательны для электронного документа?",
+        options: [
+          { text: "Дата, исходящий номер, подпись и расшифровка подписи", correct: true, feedback: "✅ Верно! Все перечисленные реквизиты обязательны для электронного документа." },
+          { text: "Только текст документа", correct: false, feedback: "❌ Ошибка! Без даты, номера и подписи документ не имеет юридической силы." },
+          { text: "Только подпись отправителя", correct: false, feedback: "❌ Ошибка! Не хватает даты и исходящего номера — это обязательные реквизиты." }
+        ]
+      },
+      {
+        question: "Что делать, если подпись валидна и реквизиты в порядке?",
+        options: [
+          { text: "Зарегистрировать документ в СЭД, присвоив входящий номер", correct: true, feedback: "✅ Верно! При валидной подписи и полных реквизитах — регистрация в СЭД с присвоением номера." },
+          { text: "Распечатать и зарегистрировать как бумажный", correct: false, feedback: "❌ Ошибка! Электронный документ регистрируется в электронном виде, печать не нужна." },
+          { text: "Отправить обратно отправителю для подтверждения", correct: false, feedback: "❌ Ошибка! Если подпись валидна — документ принимается, подтверждение не требуется." }
+        ]
+      },
+      {
+        question: "Что делать, если подпись недействительна?",
+        options: [
+          { text: "Сформировать уведомление об отказе в регистрации с указанием причины", correct: true, feedback: "✅ Верно! При недействительной подписи — отказ в регистрации с указанием конкретной причины." },
+          { text: "Всё равно зарегистрировать документ", correct: false, feedback: "❌ Ошибка! Документ с недействительной подписью не имеет юридической силы — регистрация невозможна." },
+          { text: "Проигнорировать проблему с подписью", correct: false, feedback: "❌ Ошибка! Недействительная подпись — основание для отказа в регистрации, игнорировать нельзя." }
+        ]
+      }
+    ]
+  }
+];
+
+// ============================================
+// ЛОГИКА ТРЕНАЖЁРА (НЕ МЕНЯЙ)
+// ============================================
+const menu = document.getElementById('menu');
+cases.forEach((c, i) => {
+  const btn = document.createElement('button');
+  btn.textContent = c.title;
+  btn.onclick = () => showCase(i);
+  menu.appendChild(btn);
+});
+
+let currentTimer = null;
+let timeLeft = 0;
+
+function showCase(index) {
+  document.querySelectorAll('.menu button').forEach((b, i) => {
+    b.classList.toggle('active', i === index);
+  });
+  
+  const c = cases[index];
+  const content = document.getElementById('content');
+  
+  timeLeft = c.timeLimit;
+  clearInterval(currentTimer);
+  
+  let html = `
+    <div class="timer" id="timer">⏱ Осталось: ${formatTime(timeLeft)}</div>
+    <div class="case active">
+      <h2>${c.title}</h2>
+      <div class="source"><strong>📋 Исходные данные:</strong><br>${c.source}</div>
+  `;
+  
+  c.steps.forEach((step, si) => {
+    html += `<div class="step" id="step-${si}"><p>Шаг ${si+1}. ${step.question}</p>`;
+    step.options.forEach((opt, oi) => {
+      html += `<label><input type="radio" name="step-${si}" value="${oi}"> ${opt.text}</label>`;
+    });
+    html += `<div class="feedback" id="fb-${si}"></div></div>`;
+  });
+  
+  html += `<button class="check-btn" onclick="checkAnswers(${index})">✔ Проверить мои ответы</button>`;
+  html += `<button class="reset-btn" onclick="showCase(${index})">🔄 Начать заново</button>`;
+  html += `<div class="result" id="result"></div>`;
+  html += `</div>`;
+  
+  content.innerHTML = html;
+  
+  currentTimer = setInterval(() => {
+    timeLeft--;
+    const timerEl = document.getElementById('timer');
+    timerEl.textContent = `⏱ Осталось: ${formatTime(timeLeft)}`;
+    if (timeLeft <= 30) timerEl.classList.add('warning');
+    if (timeLeft <= 0) {
+      clearInterval(currentTimer);
+      checkAnswers(index, true);
+    }
+  }, 1000);
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+
+function checkAnswers(caseIndex, timeout = false) {
+  clearInterval(currentTimer);
+  const c = cases[caseIndex];
+  let score = 0;
+  let errors = [];
+  
+  c.steps.forEach((step, si) => {
+    const selected = document.querySelector(`input[name="step-${si}"]:checked`);
+    const stepEl = document.getElementById(`step-${si}`);
+    const fb = document.getElementById(`fb-${si}`);
+    
+    if (!selected) {
+      stepEl.classList.add('wrong');
+      fb.className = 'feedback show err';
+      fb.textContent = '⚠ Вы не выбрали ответ на этот шаг';
+      errors.push(`Шаг ${si+1}: пропущен`);
+      return;
+    }
+    
+    const opt = step.options[parseInt(selected.value)];
+    if (opt.correct) {
+      stepEl.classList.add('correct');
+      fb.className = 'feedback show ok';
+      fb.textContent = opt.feedback;
+      score++;
+    } else {
+      stepEl.classList.add('wrong');
+      fb.className = 'feedback show err';
+      fb.textContent = opt.feedback;
+      errors.push(`Шаг ${si+1}: ${opt.feedback}`);
+    }
+  });
+  
+  const result = document.getElementById('result');
+  const percent = Math.round(score / c.steps.length * 100);
+  let timePenalty = timeout ? '<br><span style="color:#dc2626;">⏰ Время вышло — штраф 20%</span>' : '';
+  const finalScore = timeout ? Math.round(percent * 0.8) : percent;
+  
+  let scoreClass = 'score';
+  if (finalScore < 50) scoreClass += ' low';
+  else if (finalScore < 80) scoreClass += ' mid';
+  
+  result.className = 'result show';
+  result.innerHTML = `
+    <h3>📊 Результат кейса</h3>
+    <div class="${scoreClass}">${finalScore}%</div>
+    <p>Правильных ответов: <strong>${score} из ${c.steps.length}</strong>${timePenalty}</p>
+    ${errors.length > 0 ? `
+      <h4 style="margin-top:20px; color:#991b1b;">📚 Библиотека ошибок:</h4>
+      <ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>
+    ` : '<p style="color:#065f46; margin-top:15px; font-size:16px;">🎉 Отличная работа! Ошибок нет!</p>'}
+  `;
+  
+  document.querySelector('.check-btn').style.display = 'none';
+}
+
+showCase(0);
+</script>
+</body>
+</html>
