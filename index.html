@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Тренажёр делопроизводителя PRO 3.0</title>
+<!-- Библиотека для PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px}
@@ -24,7 +26,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .content{padding:30px;min-height:500px}
 .timer{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;padding:12px 24px;border-radius:10px;display:inline-block;margin-bottom:20px;font-weight:bold;font-size:16px;box-shadow:0 4px 12px rgba(30,58,138,0.3)}
 .timer.warning{background:linear-gradient(135deg,#dc2626,#ef4444);animation:pulse 1s infinite}
-.session-timer{background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:8px;font-size:14px;margin-left:15px}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .case h2{color:#1e3a8a;margin-bottom:15px;font-size:24px}
 .source{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:20px;border-left:5px solid #f59e0b;margin-bottom:25px;border-radius:8px;line-height:1.6}
@@ -73,12 +74,11 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .task-type-badge{display:inline-block;background:#3b82f6;color:white;padding:3px 9px;border-radius:12px;font-size:11px;margin-left:8px;font-weight:normal;vertical-align:middle}
 .footer{text-align:center;padding:20px;background:#f8fafc;color:#64748b;font-size:13px;border-top:1px solid #e2e8f0}
 .gost-note{background:#e0f2fe;border-left:4px solid #0284c7;padding:10px 14px;border-radius:4px;font-size:12px;margin-bottom:20px;color:#0c4a6e}
-.case-time{background:#f3f4f6;padding:6px 12px;border-radius:6px;font-size:13px;margin-left:10px;color:#4b5563}
 .start-form{max-width:500px;margin:40px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
 .start-form h2{color:#1e3a8a;margin-bottom:20px;text-align:center}
 .start-form label{display:block;margin-bottom:6px;font-weight:600;color:#374151}
-.start-form input,.start-form select{width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:6px;margin-bottom:15px;font-size:14px}
-.start-form input:focus,.start-form select:focus{outline:none;border-color:#3b82f6}
+.start-form input{width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:6px;margin-bottom:15px;font-size:14px}
+.start-form input:focus{outline:none;border-color:#3b82f6}
 .start-btn{width:100%;background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
 .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,185,129,0.4)}
 .final-report{padding:30px}
@@ -97,17 +97,21 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .report-table .grade-satisfactory{color:#d97706}
 .report-table .grade-fail{color:#dc2626}
 .export-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;justify-content:center}
-.export-btn{padding:12px 24px;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold;transition:all 0.3s}
-.export-btn:hover{transform:translateY(-2px)}
-.copy-btn{background:#3b82f6;color:white}
-.download-btn{background:#10b981;color:white}
-.restart-btn{background:#8b5cf6;color:white}
+.export-btn{padding:12px 24px;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold;transition:all 0.3s;color:white}
+.export-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(0,0,0,0.2)}
+.email-btn{background:linear-gradient(135deg,#3b82f6,#1e40af)}
+.word-btn{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.pdf-btn{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.copy-btn{background:linear-gradient(135deg,#10b981,#059669)}
+.restart-btn{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
 .teacher-note{background:#fef3c7;border-left:4px solid #f59e0b;padding:15px;border-radius:6px;margin-top:20px;font-size:13px;color:#78350f}
 .hidden{display:none!important}
-.send-status{margin-top:15px;padding:12px;border-radius:8px;text-align:center;font-weight:bold}
-.send-status.success{background:#d1fae5;color:#065f46}
-.send-status.error{background:#fee2e2;color:#991b1b}
-.send-status.sending{background:#dbeafe;color:#1e3a8a}
+.email-status{margin-top:15px;padding:12px;border-radius:8px;text-align:center;font-weight:bold}
+.email-status.success{background:#d1fae5;color:#065f46}
+.email-status.error{background:#fee2e2;color:#991b1b}
+.email-status.info{background:#dbeafe;color:#1e3a8a}
+.student-info-box{background:#f3f4f6;padding:20px;border-radius:10px;margin-bottom:20px}
+.student-info-box p{margin-bottom:8px;font-size:15px}
 </style>
 </head>
 <body>
@@ -130,10 +134,10 @@ header p{opacity:0.95;font-size:15px;position:relative}
 <input type="text" id="studentName" placeholder="Иванов Иван Иванович" required>
 <label for="studentGroup">Группа *</label>
 <input type="text" id="studentGroup" placeholder="ДП-2026" required>
-<label for="studentEmail">Email (для отправки отчёта)</label>
-<input type="email" id="studentEmail" placeholder="student@example.com">
+<label for="studentEmail">Email для отправки отчёта *</label>
+<input type="email" id="studentEmail" placeholder="student@example.com" required>
 <button class="start-btn" onclick="startTraining()">🚀 Начать тренажёр</button>
-<p style="text-align:center;margin-top:15px;font-size:12px;color:#6b7280">* Обязательные поля</p>
+<p style="text-align:center;margin-top:15px;font-size:12px;color:#6b7280">* Обязательные поля. На указанный email можно будет отправить отчёт.</p>
 </div>
 
 <div id="mainContent" class="hidden">
@@ -141,14 +145,10 @@ header p{opacity:0.95;font-size:15px;position:relative}
 <div class="content" id="content"></div>
 </div>
 
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 3.0 | <a href="teacher.html" style="color:#64748b">Вход для преподавателя</a></div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO 3.0 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
 </div>
 
 <script>
-// ⚠️ ЗАМЕНИ ЭТИ ЗНАЧЕНИЯ НА СВОИ ИЗ JSONBIN.IO
-const BIN_ID = 'ВСТАВЬ_СЮДА_BIN_ID';
-const API_KEY = 'ВСТАВЬ_СЮДА_MASTER_KEY';
-
 const cases=[
 {title:"📥 Кейс 1: Входящее письмо",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:300,docType:"incoming",steps:[
 {question:"Что вы делаете в первую очередь?",type:"choice",options:[
@@ -402,13 +402,14 @@ let studentInfo={name:'',group:'',email:''};
 let caseTimes=[];
 let caseResults=[];
 let currentCaseIndex=0;
-let progress=JSON.parse(localStorage.getItem('trenazherProgress4')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let progress=JSON.parse(localStorage.getItem('trenazherProgress5')||'{"score":0,"completed":[],"total":0,"correct":0}');
 
 function startTraining(){
 const name=document.getElementById('studentName').value.trim();
 const group=document.getElementById('studentGroup').value.trim();
 const email=document.getElementById('studentEmail').value.trim();
-if(!name||!group){alert('Пожалуйста, заполните ФИО и группу!');return;}
+if(!name||!group||!email){alert('Пожалуйста, заполните ФИО, группу и email!');return;}
+if(!email.includes('@')){alert('Пожалуйста, введите корректный email!');return;}
 studentInfo={name,group,email};
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
@@ -509,7 +510,7 @@ const finalScore=timeout?Math.round(percent*0.8):percent;
 caseResults[caseIndex]={percent:finalScore,score,total:c.steps.length,time:caseTime,timeout};
 progress.score+=finalScore;progress.total+=c.steps.length;progress.correct+=score;
 if(!progress.completed.includes(caseIndex)&&finalScore>=70)progress.completed.push(caseIndex);
-localStorage.setItem('trenazherProgress4',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress5',JSON.stringify(progress));
 updateStats();
 const result=document.getElementById('result');
 result.className='result show';
@@ -552,58 +553,7 @@ if(percent>=60)return{label:'Удовлетворительно',class:'grade-sa
 return{label:'Неудовлетворительно',class:'grade-fail',emoji:'✗'};
 }
 
-async function sendResultsToServer(){
-const totalSessionTime=Math.floor((Date.now()-sessionStartTime)/1000);
-let totalScore=0,totalMax=0;
-caseResults.forEach(r=>{if(r){totalScore+=r.score;totalMax+=r.total;}});
-const totalPercent=totalMax>0?Math.round(totalScore/totalMax*100):0;
-const grade=getGrade(totalPercent);
-const completedCount=caseResults.filter(r=>r!==null).length;
-const now=new Date();
-const dateStr=now.toLocaleDateString('ru-RU')+' '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
-
-let details='';
-cases.forEach((c,i)=>{
-const r=caseResults[i];
-if(r){const g=getGrade(r.percent);details+=`${i+1}. ${c.title}: ${r.percent}% (${r.score}/${r.total}), ${g.label}, время: ${formatTime(r.time)}\n`;}
-});
-
-const resultData={
-date:dateStr,
-name:studentInfo.name,
-group:studentInfo.group,
-email:studentInfo.email,
-percent:totalPercent,
-grade:grade.label+' '+grade.emoji,
-correct:totalScore,
-total:totalMax,
-time:formatTime(totalSessionTime),
-completed:completedCount,
-totalCases:cases.length,
-details:details
-};
-
-try{
-const response=await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
-method: 'PUT',
-headers: {
-'Content-Type': 'application/json',
-'X-Master-Key': API_KEY
-},
-body: JSON.stringify(resultData)
-});
-
-if(response.ok){
-return {success:true,message:'✅ Результаты отправлены преподавателю!'};
-}else{
-throw new Error('Ошибка сервера');
-}
-}catch(error){
-return {success:false,message:'⚠️ Не удалось отправить результаты. Сохраните отчёт вручную.'};
-}
-}
-
-async function showFinalReport(){
+function showFinalReport(){
 clearInterval(sessionTimerInterval);
 const totalSessionTime=Math.floor((Date.now()-sessionStartTime)/1000);
 let totalScore=0,totalMax=0;
@@ -614,19 +564,14 @@ const completedCount=caseResults.filter(r=>r!==null).length;
 const now=new Date();
 const dateStr=now.toLocaleDateString('ru-RU')+' '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
 
-// Отправляем результаты на сервер
-const statusDiv=document.createElement('div');
-statusDiv.className='send-status sending';
-statusDiv.textContent='⏳ Отправка результатов преподавателю...';
-
 let content=document.getElementById('content');
-let html=`<div class="final-report">`;
+let html=`<div class="final-report" id="reportContent">`;
 html+=`<h2>🏆 ИТОГОВЫЙ ОТЧЁТ</h2>`;
 html+=`<div class="grade-box"><div class="grade">${grade.emoji} ${totalPercent}%</div><div class="grade-label">${grade.label}</div></div>`;
-html+=`<div style="background:#f3f4f6;padding:20px;border-radius:10px;margin-bottom:20px">`;
+html+=`<div class="student-info-box">`;
 html+=`<p><strong>👤 Студент:</strong> ${studentInfo.name}</p>`;
 html+=`<p><strong>📚 Группа:</strong> ${studentInfo.group}</p>`;
-html+=`<p><strong>📧 Email:</strong> ${studentInfo.email||'не указан'}</p>`;
+html+=`<p><strong>📧 Email:</strong> ${studentInfo.email}</p>`;
 html+=`<p><strong>📅 Дата прохождения:</strong> ${dateStr}</p>`;
 html+=`<p><strong>⏱ Общее время:</strong> ${formatTime(totalSessionTime)}</p>`;
 html+=`<p><strong>✅ Пройдено кейсов:</strong> ${completedCount} из ${cases.length}</p>`;
@@ -646,27 +591,165 @@ html+=`<tr><td>${i+1}</td><td>${c.title}</td><td colspan="3" style="color:#9ca3a
 });
 html+=`</tbody></table>`;
 
-html+=`<div id="sendStatus"></div>`;
+html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Этот отчёт сформирован автоматически тренажёром. Студент может скопировать его, скачать в формате Word/PDF или отправить на указанный email.</div>`;
 
-html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Результаты автоматически отправлены. Преподаватель может查看 их на странице teacher.html с паролем.</div>`;
+html+=`</div>`;
 
+// Кнопки — вне блока reportContent, чтобы не попали в PDF/Word
 html+=`<div class="export-buttons">`;
-html+=`<button class="export-btn copy-btn" onclick="copyReport()">📋 Скопировать отчёт</button>`;
-html+=`<button class="export-btn download-btn" onclick="downloadReport()">💾 Скачать отчёт (.txt)</button>`;
+html+=`<button class="export-btn email-btn" onclick="sendEmail()">📧 Отправить на email</button>`;
+html+=`<button class="export-btn word-btn" onclick="downloadWord()">📄 Скачать Word (.doc)</button>`;
+html+=`<button class="export-btn pdf-btn" onclick="downloadPDF()">📕 Скачать PDF</button>`;
+html+=`<button class="export-btn copy-btn" onclick="copyReport()">📋 Скопировать текст</button>`;
 html+=`<button class="export-btn restart-btn" onclick="restartTraining()">🔄 Пройти заново</button>`;
 html+=`</div>`;
 
-html+=`</div>`;
+html+=`<div id="emailStatus"></div>`;
+
 content.innerHTML=html;
 
-// Показываем статус отправки
-const statusEl=document.getElementById('sendStatus');
-statusEl.innerHTML='<div class="send-status sending">⏳ Отправка результатов преподавателю...</div>';
-
-const result=await sendResultsToServer();
-statusEl.innerHTML=`<div class="send-status ${result.success?'success':'error'}">${result.message}</div>`;
-
 window.lastReport={studentInfo,dateStr,totalSessionTime,totalPercent,grade,caseResults,cases,totalScore,totalMax};
+}
+
+function sendEmail(){
+const r=window.lastReport;
+if(!r){alert('Отчёт не сформирован!');return;}
+
+const subject=encodeURIComponent(`Отчёт о прохождении тренажёра — ${r.studentInfo.name}, ${r.studentInfo.group}`);
+
+let body=`Уважаемый преподаватель!\n\n`;
+body+=`Направляю отчёт о прохождении тренажёра «Делопроизводитель PRO 3.0».\n\n`;
+body+=`ФИО студента: ${r.studentInfo.name}\n`;
+body+=`Группа: ${r.studentInfo.group}\n`;
+body+=`Дата прохождения: ${r.dateStr}\n`;
+body+=`Общее время: ${formatTime(r.totalSessionTime)}\n\n`;
+body+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\n`;
+body+=`Оценка: ${r.grade.label} ${r.grade.emoji}\n`;
+body+=`Правильных ответов: ${r.totalScore} из ${r.totalMax}\n`;
+body+=`Пройдено кейсов: ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}\n\n`;
+body+=`ДЕТАЛИЗАЦИЯ ПО КЕЙСАМ:\n`;
+body+=`----------------------------------------\n`;
+r.cases.forEach((c,i)=>{
+const res=r.caseResults[i];
+if(res){
+const g=getGrade(res.percent);
+body+=`${i+1}. ${c.title}\n`;
+body+=`   Результат: ${res.percent}% (${res.score}/${res.total})\n`;
+body+=`   Время: ${formatTime(res.time)}${res.timeout?' (время вышло)':''}\n`;
+body+=`   Оценка: ${g.label} ${g.emoji}\n\n`;
+}
+});
+body+=`----------------------------------------\n`;
+body+=`Отчёт сформирован автоматически тренажёром.\n`;
+body+=`Дата формирования: ${r.dateStr}\n`;
+
+const mailtoLink=`mailto:${r.studentInfo.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+
+const statusEl=document.getElementById('emailStatus');
+if(statusEl){
+statusEl.innerHTML=`<div class="email-status info">📧 Открываю почтовый клиент для отправки на <strong>${r.studentInfo.email}</strong>...<br>Если окно не открылось — проверьте настройки почтового приложения или скопируйте отчёт вручную.</div>`;
+}
+
+window.location.href=mailtoLink;
+}
+
+function downloadWord(){
+const r=window.lastReport;
+if(!r){alert('Отчёт не сформирован!');return;}
+
+// Формируем HTML для Word
+let html=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>`;
+html+=`<head><meta charset='utf-8'><title>Отчёт</title>`;
+html+=`<style>
+body{font-family:Calibri,sans-serif;font-size:12pt;color:#333}
+h1{color:#1e3a8a;font-size:18pt;text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px}
+h2{color:#1e3a8a;font-size:14pt;margin-top:20px}
+.info-box{background:#f3f4f6;padding:15px;border-radius:8px;margin:15px 0}
+.info-box p{margin:5px 0}
+.grade-box{text-align:center;padding:20px;background:#fef3c7;border:2px solid #f59e0b;border-radius:8px;margin:20px 0}
+.grade{font-size:36pt;font-weight:bold;color:#92400e}
+.grade-label{font-size:14pt;color:#78350f}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th{background:#1e3a8a;color:white;padding:8px;text-align:left}
+td{padding:8px;border-bottom:1px solid #ddd}
+.grade-excellent{color:#059669;font-weight:bold}
+.grade-good{color:#2563eb;font-weight:bold}
+.grade-satisfactory{color:#d97706;font-weight:bold}
+.grade-fail{color:#dc2626;font-weight:bold}
+.footer{margin-top:30px;padding-top:10px;border-top:1px solid #ccc;font-size:10pt;color:#666;text-align:center}
+</style></head><body>`;
+
+html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ<br>Тренажёр делопроизводителя PRO 3.0</h1>`;
+html+=`<div class="grade-box"><div class="grade">${r.grade.emoji} ${r.totalPercent}%</div><div class="grade-label">${r.grade.label}</div></div>`;
+html+=`<div class="info-box">`;
+html+=`<p><strong>👤 Студент:</strong> ${r.studentInfo.name}</p>`;
+html+=`<p><strong>📚 Группа:</strong> ${r.studentInfo.group}</p>`;
+html+=`<p><strong>📧 Email:</strong> ${r.studentInfo.email}</p>`;
+html+=`<p><strong>📅 Дата прохождения:</strong> ${r.dateStr}</p>`;
+html+=`<p><strong>⏱ Общее время:</strong> ${formatTime(r.totalSessionTime)}</p>`;
+html+=`<p><strong>✅ Пройдено кейсов:</strong> ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}</p>`;
+html+=`<p><strong>🎯 Правильных ответов:</strong> ${r.totalScore} из ${r.totalMax}</p>`;
+html+=`</div>`;
+
+html+=`<h2>📋 Детализация по кейсам:</h2>`;
+html+=`<table><thead><tr><th>№</th><th>Кейс</th><th>Результат</th><th>Время</th><th>Оценка</th></tr></thead><tbody>`;
+r.cases.forEach((c,i)=>{
+const res=r.caseResults[i];
+if(res){
+const g=getGrade(res.percent);
+html+=`<tr><td>${i+1}</td><td>${c.title}</td><td><strong>${res.percent}%</strong> (${res.score}/${res.total})</td><td>${formatTime(res.time)}${res.timeout?' ⏰':''}</td><td class="${g.class}">${g.emoji} ${g.label}</td></tr>`;
+}
+});
+html+=`</tbody></table>`;
+
+html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 3.0»<br>Дата формирования: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
+html+=`</body></html>`;
+
+// Создаём Blob и скачиваем
+const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download=`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.doc`;
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+URL.revokeObjectURL(url);
+
+const statusEl=document.getElementById('emailStatus');
+if(statusEl){
+statusEl.innerHTML=`<div class="email-status success">✅ Word-документ скачан! Откройте файл в Microsoft Word или LibreOffice.</div>`;
+}
+}
+
+function downloadPDF(){
+const r=window.lastReport;
+if(!r){alert('Отчёт не сформирован!');return;}
+
+const element=document.getElementById('reportContent');
+if(!element){alert('Не удалось найти отчёт на странице!');return;}
+
+const opt={
+margin:[10,10,10,10],
+filename:`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`,
+image:{type:'jpeg',quality:0.98},
+html2canvas:{scale:2,useCORS:true},
+jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+pagebreak:{mode:['avoid-all','css','legacy']}
+};
+
+const statusEl=document.getElementById('emailStatus');
+if(statusEl){
+statusEl.innerHTML=`<div class="email-status info">📕 Генерирую PDF... Пожалуйста, подождите 2-3 секунды.</div>`;
+}
+
+html2pdf().set(opt).from(element).save().then(()=>{
+if(statusEl){
+statusEl.innerHTML=`<div class="email-status success">✅ PDF-файл скачан! Файл сохранён в папке «Загрузки».</div>`;
+}
+}).catch(err=>{
+if(statusEl){
+statusEl.innerHTML=`<div class="email-status error">❌ Ошибка при создании PDF: ${err.message}. Попробуйте ещё раз.</div>`;
+}
+});
 }
 
 function generateReportText(){
@@ -678,7 +761,7 @@ text+=`ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 2
 text+=`========================================\n\n`;
 text+=`ФИО студента: ${r.studentInfo.name}\n`;
 text+=`Группа: ${r.studentInfo.group}\n`;
-text+=`Email: ${r.studentInfo.email||'не указан'}\n`;
+text+=`Email: ${r.studentInfo.email}\n`;
 text+=`Дата прохождения: ${r.dateStr}\n`;
 text+=`Общее время: ${formatTime(r.totalSessionTime)}\n\n`;
 text+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\n`;
@@ -706,37 +789,30 @@ return text;
 function copyReport(){
 const text=generateReportText();
 navigator.clipboard.writeText(text).then(()=>{
-alert('✅ Отчёт скопирован в буфер обмена!\n\nТеперь вы можете вставить его в сообщение преподавателю (Ctrl+V).');
+const statusEl=document.getElementById('emailStatus');
+if(statusEl){statusEl.innerHTML=`<div class="email-status success">✅ Отчёт скопирован в буфер обмена! Теперь вставьте его куда нужно (Ctrl+V).</div>`;}
 }).catch(()=>{
 const ta=document.createElement('textarea');
 ta.value=text;document.body.appendChild(ta);ta.select();
 document.execCommand('copy');document.body.removeChild(ta);
-alert('✅ Отчёт скопирован!');
+const statusEl=document.getElementById('emailStatus');
+if(statusEl){statusEl.innerHTML=`<div class="email-status success">✅ Отчёт скопирован!</div>`;}
 });
 }
 
-function downloadReport(){
-const text=generateReportText();
-const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=`Отчёт_${studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.txt`;
-document.body.appendChild(a);a.click();document.body.removeChild(a);
-URL.revokeObjectURL(url);
-alert('✅ Отчёт скачан! Файл сохранён в папке «Загрузки».');
-}
-
 function restartTraining(){
-if(confirm('Начать тренажёр заново? Текущий прогресс будет сохранён, но новая попытка начнётся с чистого листа.')){
+if(confirm('Начать тренажёр заново? Текущий прогресс будет сброшен.')){
 progress={score:0,completed:[],total:0,correct:0};
-localStorage.setItem('trenazherProgress4',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress5',JSON.stringify(progress));
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
 updateStats();
 document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('completed'));
-showCase(0);
+document.getElementById('startScreen').classList.remove('hidden');
+document.getElementById('mainContent').classList.add('hidden');
+document.getElementById('sessionTimerBox').style.display='none';
+clearInterval(sessionTimerInterval);
 }
 }
 
