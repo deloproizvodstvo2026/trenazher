@@ -74,8 +74,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .footer{text-align:center;padding:20px;background:#f8fafc;color:#64748b;font-size:13px;border-top:1px solid #e2e8f0}
 .gost-note{background:#e0f2fe;border-left:4px solid #0284c7;padding:10px 14px;border-radius:4px;font-size:12px;margin-bottom:20px;color:#0c4a6e}
 .case-time{background:#f3f4f6;padding:6px 12px;border-radius:6px;font-size:13px;margin-left:10px;color:#4b5563}
-
-/* Стартовая форма */
 .start-form{max-width:500px;margin:40px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
 .start-form h2{color:#1e3a8a;margin-bottom:20px;text-align:center}
 .start-form label{display:block;margin-bottom:6px;font-weight:600;color:#374151}
@@ -83,8 +81,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .start-form input:focus,.start-form select:focus{outline:none;border-color:#3b82f6}
 .start-btn{width:100%;background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
 .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,185,129,0.4)}
-
-/* Итоговая страница */
 .final-report{padding:30px}
 .final-report h2{color:#1e3a8a;font-size:28px;margin-bottom:20px;text-align:center}
 .final-report .grade-box{text-align:center;padding:25px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:12px;margin-bottom:25px;border:3px solid #f59e0b}
@@ -108,6 +104,10 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .restart-btn{background:#8b5cf6;color:white}
 .teacher-note{background:#fef3c7;border-left:4px solid #f59e0b;padding:15px;border-radius:6px;margin-top:20px;font-size:13px;color:#78350f}
 .hidden{display:none!important}
+.send-status{margin-top:15px;padding:12px;border-radius:8px;text-align:center;font-weight:bold}
+.send-status.success{background:#d1fae5;color:#065f46}
+.send-status.error{background:#fee2e2;color:#991b1b}
+.send-status.sending{background:#dbeafe;color:#1e3a8a}
 </style>
 </head>
 <body>
@@ -123,7 +123,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 </div>
 </header>
 
-<!-- Стартовая форма -->
 <div id="startScreen" class="start-form">
 <h2>📝 Регистрация перед началом</h2>
 <p style="text-align:center;color:#6b7280;margin-bottom:20px;font-size:14px">Введите данные для формирования итогового отчёта</p>
@@ -137,16 +136,19 @@ header p{opacity:0.95;font-size:15px;position:relative}
 <p style="text-align:center;margin-top:15px;font-size:12px;color:#6b7280">* Обязательные поля</p>
 </div>
 
-<!-- Основное содержимое -->
 <div id="mainContent" class="hidden">
 <div class="menu" id="menu"></div>
 <div class="content" id="content"></div>
 </div>
 
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 3.0 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO 3.0 | <a href="teacher.html" style="color:#64748b">Вход для преподавателя</a></div>
 </div>
 
 <script>
+// ⚠️ ЗАМЕНИ ЭТИ ЗНАЧЕНИЯ НА СВОИ ИЗ JSONBIN.IO
+const BIN_ID = 'ВСТАВЬ_СЮДА_BIN_ID';
+const API_KEY = 'ВСТАВЬ_СЮДА_MASTER_KEY';
+
 const cases=[
 {title:"📥 Кейс 1: Входящее письмо",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:300,docType:"incoming",steps:[
 {question:"Что вы делаете в первую очередь?",type:"choice",options:[
@@ -394,16 +396,14 @@ destruction:`<div class="doc-mockup"><div class="header">АКТ<br>о выдел
 memo:`<div class="doc-mockup"><div class="header">ОТДЕЛ ЭКОНОМИЧЕСКОГО РАЗВИТИЯ<br>СЛУЖЕБНАЯ ЗАПИСКА</div><div class="meta"><span>от 02.12.2026 № 12</span><span>На 1 л.</span></div><p>Главе администрации<br>муниципального района<br>Иванову И. И.</p><p><strong>О закупке оборудования</strong></p><p>В связи с износом компьютерной техники (срок эксплуатации более 5 лет) прошу рассмотреть вопрос о закупке 5 компьютеров для отдела. Ориентировочная стоимость — 250 000 руб.</p><div class="sign"><span>Начальник отдела</span><span class="line"></span><span class="dec">С. С. Сидоров</span></div></div>`
 };
 
-// Глобальные переменные
 let currentTimer=null,timeLeft=0,examMode=false;
 let sessionStartTime=null,sessionTimerInterval=null;
 let studentInfo={name:'',group:'',email:''};
-let caseTimes=[]; // время на каждый кейс
-let caseResults=[]; // результаты по каждому кейсу
+let caseTimes=[];
+let caseResults=[];
 let currentCaseIndex=0;
 let progress=JSON.parse(localStorage.getItem('trenazherProgress4')||'{"score":0,"completed":[],"total":0,"correct":0}');
 
-// Стартовая форма
 function startTraining(){
 const name=document.getElementById('studentName').value.trim();
 const group=document.getElementById('studentGroup').value.trim();
@@ -552,7 +552,58 @@ if(percent>=60)return{label:'Удовлетворительно',class:'grade-sa
 return{label:'Неудовлетворительно',class:'grade-fail',emoji:'✗'};
 }
 
-function showFinalReport(){
+async function sendResultsToServer(){
+const totalSessionTime=Math.floor((Date.now()-sessionStartTime)/1000);
+let totalScore=0,totalMax=0;
+caseResults.forEach(r=>{if(r){totalScore+=r.score;totalMax+=r.total;}});
+const totalPercent=totalMax>0?Math.round(totalScore/totalMax*100):0;
+const grade=getGrade(totalPercent);
+const completedCount=caseResults.filter(r=>r!==null).length;
+const now=new Date();
+const dateStr=now.toLocaleDateString('ru-RU')+' '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+
+let details='';
+cases.forEach((c,i)=>{
+const r=caseResults[i];
+if(r){const g=getGrade(r.percent);details+=`${i+1}. ${c.title}: ${r.percent}% (${r.score}/${r.total}), ${g.label}, время: ${formatTime(r.time)}\n`;}
+});
+
+const resultData={
+date:dateStr,
+name:studentInfo.name,
+group:studentInfo.group,
+email:studentInfo.email,
+percent:totalPercent,
+grade:grade.label+' '+grade.emoji,
+correct:totalScore,
+total:totalMax,
+time:formatTime(totalSessionTime),
+completed:completedCount,
+totalCases:cases.length,
+details:details
+};
+
+try{
+const response=await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+method: 'PUT',
+headers: {
+'Content-Type': 'application/json',
+'X-Master-Key': API_KEY
+},
+body: JSON.stringify(resultData)
+});
+
+if(response.ok){
+return {success:true,message:'✅ Результаты отправлены преподавателю!'};
+}else{
+throw new Error('Ошибка сервера');
+}
+}catch(error){
+return {success:false,message:'⚠️ Не удалось отправить результаты. Сохраните отчёт вручную.'};
+}
+}
+
+async function showFinalReport(){
 clearInterval(sessionTimerInterval);
 const totalSessionTime=Math.floor((Date.now()-sessionStartTime)/1000);
 let totalScore=0,totalMax=0;
@@ -562,6 +613,11 @@ const grade=getGrade(totalPercent);
 const completedCount=caseResults.filter(r=>r!==null).length;
 const now=new Date();
 const dateStr=now.toLocaleDateString('ru-RU')+' '+now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+
+// Отправляем результаты на сервер
+const statusDiv=document.createElement('div');
+statusDiv.className='send-status sending';
+statusDiv.textContent='⏳ Отправка результатов преподавателю...';
 
 let content=document.getElementById('content');
 let html=`<div class="final-report">`;
@@ -590,7 +646,9 @@ html+=`<tr><td>${i+1}</td><td>${c.title}</td><td colspan="3" style="color:#9ca3a
 });
 html+=`</tbody></table>`;
 
-html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Этот отчёт сформирован автоматически тренажёром. Студент может скопировать его или скачать в формате .txt и отправить преподавателю для учёта результатов.</div>`;
+html+=`<div id="sendStatus"></div>`;
+
+html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Результаты автоматически отправлены. Преподаватель может查看 их на странице teacher.html с паролем.</div>`;
 
 html+=`<div class="export-buttons">`;
 html+=`<button class="export-btn copy-btn" onclick="copyReport()">📋 Скопировать отчёт</button>`;
@@ -601,7 +659,13 @@ html+=`</div>`;
 html+=`</div>`;
 content.innerHTML=html;
 
-// Сохраняем отчёт для экспорта
+// Показываем статус отправки
+const statusEl=document.getElementById('sendStatus');
+statusEl.innerHTML='<div class="send-status sending">⏳ Отправка результатов преподавателю...</div>';
+
+const result=await sendResultsToServer();
+statusEl.innerHTML=`<div class="send-status ${result.success?'success':'error'}">${result.message}</div>`;
+
 window.lastReport={studentInfo,dateStr,totalSessionTime,totalPercent,grade,caseResults,cases,totalScore,totalMax};
 }
 
@@ -644,7 +708,6 @@ const text=generateReportText();
 navigator.clipboard.writeText(text).then(()=>{
 alert('✅ Отчёт скопирован в буфер обмена!\n\nТеперь вы можете вставить его в сообщение преподавателю (Ctrl+V).');
 }).catch(()=>{
-// Fallback
 const ta=document.createElement('textarea');
 ta.value=text;document.body.appendChild(ta);ta.select();
 document.execCommand('copy');document.body.removeChild(ta);
@@ -677,7 +740,6 @@ showCase(0);
 }
 }
 
-// Инициализация
 updateStats();
 </script>
 </body>
