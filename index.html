@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр делопроизводителя PRO 2.0</title>
+<title>Тренажёр делопроизводителя PRO 2.1</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px}
@@ -26,72 +26,59 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .timer.warning{background:linear-gradient(135deg,#dc2626,#ef4444);animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .case h2{color:#1e3a8a;margin-bottom:15px;font-size:24px}
-.source{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:20px;border-left:5px solid #f59e0b;margin-bottom:25px;border-radius:8px;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.source{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:20px;border-left:5px solid #f59e0b;margin-bottom:25px;border-radius:8px;line-height:1.6}
 .source strong{color:#92400e}
-.doc-preview{background:white;border:2px solid #e2e8f0;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.doc-preview{background:white;border:2px solid #e2e8f0;border-radius:8px;padding:20px;margin-bottom:20px}
 .doc-preview h4{color:#1e3a8a;margin-bottom:10px;font-size:14px}
-.doc-mockup{background:#fafafa;border:1px solid #ddd;padding:15px;font-family:'Times New Roman',serif;font-size:13px;line-height:1.5;max-width:500px;margin:0 auto}
-.doc-mockup .header{text-align:center;margin-bottom:15px}
-.doc-mockup .header strong{font-size:14px}
-.doc-mockup .meta{display:flex;justify-content:space-between;margin-bottom:15px;font-size:12px;color:#666}
-.doc-mockup .stamp{border:2px solid #dc2626;color:#dc2626;padding:5px 10px;display:inline-block;font-weight:bold;transform:rotate(-5deg);margin:10px 0}
-.doc-mockup .urgent{color:#dc2626;font-weight:bold}
-.doc-mockup .confidential{border:2px solid #7c2d12;color:#7c2d12;padding:5px 10px;display:inline-block;font-weight:bold;margin:10px 0}
+.doc-mockup{background:#fff;border:1px solid #ccc;padding:18px;font-family:'Times New Roman',serif;font-size:13px;line-height:1.6;max-width:540px;margin:0 auto;position:relative}
+.doc-mockup .header{text-align:center;margin-bottom:12px;font-weight:bold}
+.doc-mockup .meta{display:flex;justify-content:space-between;margin-bottom:12px;font-size:12px;color:#444}
+.doc-mockup .stamp{border:2px solid #dc2626;color:#dc2626;padding:4px 10px;display:inline-block;font-weight:bold;transform:rotate(-5deg);margin:8px 0}
+.doc-mockup .confidential{position:absolute;top:8px;right:8px;border:2px solid #7c2d12;color:#7c2d12;padding:3px 8px;font-weight:bold;font-size:11px}
+.doc-mockup .sign{display:flex;justify-content:space-between;margin-top:25px;gap:10px;flex-wrap:wrap}
+.doc-mockup .sign .line{border-bottom:1px solid #333;flex:0 0 90px;height:14px}
+.doc-mockup .sign .dec{font-weight:bold}
 .step{background:#f9fafb;padding:20px;margin-bottom:15px;border-radius:10px;border:2px solid #e5e7eb;transition:all 0.3s}
 .step.correct{border-color:#10b981;background:#d1fae5;animation:slideIn 0.3s}
 .step.wrong{border-color:#ef4444;background:#fee2e2;animation:shake 0.3s}
 @keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .step p{font-weight:600;margin-bottom:12px;color:#1f2937;font-size:15px}
-.step label{display:block;padding:12px;cursor:pointer;border-radius:6px;margin-bottom:6px;transition:all 0.2s;background:white;border:1px solid #e5e7eb}
+.step label{display:block;padding:12px;cursor:pointer;border-radius:6px;margin-bottom:6px;background:white;border:1px solid #e5e7eb}
 .step label:hover{background:#e0e7ff;border-color:#3b82f6}
 .step label input{margin-right:10px}
-.text-input{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px;font-family:inherit;resize:vertical;min-height:80px}
+.text-input{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px;font-family:inherit;resize:vertical;min-height:90px}
 .text-input:focus{outline:none;border-color:#3b82f6}
-.fill-blank{display:inline-block;border-bottom:2px solid #3b82f6;padding:2px 8px;margin:0 4px;min-width:100px;background:#eff6ff}
-.match-item{padding:10px;background:white;border:2px solid #e5e7eb;border-radius:6px;margin-bottom:8px;cursor:move}
-.match-item.selected{border-color:#3b82f6;background:#eff6ff}
-.match-item.correct{border-color:#10b981;background:#d1fae5}
-.match-item.wrong{border-color:#ef4444;background:#fee2e2}
-.sequence-item{padding:12px;background:white;border:2px solid #e5e7eb;border-radius:6px;margin-bottom:8px;cursor:move;display:flex;align-items:center;gap:10px}
-.sequence-item .num{background:#1e3a8a;color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px}
-.sequence-item.correct{border-color:#10b981;background:#d1fae5}
-.sequence-item.wrong{border-color:#ef4444;background:#fee2e2}
-.feedback{margin-top:12px;padding:12px;border-radius:6px;font-size:14px;display:none;line-height:1.5}
-.feedback.show{display:block;animation:fadeIn 0.3s}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.feedback{margin-top:12px;padding:12px;border-radius:6px;font-size:14px;display:none;line-height:1.5;white-space:pre-line}
+.feedback.show{display:block}
 .feedback.ok{background:#d1fae5;color:#065f46;border-left:4px solid #10b981}
 .feedback.err{background:#fee2e2;color:#991b1b;border-left:4px solid #ef4444}
-.detailed-error{background:#fef3c7;border-left:4px solid #f59e0b;padding:12px;margin-top:10px;border-radius:4px;font-size:13px}
+.detailed-error{background:#fef3c7;border-left:4px solid #f59e0b;padding:12px;margin-top:10px;border-radius:4px;font-size:13px;line-height:1.5}
 .detailed-error strong{color:#92400e}
-.check-btn{background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px 30px;border:none;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold;margin-top:20px;transition:all 0.3s;box-shadow:0 4px 12px rgba(16,185,129,0.3)}
+.check-btn{background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px 30px;border:none;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold;margin-top:20px}
 .check-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(16,185,129,0.4)}
 .reset-btn{background:#6b7280;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:14px;margin-left:10px}
 .exam-btn{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:14px;margin-left:10px}
-.result{margin-top:25px;padding:25px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:12px;display:none;border:2px solid #3b82f6;animation:slideIn 0.5s}
+.result{margin-top:25px;padding:25px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:12px;display:none;border:2px solid #3b82f6}
 .result.show{display:block}
 .result h3{color:#1e3a8a;margin-bottom:10px;font-size:22px}
 .result .score{font-size:36px;font-weight:bold;color:#10b981;margin:15px 0}
 .result .score.low{color:#ef4444}
 .result .score.mid{color:#f59e0b}
-.result ul{margin-top:15px;padding-left:20px}
-.result li{margin-bottom:8px;line-height:1.5}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:bold;box-shadow:0 2px 8px rgba(245,158,11,0.3)}
-.badge.locked{background:#d1d5db;box-shadow:none}
-.progress-bar{background:#e5e7eb;height:8px;border-radius:4px;overflow:hidden;margin:20px 0}
-.progress-fill{background:linear-gradient(90deg,#10b981,#3b82f6);height:100%;transition:width 0.5s}
-.footer{text-align:center;padding:20px;background:#f8fafc;color:#64748b;font-size:13px;border-top:1px solid #e2e8f0}
+.badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:bold}
 .mode-toggle{background:#f3f4f6;padding:10px;border-radius:8px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.mode-toggle label{cursor:pointer;padding:8px 16px;border-radius:6px;transition:all 0.2s}
-.task-type-badge{display:inline-block;background:#3b82f6;color:white;padding:4px 10px;border-radius:12px;font-size:11px;margin-left:10px;font-weight:normal}
+.mode-toggle label{cursor:pointer;padding:8px 16px;border-radius:6px}
+.task-type-badge{display:inline-block;background:#3b82f6;color:white;padding:3px 9px;border-radius:12px;font-size:11px;margin-left:8px;font-weight:normal;vertical-align:middle}
+.footer{text-align:center;padding:20px;background:#f8fafc;color:#64748b;font-size:13px;border-top:1px solid #e2e8f0}
+.gost-note{background:#e0f2fe;border-left:4px solid #0284c7;padding:10px 14px;border-radius:4px;font-size:12px;margin-bottom:20px;color:#0c4a6e}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<h1>🎮 Тренажёр делопроизводителя PRO 2.0</h1>
-<p>12 кейсов по ГОСТ Р 7.0.97-2016, ФЗ-59 и Приказу Росархива № 236</p>
+<h1>🎮 Тренажёр делопроизводителя PRO 2.1</h1>
+<p>12 кейсов по ГОСТ Р 7.0.97-2016, ФЗ-59 и Приказу Росархива № 236 (актуально на 2026 г.)</p>
 <div class="stats">
 <div class="stat-box"><strong id="totalScore">0</strong><span>Баллов</span></div>
 <div class="stat-box"><strong id="completedCases">0/12</strong><span>Кейсов пройдено</span></div>
@@ -100,257 +87,261 @@ header p{opacity:0.95;font-size:15px;position:relative}
 </header>
 <div class="menu" id="menu"></div>
 <div class="content" id="content"></div>
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 2.0 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
 </div>
 <script>
 const cases=[
-{title:"📥 Кейс 1: Входящее письмо",icon:"📥",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:300,docType:"incoming",steps:[
+{title:"📥 Кейс 1: Входящее письмо",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:300,docType:"incoming",steps:[
 {question:"Что вы делаете в первую очередь?",type:"choice",options:[
-{text:"Вскрываю конверт, проверяю комплектность",correct:true,feedback:"✅ Верно!",detailed:"Согласно Методическим рекомендациям ВНИИДАД к ГОСТ Р 7.0.97-2016, первичная обработка документов включает: проверку адресности, целостности упаковки, комплектности приложения. Только после этого документ регистрируется."},
-{text:"Сразу регистрирую в журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Нельзя регистрировать документ без проверки комплектности. Если приложение отсутствует, это нужно зафиксировать ДО регистрации, чтобы потом можно было запросить недостающие материалы у отправителя."},
-{text:"Передаю руководителю без вскрытия",correct:false,feedback:"❌ Ошибка!",detailed:"Канцелярия обязана провести первичную обработку: проверить адресность (действительно ли документ адресован данной организации), целостность и комплектность. Передача без проверки — нарушение процедуры."}]},
-{question:"Где проставляется отметка о поступлении?",type:"choice",options:[
-{text:"На первом листе в правом нижнем углу с датой",correct:true,feedback:"✅ Верно!",detailed:"По ГОСТ Р 7.0.97-2016 (реквизит 23 «Отметка о поступлении документа в организацию») отметка проставляется на первом листе документа в правом нижнем углу. Формат: дата поступления + входящий номер (если есть)."},
-{text:"На конверте",correct:false,feedback:"❌ Ошибка!",detailed:"Конверт после вскрытия обычно уничтожается или подшивается отдельно. Отметка о поступлении должна быть на самом документе — это обеспечивает идентификацию при дальнейшем движении."},
-{text:"На последнем листе",correct:false,feedback:"❌ Ошибка!",detailed:"Отметка о поступлении — на ПЕРВОМ листе. Это требование ГОСТ Р 7.0.97-2016. На последнем листе могут быть другие отметки (например, об исполнении)."}]},
+{text:"Вскрываю конверт, проверяю адресность и комплектность",correct:true,feedback:"✅ Верно!",detailed:"Согласно Методическим рекомендациям ВНИИДАД к ГОСТ Р 7.0.97-2016, первичная обработка включает: проверку адресности, целостности упаковки, комплектности приложения. Только после этого документ регистрируется."},
+{text:"Сразу регистрирую в журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Нельзя регистрировать документ без проверки комплектности. Если приложение отсутствует, это фиксируется ДО регистрации, чтобы потом запросить недостающие материалы у отправителя."},
+{text:"Передаю руководителю без вскрытия",correct:false,feedback:"❌ Ошибка!",detailed:"Канцелярия обязана провести первичную обработку (проверка адресности, целостности, комплектности). Передача без проверки — нарушение процедуры."}]},
+{question:"Где проставляется отметка о поступлении (реквизит 24)?",type:"choice",options:[
+{text:"В левом нижнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.24 ГОСТ Р 7.0.97-2016: отметка о поступлении проставляется в ЛЕВОМ нижнем углу лицевой стороны первого листа поступившего документа. Указывается дата поступления."},
+{text:"В правом нижнем углу первого листа",correct:false,feedback:"❌ Ошибка — частая путаница!",detailed:"По п. 5.24 ГОСТ Р 7.0.97-2016 отметка о поступлении ставится в ЛЕВОМ нижнем углу. Правый нижний угол — типичная ошибка."},
+{text:"На конверте, в котором пришло письмо",correct:false,feedback:"❌ Ошибка!",detailed:"Конверт после вскрытия уничтожается или подшивается отдельно. Отметка ставится на самом документе, чтобы идентифицировать его при движении."}]},
 {question:"Когда нужно зарегистрировать документ?",type:"choice",options:[
-{text:"В день поступления или на следующий рабочий день",correct:true,feedback:"✅ Верно!",detailed:"П. 4.4 Методических рекомендаций ВНИИДАД: регистрация проводится в день поступления или не позднее следующего рабочего дня. Это обеспечивает оперативность документооборота."},
-{text:"В течение 3 рабочих дней",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — это срок ИСПОЛНЕНИЯ по данному письму (указан в тексте), а не срок регистрации. Регистрация должна быть максимально оперативной — в день поступления или на следующий день."},
-{text:"После резолюции руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация происходит ДО резолюции. Резолюция накладывается на уже зарегистрированный документ. Если регистрировать после — нарушается хронология и теряется контроль."}]},
+{text:"В день поступления или не позднее следующего рабочего дня",correct:true,feedback:"✅ Верно!",detailed:"П. 4.4 Методических рекомендаций ВНИИДАД: регистрация проводится в день поступления или не позднее следующего рабочего дня. Регистрация — однократная."},
+{text:"В течение 3 рабочих дней",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — это срок ИСПОЛНЕНИЯ по письму (указан в тексте), а не срок регистрации. Регистрация — в день поступления или на следующий рабочий день."},
+{text:"После наложения резолюции руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация происходит ДО резолюции. Резолюция накладывается на уже зарегистрированный документ."}]},
 {question:"Нужно ли сканировать бумажный оригинал?",type:"choice",options:[
-{text:"Да, приложить электронную копию к карточке в СЭД",correct:true,feedback:"✅ Верно!",detailed:"В современной СЭД бумажный документ сканируется, и электронная копия прикрепляется к регистрационной карточке. Это позволяет работать с документом в электронном виде, не теряя оригинал."},
-{text:"Нет, работаем только с бумагой",correct:false,feedback:"❌ Ошибка!",detailed:"Работа только с бумагой в современной СЭД недопустима. Электронная копия нужна для: быстрого поиска, параллельной работы нескольких исполнителей, резервного копирования."},
-{text:"Только если документ срочный",correct:false,feedback:"❌ Ошибка!",detailed:"Сканирование обязательно для ВСЕХ бумажных документов, независимо от срочности. Срочность влияет на порядок передачи, но не на процедуру оцифровки."}]},
+{text:"Да, приложить электронную копию к карточке в СЭД",correct:true,feedback:"✅ Верно!",detailed:"В СЭД бумажный документ сканируется, электронная копия прикрепляется к регистрационной карточке. Это обеспечивает быстрый поиск, параллельную работу и резервное копирование."},
+{text:"Нет, работаем только с бумагой",correct:false,feedback:"❌ Ошибка!",detailed:"Работа только с бумагой в современной СЭД недопустима — теряется контроль и скорость обработки."},
+{text:"Только если документ срочный",correct:false,feedback:"❌ Ошибка!",detailed:"Сканирование обязательно для ВСЕХ бумажных документов, независимо от срочности."}]},
 {question:"Что делать с пометкой «Срочно»?",type:"choice",options:[
-{text:"Учесть при регистрации и передать вне очереди",correct:true,feedback:"✅ Верно!",detailed:"Пометка о срочности учитывается при регистрации (в карточке делается соответствующая отметка) и влияет на порядок передачи — документ передаётся руководителю вне общей очереди."},
-{text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Игнорирование пометки о срочности — грубое нарушение. Это может привести к срыву срока исполнения и дисциплинарной ответственности."},
-{text:"Передать сразу исполнителю, минуя руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Даже срочные документы проходят через руководителя для наложения резолюции. Исключение — если есть заранее данная инструкция (например, «все срочные от министерства — сразу в отдел экономики»)."}]}
+{text:"Учесть при регистрации и передать руководителю вне очереди",correct:true,feedback:"✅ Верно!",detailed:"Пометка о срочности учитывается при регистрации (отметка в карточке) и влияет на порядок передачи — документ передаётся руководителю вне общей очереди."},
+{text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Игнорирование пометки о срочности — грубое нарушение, ведущее к срыву срока исполнения."},
+{text:"Передать сразу исполнителю, минуя руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Даже срочные документы проходят через руководителя для наложения резолюции (если нет заранее установленной инструкции)."}]}
 ]},
-{title:"✍️ Кейс 2: Резолюция",icon:"✍️",source:"Глава рассмотрел письмо. Требуется оформить резолюцию: поручить начальнику отдела экономического развития подготовить ответ. Документ на контроле.",timeLimit:240,docType:"resolution",steps:[
-{question:"Где размещается резолюция?",type:"choice",options:[
-{text:"В верхней части первого листа на свободном месте",correct:true,feedback:"✅ Верно!",detailed:"ГОСТ Р 7.0.97-2016, п. 5.16: резолюция размещается на лицевой стороне документа в верхней части первого листа на свободном от текста месте. Если места нет — на отдельном бланке-фишке, который прикладывается к документу."},
-{text:"Внизу документа",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция всегда в ВЕРХНЕЙ части. Это обеспечивает её видимость при беглом просмотре документа и отличает от других отметок."},
-{text:"На оборотной стороне",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — на ЛИЦЕВОЙ стороне первого листа. Оборотная сторона используется для других целей (например, для виз согласования)."}]},
-{question:"Напишите текст резолюции (включите: исполнителя, поручение, срок)",type:"text",keywords:["начальник","отдел","экономическ","подготов","ответ","срок"],feedback:"✅ Хорошая резолюция!",detailed:"Правильная резолюция содержит: 1) ФИО исполнителя (начальник отдела экономического развития); 2) содержание поручения (подготовить ответ); 3) срок исполнения. Пример: «Начальнику отдела экономического развития Сидорову С.С. Подготовить ответ в 3-дневный срок. Иванов И.И. 02.12.2026»."},
+{title:"✍️ Кейс 2: Резолюция",source:"Глава рассмотрел письмо. Требуется оформить резолюцию: поручить начальнику отдела экономического развития подготовить ответ. Документ на контроле.",timeLimit:240,docType:"resolution",steps:[
+{question:"Где размещается резолюция (реквизит 21)?",type:"choice",options:[
+{text:"В верхней части лицевой стороны первого листа на свободном от текста месте",correct:true,feedback:"✅ Верно!",detailed:"П. 5.21 ГОСТ Р 7.0.97-2016: резолюция размещается в верхней части лицевой стороны первого листа на свободном от текста месте. Если места нет — на отдельном листе-фишке."},
+{text:"Внизу документа под текстом",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция всегда в ВЕРХНЕЙ части первого листа."},
+{text:"На оборотной стороне",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — на ЛИЦЕВОЙ стороне. Оборотная сторона используется для виз согласования и т.п."}]},
+{question:"Напишите текст резолюции (исполнитель, поручение, срок, подпись, дата)",type:"text",keywords:["начальник","отдел","эконом","подготов","ответ","срок","иванов"],feedback:"✅ Хорошая резолюция!",detailed:"Правильная резолюция содержит: адресата поручения (в дательном падеже: «Начальнику отдела экономического развития Сидорову С. С.»), содержание поручения, срок, подпись руководителя с расшифровкой в формате «И. И. Иванов» и дату."},
 {question:"Как исчисляется срок исполнения?",type:"choice",options:[
-{text:"В календарных днях со дня, следующего за днём регистрации",correct:true,feedback:"✅ Верно!",detailed:"По общему правилу (Методические рекомендации ВНИИДАД) сроки исчисляются в КАЛЕНДАРНЫХ днях, начиная со дня, СЛЕДУЮЩЕГО за днём регистрации документа. Это правило действует, если в резолюции не указано иное."},
-{text:"В рабочих днях со дня регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"По умолчанию сроки — в КАЛЕНДАРНЫХ днях, а не рабочих. И начинать счёт нужно со СЛЕДУЮЩЕГО дня после регистрации, а не с дня регистрации."},
-{text:"Со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок исчисляется со дня, следующего за днём РЕГИСТРАЦИИ, а не поступления. Регистрация и поступление могут быть в разные дни."}]},
-{question:"Как оформляется контроль?",type:"choice",options:[
-{text:"Штамп «К» в правом верхнем углу + срок",correct:true,feedback:"✅ Верно!",detailed:"Отметка о контроле (реквизит 24 по ГОСТ Р 7.0.97-2016) проставляется в правом верхнем углу первого листа. Формат: слово «Контроль» или буква «К» + дата исполнения. Дополнительно в СЭД делается запись о постановке на контроль."},
-{text:"Только устная договорённость",correct:false,feedback:"❌ Ошибка!",detailed:"Контроль должен быть оформлен ДОКУМЕНТАЛЬНО. Устная договорённость не обеспечивает отслеживания исполнения и может привести к просрочке."},
-{text:"Достаточно пометки в резолюции",correct:false,feedback:"❌ Ошибка!",detailed:"Пометка в резолюции — это поручение, а не отметка о контроле. Нужен ОТДЕЛЬНЫЙ штамп «К» и запись в СЭД для автоматического отслеживания срока."}]}
+{text:"В календарных днях со дня, следующего за днём регистрации",correct:true,feedback:"✅ Верно!",detailed:"По Методическим рекомендациям ВНИИДАД сроки исчисляются в КАЛЕНДАРНЫХ днях, начиная со дня, СЛЕДУЮЩЕГО за днём регистрации (если в резолюции не указано иное)."},
+{text:"В рабочих днях со дня регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"По умолчанию — календарные дни, счёт со СЛЕДУЮЩЕГО дня после регистрации."},
+{text:"Со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок — со дня, следующего за днём РЕГИСТРАЦИИ, а не поступления."}]},
+{question:"Как оформляется отметка о контроле (реквизит 31)?",type:"choice",options:[
+{text:"В правом верхнем углу первого листа + запись в СЭД",correct:true,feedback:"✅ Верно!",detailed:"П. 5.31 ГОСТ Р 7.0.97-2016: отметка о контроле проставляется в ПРАВОМ верхнем углу лицевой стороны первого листа (штамп «К» или «Контроль» + срок). Дополнительно — запись в СЭД."},
+{text:"Только устная договорённость с исполнителем",correct:false,feedback:"❌ Ошибка!",detailed:"Контроль оформляется ДОКУМЕНТАЛЬНО — штамп и запись в СЭД."},
+{text:"Достаточно слова «контроль» в резолюции",correct:false,feedback:"❌ Ошибка!",detailed:"Нужна отдельная отметка о контроле (реквизит 31) и запись в СЭД для автоматического отслеживания."}]}
 ]},
-{title:"📤 Кейс 3: Исходящее письмо",icon:"📤",source:"Исполнитель подготовил проект ответа на письмо министерства. Нужно оформить исходящее письмо на бланке администрации.",timeLimit:300,docType:"outgoing",steps:[
+{title:"📤 Кейс 3: Исходящее письмо",source:"Исполнитель подготовил проект ответа на письмо министерства. Нужно оформить исходящее письмо на бланке администрации.",timeLimit:300,docType:"outgoing",steps:[
 {question:"Какой бланк выбрать?",type:"choice",options:[
-{text:"Бланк органа власти (администрации)",correct:true,feedback:"✅ Верно!",detailed:"Если письмо подписывает руководитель органа (глава администрации) — используется бланк ОРГАНА. Бланк подразделения используется только для писем, подписываемых руководителем подразделения."},
-{text:"Бланк подразделения",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк подразделения (отдела) используется только если письмо подписывает начальник отдела. Здесь письмо подписывает глава администрации — значит, нужен бланк органа."},
-{text:"Любой бланк",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк должен соответствовать уровню подписанта. Это требование ГОСТ Р 7.0.97-2016 и Инструкции по делопроизводству организации."}]},
-{question:"Какие реквизиты обязательны по ГОСТ?",type:"choice",options:[
-{text:"Наименование, дата, номер, адресат, заголовок, текст, подпись, исполнитель",correct:true,feedback:"✅ Верно!",detailed:"ГОСТ Р 7.0.97-2016 устанавливает состав реквизитов. Для письма обязательны: наименование организации (01), дата (04), регистрационный номер (05), адресат (06), заголовок к тексту (08), текст (10), подпись (13), исполнитель (27)."},
-{text:"Только дата, текст и подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Это минимальный набор для простого документа, но для официального письма по ГОСТу требуется полный набор реквизитов, включая адресата, заголовок, номер и исполнителя."},
-{text:"Адресат, текст и номер",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает наименования организации, даты, заголовка, подписи и исполнителя. Все эти реквизиты обязательны по ГОСТ Р 7.0.97-2016."}]},
-{question:"Что обязательно в письме-ответе?",type:"choice",options:[
-{text:"Ссылка на номер и дату входящего",correct:true,feedback:"✅ Верно!",detailed:"В письме-ответе ОБЯЗАТЕЛЬНО указывается ссылка на регистрационный номер и дату входящего документа. Это обеспечивает связность переписки и позволяет адресату быстро найти исходный запрос."},
-{text:"Только текст ответа",correct:false,feedback:"❌ Ошибка!",detailed:"Без ссылки на входящий документ адресат не поймёт, на какой запрос отвечает письмо. Это нарушает деловую практику и затрудняет работу с корреспонденцией."},
-{text:"Копия входящего письма",correct:false,feedback:"❌ Ошибка!",detailed:"Копия входящего не прикладывается к ответу. Нужна только ССЫЛКА на номер и дату. Копия может быть приложена только в исключительных случаях (например, при сложной переписке)."}]},
-{question:"Когда регистрируется исходящий?",type:"choice",options:[
-{text:"В день подписания",correct:true,feedback:"✅ Верно!",detailed:"Исходящий документ регистрируется в день подписания или отправления (п. 4.6 Методических рекомендаций ВНИИДАД). Регистрация ДО подписания недопустима — номер присваивается только подписанному документу."},
-{text:"До подписания",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация до подписания — грубая ошибка. Если документ не будет подписан (например, отправлен на доработку), номер останется «висящим» в журнале."},
-{text:"Через 3 дня",correct:false,feedback:"❌ Ошибка!",detailed:"Задержка регистрации недопустима. Исходящий регистрируется в день подписания/отправления для обеспечения оперативности и контроля."}]},
+{text:"Бланк органа власти (администрации)",correct:true,feedback:"✅ Верно!",detailed:"Если письмо подписывает руководитель органа (глава администрации) — используется бланк ОРГАНА. Бланк подразделения — только для писем от имени подразделения."},
+{text:"Бланк структурного подразделения",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк отдела используется только если письмо подписывает начальник отдела. Здесь подписант — глава администрации."},
+{text:"Любой бланк",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк должен соответствовать уровню подписанта — требование ГОСТ Р 7.0.97-2016."}]},
+{question:"Какие реквизиты обязательны для письма по ГОСТ?",type:"choice",options:[
+{text:"Наименование организации, дата, номер, адресат, ссылка на входящий, заголовок, текст, подпись, отметка об исполнителе",correct:true,feedback:"✅ Верно!",detailed:"ГОСТ Р 7.0.97-2016 (раздел 4) устанавливает состав реквизитов. Для письма-ответа обязательны: 01, 04, 05, 11 (адресат), 12 (ссылка на № и дату входящего), 13 (заголовок), 14 (текст), 22 (подпись), 32 (исполнитель)."},
+{text:"Только дата, текст и подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает адресата, номера, заголовка, ссылки на входящий и отметки об исполнителе."},
+{text:"Адресат, текст и номер",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает наименования организации, даты, заголовка, подписи и исполнителя."}]},
+{question:"Как оформляется реквизит «Ссылка на регистрационный номер и дату» (12)?",type:"choice",options:[
+{text:"Отдельной строкой под адресатом: «На № 1234-ОД от 01.12.2026»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.12 ГОСТ Р 7.0.97-2016: реквизит оформляется словом «На» с указанием номера и даты входящего документа, размещается под реквизитом «Адресат»."},
+{text:"В тексте письма в виде предложения",correct:false,feedback:"❌ Ошибка!",detailed:"Ссылка — самостоятельный реквизит 12, оформляемый отдельной строкой, а не часть текста."},
+{text:"Не оформляется, это необязательно",correct:false,feedback:"❌ Ошибка!",detailed:"Для письма-ответа реквизит 12 обязателен — иначе адресат не поймёт, на что ответ."}]},
+{question:"Как правильно оформляется расшифровка подписи (реквизит 22)?",type:"choice",options:[
+{text:"Инициалы, фамилия: «И. И. Иванов»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.22 ГОСТ Р 7.0.97-2016: расшифровка подписи — инициалы, ФАМИЛИЯ (И. И. Иванов). Инициалы пишутся ПЕРЕД фамилией и разделяются пробелом."},
+{text:"Фамилия, инициалы: «Иванов И. И.»",correct:false,feedback:"❌ Ошибка!",detailed:"По п. 5.22 ГОСТ расшифровка подписи — ИНИЦИАЛЫ, ФАМИЛИЯ. Порядок «Иванов И. И.» неверен для подписи (но допустим для адресата в дательном падеже)."},
+{text:"Только фамилия",correct:false,feedback:"❌ Ошибка!",detailed:"Без инициалов подпись не идентифицирует должностное лицо однозначно."}]},
+{question:"Когда регистрируется исходящий документ?",type:"choice",options:[
+{text:"В день подписания (отправления)",correct:true,feedback:"✅ Верно!",detailed:"П. 4.6 Методических рекомендаций ВНИИДАД: исходящий регистрируется в день подписания/отправления. Номер присваивается только подписанному документу."},
+{text:"До подписания руководителем",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация до подписания недопустима: если документ уйдёт на доработку, номер «повиснет» в журнале."},
+{text:"Через 3 дня после отправления",correct:false,feedback:"❌ Ошибка!",detailed:"Задержка регистрации нарушает контроль и оперативность документооборота."}]},
 {question:"Как связать документы в СЭД?",type:"choice",options:[
-{text:"Создать связку «ответ на»",correct:true,feedback:"✅ Верно!",detailed:"В СЭД создаётся явная связка между входящим и исходящим документами (тип связи «ответ на»). Это позволяет отслеживать всю переписку по одному вопросу и автоматически закрывать входящий при отправке ответа."},
-{text:"Ничего не делать",correct:false,feedback:"❌ Ошибка!",detailed:"Без явной связки в СЭД документы не связаны. Это затрудняет поиск, отчётность и контроль исполнения."},
-{text:"Указать номер только в тексте",correct:false,feedback:"❌ Ошибка!",detailed:"Ссылка в тексте — это хорошо, но в СЭД нужна ФОРМАЛЬНАЯ связка для автоматической обработки. Только текстовой ссылки недостаточно."}]}
+{text:"Создать связь «ответ на» между входящим и исходящим",correct:true,feedback:"✅ Верно!",detailed:"В СЭД создаётся явная связь между входящим и исходящим (тип «ответ на»). Это позволяет отслеживать переписку и автоматически закрывать входящий при отправке ответа."},
+{text:"Ничего не делать",correct:false,feedback:"❌ Ошибка!",detailed:"Без связи в СЭД документы формально не связаны — затрудняется поиск и контроль."},
+{text:"Достаточно ссылки в тексте",correct:false,feedback:"❌ Ошибка!",detailed:"Ссылка в тексте (реквизит 12) и связь в СЭД — это разные вещи, нужны обе."}]}
 ]},
-{title:"📋 Кейс 4: Приказ по личному составу",icon:"📋",source:"Отдел кадров подготовил приказ о приёме сотрудника. Приказ подписан. Требуется зарегистрировать и подшить.",timeLimit:240,docType:"order",steps:[
-{question:"На каком бланке оформляется приказ?",type:"choice",options:[
-{text:"На специальном бланке для приказов по личному составу",correct:true,feedback:"✅ Верно!",detailed:"Приказы по личному составу оформляются на специальном бланке (или на общем бланке приказа с указанием вида «по личному составу»). Это требование Инструкции по делопроизводству и ГОСТ Р 7.0.97-2016."},
-{text:"На любом бланке",correct:false,feedback:"❌ Ошибка!",detailed:"Использование «любого» бланка недопустимо. Бланк должен соответствовать виду документа. Приказы по личному составу имеют отдельный бланк или отдельную серию нумерации."},
-{text:"На бланке письма",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк письма — для писем. Приказы оформляются на бланке приказа. Смешение видов документов нарушает систему делопроизводства."}]},
-{question:"Как нумеруются кадровые приказы?",type:"choice",options:[
-{text:"Отдельно, с индексом «л/с»",correct:true,feedback:"✅ Верно!",detailed:"Приказы по личному составу нумеруются ОТДЕЛЬНО от приказов по основной деятельности. Обычно используется индекс «л/с» (например, № 45-л/с). Это обеспечивает раздельный учёт и разные сроки хранения."},
-{text:"В общем журнале",correct:false,feedback:"❌ Ошибка!",detailed:"Смешение нумерации приказов по основной деятельности и по личному составу недопустимо. У них разные сроки хранения (75 лет для кадровых, 5 лет для основных — по Приказу Росархива № 236)."},
-{text:"По алфавиту",correct:false,feedback:"❌ Ошибка!",detailed:"Нумерация приказов — ХРОНОЛОГИЧЕСКАЯ (по порядку издания в течение года), а не по алфавиту. Это обеспечивает однозначную идентификацию."}]},
+{title:"📋 Кейс 4: Приказ по личному составу",source:"Отдел кадров подготовил приказ о приёме сотрудника. Приказ подписан. Требуется зарегистрировать и подшить.",timeLimit:240,docType:"order",steps:[
+{question:"На каком бланке оформляется приказ по личному составу?",type:"choice",options:[
+{text:"На бланке приказа с указанием вида («по личному составу»)",correct:true,feedback:"✅ Верно!",detailed:"ГОСТ Р 7.0.97-2016 предусматривает бланк приказа; для приказов по личному составу используется отдельный бланк или общий с указанием вида документа."},
+{text:"На любом бланке организации",correct:false,feedback:"❌ Ошибка!",detailed:"Вид бланка должен соответствовать виду документа."},
+{text:"На бланке письма",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк письма — для писем. Приказ оформляется на бланке приказа."}]},
+{question:"Как нумеруются приказы по личному составу?",type:"choice",options:[
+{text:"Отдельной нумерацией, часто с индексом «л/с»",correct:true,feedback:"✅ Верно!",detailed:"Приказы по личному составу нумеруются ОТДЕЛЬНО от приказов по основной деятельности (например, № 45-л/с). Это обеспечивает раздельный учёт и разные сроки хранения."},
+{text:"В общем журнале с приказами по основной деятельности",correct:false,feedback:"❌ Ошибка!",detailed:"Смешение нумерации недопустимо: у кадровых приказов другие сроки хранения (75/50 лет) и особый режим доступа."},
+{text:"По алфавиту фамилий сотрудников",correct:false,feedback:"❌ Ошибка!",detailed:"Нумерация хронологическая — по порядку издания в пределах календарного года."}]},
 {question:"Когда регистрируется приказ?",type:"choice",options:[
-{text:"В день подписания",correct:true,feedback:"✅ Верно!",detailed:"Приказ регистрируется в день подписания (п. 4.6 Методических рекомендаций ВНИИДАД). Задержка регистрации нарушает сроки ознакомления сотрудников и вступления приказа в силу."},
-{text:"В течение 3 дней",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация приказа — в день подписания. 3 дня — это срок для ознакомления сотрудников с приказом под роспись, но не для регистрации."},
-{text:"После ознакомления сотрудника",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала регистрация, потом ознакомление. Ознакомление под роспись делается на самом приказе или в листе ознакомления."}]},
-{question:"Куда подшивается приказ?",type:"choice",options:[
-{text:"В дело «Приказы по личному составу»",correct:true,feedback:"✅ Верно!",detailed:"Приказ подшивается в дело согласно номенклатуре дел. Для кадровых приказов — отдельное дело «Приказы по личному составу» со сроком хранения 75 лет (Приказ Росархива № 236)."},
-{text:"В любое свободное дело",correct:false,feedback:"❌ Ошибка!",detailed:"Подшивка «в любое дело» недопустима. Номенклатура дел — обязательный документ организации, и подшивка должна соответствовать ей."},
-{text:"Оставляется в отделе кадров",correct:false,feedback:"❌ Ошибка!",detailed:"Все приказы после исполнения подшиваются в дела. Хранение «в отделе кадров без подшивки» нарушает систему делопроизводства и затрудняет архивную работу."}]}
+{text:"В день подписания",correct:true,feedback:"✅ Верно!",detailed:"Приказ регистрируется в день подписания. Задержка нарушает сроки ознакомления работников."},
+{text:"В течение 3 дней после подписания",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — ориентировочный срок ознакомления работника с приказом (ст. 68 ТК РФ для приёма), но регистрация — в день подписания."},
+{text:"После ознакомления сотрудника под роспись",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала регистрация, затем ознакомление."}]},
+{question:"В какое дело подшивается приказ?",type:"choice",options:[
+{text:"В дело «Приказы по личному составу» (срок хранения 75 лет / 50 лет с 2003 г.)",correct:true,feedback:"✅ Верно!",detailed:"По Приказу Росархива № 236 от 20.12.2019: приказы по личному составу — 75 лет (созданные до 01.01.2003), 50 лет (созданные после). Подшиваются в отдельное дело по номенклатуре."},
+{text:"В дело «Приказы по основной деятельности»",correct:false,feedback:"❌ Ошибка!",detailed:"Смешение видов приказов в одном деле недопустимо — разные сроки хранения и режим доступа."},
+{text:"Оставляется в отделе кадров без подшивки",correct:false,feedback:"❌ Ошибка!",detailed:"Все приказы подшиваются в дела согласно номенклатуре."}]}
 ]},
-{title:"📨 Кейс 5: Обращение гражданина",icon:"📨",source:"В администрацию поступило обращение гражданина с жалобой на ремонт дороги. Адресовано главе, доставлено почтой.",timeLimit:300,docType:"appeal",steps:[
-{question:"В какой срок регистрировать обращение?",type:"choice",options:[
-{text:"В течение 3 дней с момента поступления",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59 «О порядке рассмотрения обращений граждан РФ»: обращение регистрируется в течение 3 дней с момента поступления в государственный орган."},
-{text:"В день поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Закон даёт 3 дня, а не требует регистрации в день поступления. Хотя на практике стараются регистрировать быстрее, формально срок — 3 дня."},
-{text:"В течение 7 дней",correct:false,feedback:"❌ Ошибка!",detailed:"7 дней — это срок ПЕРЕНАПРАВЛЕНИЯ обращения в другой орган (если вопрос не в компетенции). Регистрация — 3 дня."}]},
-{question:"Какие данные обязательны в карточке?",type:"choice",options:[
-{text:"ФИО, адрес, категория, краткое содержание",correct:true,feedback:"✅ Верно!",detailed:"Карточка обращения должна содержать: ФИО гражданина, почтовый адрес (для ответа), категорию вопроса (для статистики и маршрутизации), краткое содержание (для быстрого ознакомления)."},
-{text:"Только ФИО и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Без адреса невозможно направить ответ. Без категории — невозможно правильно маршрутизировать обращение и вести статистику."},
-{text:"Только содержание",correct:false,feedback:"❌ Ошибка!",detailed:"Без ФИО и адреса обращение анонимно — такие обращения по ФЗ-59 не рассматриваются (кроме сообщений о преступлениях)."}]},
-{question:"Срок рассмотрения обращения?",type:"choice",options:[
-{text:"30 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 12 ФЗ-59: обращение рассматривается в течение 30 дней со дня регистрации. В исключительных случаях руководитель может продлить срок ещё на 30 дней с уведомлением гражданина."},
-{text:"30 дней со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок исчисляется со дня РЕГИСТРАЦИИ, а не поступления. Между поступлением и регистрацией может пройти до 3 дней — это важно для соблюдения сроков."},
-{text:"15 дней",correct:false,feedback:"❌ Ошибка!",detailed:"15 дней — это срок для обращений, не требующих дополнительной проверки (по некоторым региональным законам). Общий срок по ФЗ-59 — 30 дней."}]},
-{question:"Как направить ответ?",type:"choice",options:[
-{text:"По почтовому адресу из обращения",correct:true,feedback:"✅ Верно!",detailed:"Ответ направляется по адресу, указанному в обращении, в той форме, которую просил гражданин (письменно по почте или электронно). Это требование ст. 10 ФЗ-59."},
-{text:"По электронной почте",correct:false,feedback:"❌ Ошибка!",detailed:"Если гражданин указал почтовый адрес и просил письменный ответ — нужно направить по почте. Направление по email возможно только если гражданин сам указал email и согласился на такой формат."},
-{text:"Через курьера",correct:false,feedback:"❌ Ошибка!",detailed:"Курьерская доставка не предусмотрена ФЗ-59. Ответ направляется почтой или электронно."}]},
-{question:"Что делать после ответа?",type:"choice",options:[
-{text:"Закрыть обращение в СЭД с результатом",correct:true,feedback:"✅ Верно!",detailed:"После направления ответа обращение закрывается в СЭД с указанием результата рассмотрения (удовлетворено, отказано, разъяснено и т.д.). Это обеспечивает полноту отчётности."},
-{text:"Оставить открытым",correct:false,feedback:"❌ Ошибка!",detailed:"Открытое обращение после ответа «висит» как неисполненное. Это искажает статистику и затрудняет контроль."},
-{text:"Удалить из СЭД",correct:false,feedback:"❌ Ошибка!",detailed:"Обращения не удаляются — они хранятся в соответствии с номенклатурой дел (обычно 5 лет). Удаление нарушает требования к хранению."}]}
+{title:"📨 Кейс 5: Обращение гражданина",source:"В администрацию поступило письменное обращение гражданина с жалобой на некачественный ремонт дороги. Адресовано главе, доставлено почтой.",timeLimit:300,docType:"appeal",steps:[
+{question:"В какой срок зарегистрировать обращение?",type:"choice",options:[
+{text:"В течение 3 дней с момента поступления",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59 «О порядке рассмотрения обращений граждан РФ»: обращение регистрируется в течение 3 дней со дня поступления."},
+{text:"В течение 7 дней",correct:false,feedback:"❌ Ошибка!",detailed:"7 дней — срок перенаправления обращения по подведомственности. Регистрация — 3 дня."},
+{text:"Можно не регистрировать",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация обязательна — с неё исчисляется срок рассмотрения."}]},
+{question:"Какие данные внести в карточку обращения?",type:"choice",options:[
+{text:"ФИО, почтовый адрес, категория вопроса, краткое содержание",correct:true,feedback:"✅ Верно!",detailed:"Карточка содержит: ФИО заявителя, почтовый адрес (для ответа), категорию (для маршрутизации и статистики), краткое содержание."},
+{text:"Только ФИО и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Без адреса невозможно направить ответ; без категории — маршрутизировать."},
+{text:"Только краткое содержание",correct:false,feedback:"❌ Ошибка!",detailed:"Обезличенное обращение (без ФИО и адреса) по ст. 11 ФЗ-59 не рассматривается (кроме сообщений о преступлениях)."}]},
+{question:"Какой срок рассмотрения обращения?",type:"choice",options:[
+{text:"30 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 12 ФЗ-59: обращение рассматривается в течение 30 дней со дня РЕГИСТРАЦИИ. В исключительных случаях срок может быть продлён ещё на 30 дней с уведомлением гражданина."},
+{text:"30 дней со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок исчисляется со дня регистрации, а не поступления. Между ними может пройти до 3 дней."},
+{text:"15 дней",correct:false,feedback:"❌ Ошибка!",detailed:"Общий срок — 30 дней."}]},
+{question:"Как направить ответ гражданину?",type:"choice",options:[
+{text:"По почтовому адресу, указанному в обращении",correct:true,feedback:"✅ Верно!",detailed:"Ст. 10 ФЗ-59: ответ направляется по почтовому адресу, указанному в обращении (или в электронном виде — если гражданин указал email и просил так)."},
+{text:"По электронной почте, если гражданин просил почтой",correct:false,feedback:"❌ Ошибка!",detailed:"Ответ направляется способом, соответствующим просьбе заявителя. Игнорирование просьбы — нарушение."},
+{text:"Не направлять, обращение закрыто",correct:false,feedback:"❌ Ошибка!",detailed:"По ст. 12 ФЗ-59 гражданину ОБЯЗАТЕЛЬНО направляется мотивированный ответ."}]},
+{question:"Что сделать в СЭД после направления ответа?",type:"choice",options:[
+{text:"Закрыть обращение с указанием результата рассмотрения",correct:true,feedback:"✅ Верно!",detailed:"Обращение закрывается в СЭД с указанием результата (удовлетворено / отказано / разъяснено). Обращение не удаляется — хранится по номенклатуре (5 лет)."},
+{text:"Оставить открытым",correct:false,feedback:"❌ Ошибка!",detailed:"Открытое обращение искажает статистику и контроль."},
+{text:"Удалить из СЭД",correct:false,feedback:"❌ Ошибка!",detailed:"Удаление нарушает требования к учёту и хранению обращений."}]}
 ]},
-{title:"🗂️ Кейс 6: Формирование дел",icon:"🗂️",source:"Закончился год. Нужно сформировать документы в дела по номенклатуре и провести отбор для экспертизы ценности.",timeLimit:300,docType:"filing",steps:[
-{question:"Что делать в первую очередь?",type:"choice",options:[
-{text:"Проверить подшивку по номенклатуре",correct:true,feedback:"✅ Верно!",detailed:"Первый шаг формирования дел — проверка полноты подшивки документов в дела согласно номенклатуре. Только после этого проводится систематизация и отбор."},
-{text:"Сразу уничтожить документы",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение — последний этап, после экспертизы ценности и утверждения акта ЭПК. Нельзя уничтожать без процедуры."},
-{text:"Передать всё в архив",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала формируется дело по номенклатуре, проводится отбор, и только потом дела передаются в архив организации."}]},
-{question:"Как систематизировать документы?",type:"choice",options:[
-{text:"По хронологии, номерам или алфавиту",correct:true,feedback:"✅ Верно!",detailed:"Систематизация зависит от вида дела: хронология — для приказов, входящих писем; по номерам — для договоров; по алфавиту — для личных дел. Принцип указывается в номенклатуре дел."},
-{text:"В произвольном порядке",correct:false,feedback:"❌ Ошибка!",detailed:"Произвольный порядок недопустим. Документы систематизируются по определённому принципу для обеспечения быстрого поиска."},
-{text:"Только по алфавиту",correct:false,feedback:"❌ Ошибка!",detailed:"Алфавит — не единственный принцип. Для многих дел важна хронология или нумерация."}]},
-{question:"Где хранятся документы до 10 лет?",type:"choice",options:[
-{text:"В подразделениях, потом — к уничтожению",correct:true,feedback:"✅ Верно!",detailed:"Документы со сроками хранения до 10 лет включительно хранятся в структурных подразделениях. По истечении сроков — подлежат уничтожению по акту ЭПК (Приказ Росархива № 236)."},
-{text:"Сразу в госархиве",correct:false,feedback:"❌ Ошибка!",detailed:"В государственный архив передаются только документы с постоянным сроком хранения или свыше 10 лет. Временные документы остаются в организации."},
-{text:"В канцелярии бессрочно",correct:false,feedback:"❌ Ошибка!",detailed:"Бессрочное хранение временных документов нарушает требования. Они подлежат уничтожению после истечения срока."}]},
-{question:"Что нужно для уничтожения?",type:"choice",options:[
-{text:"Акт, утверждённый ЭПК",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение документов производится только после утверждения акта о выделении к уничтожению экспертно-проверочной комиссией (ЭПК) организации. Это требование Приказа Росархива № 236."},
-{text:"Решение руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Решения руководителя недостаточно. Нужен акт ЭПК — коллегиального органа, который проводит экспертизу ценности."},
-{text:"Просто выбросить",correct:false,feedback:"❌ Ошибка!",detailed:"«Просто выбросить» — грубое нарушение. Уничтожение проводится по установленному порядку (обычно shredding или сжигание) с составлением акта."}]}
+{title:"🗂️ Кейс 6: Формирование дел",source:"Закончился календарный год. Нужно сформировать исполненные документы в дела по номенклатуре и подготовить отбор для экспертизы ценности.",timeLimit:300,docType:"filing",steps:[
+{question:"С чего начать формирование дел?",type:"choice",options:[
+{text:"Проверить, что все исполненные документы подшиты в дела согласно номенклатуре",correct:true,feedback:"✅ Верно!",detailed:"Первый шаг — проверка полноты подшивки по номенклатуре дел. Только затем — систематизация и отбор."},
+{text:"Сразу уничтожить документы с истёкшими сроками",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение — последний этап, после экспертизы и утверждённого акта ЭПК."},
+{text:"Передать все документы в архив",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала формирование дел, затем — передача в архив организации."}]},
+{question:"Как систематизировать документы внутри дела?",type:"choice",options:[
+{text:"По хронологии, номерам или алфавиту — в зависимости от вида дела",correct:true,feedback:"✅ Верно!",detailed:"Принцип систематизации зависит от вида дела: хронология — для приказов и писем; по номерам — для договоров; по алфавиту — для личных дел. Принцип закрепляется в номенклатуре."},
+{text:"В произвольном порядке",correct:false,feedback:"❌ Ошибка!",detailed:"Произвольный порядок нарушает требования к формированию дел."},
+{text:"Всегда только по алфавиту",correct:false,feedback:"❌ Ошибка!",detailed:"Алфавит — не универсальный принцип."}]},
+{question:"Где хранятся документы со сроками до 10 лет включительно?",type:"choice",options:[
+{text:"В структурных подразделениях, по истечении срока — к уничтожению",correct:true,feedback:"✅ Верно!",detailed:"По Приказу Росархива № 236: документы со сроками до 10 лет хранятся в подразделениях, затем выделяются к уничтожению по акту ЭПК. В архив организации передаются дела свыше 10 лет и постоянного хранения."},
+{text:"Сразу передаются в государственный архив",correct:false,feedback:"❌ Ошибка!",detailed:"В государственный архив передаются документы постоянного хранения (обычно после 10 лет в архиве организации)." },
+{text:"Хранятся у секретаря бессрочно",correct:false,feedback:"❌ Ошибка!",detailed:"Бессрочное хранение временных документов нарушает требования."}]},
+{question:"Что необходимо для уничтожения документов?",type:"choice",options:[
+{text:"Акт о выделении к уничтожению, утверждённый ЭПК",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение — только на основании акта о выделении документов к уничтожению, утверждённого руководителем после рассмотрения экспертно-проверочной комиссией (ЭПК)."},
+{text:"Решение руководителя без акта",correct:false,feedback:"❌ Ошибка!",detailed:"Без утверждённого ЭПК акта уничтожение незаконно."},
+{text:"Выбросить после истечения срока",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение проводится установленным способом (шредер/переработка) с оформлением."}]}
 ]},
-{title:"🔐 Кейс 7: Электронный документ с ЭП",icon:"🔐",source:"В СЭД по МЭДО поступил электронный документ, подписанный УКЭП. Нужно проверить подпись и зарегистрировать.",timeLimit:240,docType:"electronic",steps:[
+{title:"🔐 Кейс 7: Электронный документ с ЭП",source:"В СЭД по каналу МЭДО поступил электронный документ от другого органа власти, подписанный УКЭП. Требуется принять, проверить и зарегистрировать.",timeLimit:240,docType:"electronic",steps:[
 {question:"Что проверить в первую очередь?",type:"choice",options:[
-{text:"Статус электронной подписи",correct:true,feedback:"✅ Верно!",detailed:"Первичная проверка электронного документа — проверка статуса электронной подписи (валидность сертификата, срок действия, отсутствие отзыва). Без валидной ЭП документ не имеет юридической силы."},
-{text:"Содержание документа",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала проверяется подпись — без неё документ не имеет юридической силы. Проверка содержания — после подтверждения валидности подписи."},
-{text:"Распечатать документ",correct:false,feedback:"❌ Ошибка!",detailed:"Электронный документ с ЭП работает в электронном виде. Распечатка лишает документ юридической силы (ЭП остаётся только в электронной форме)."}]},
-{question:"Какие реквизиты обязательны?",type:"choice",options:[
-{text:"Дата, номер, подпись и расшифровка",correct:true,feedback:"✅ Верно!",detailed:"Для электронного документа обязательны: дата, исходящий номер, электронная подпись и расшифровка подписи (ФИО подписанта). Это обеспечивает идентификацию и юридическую значимость."},
-{text:"Только текст",correct:false,feedback:"❌ Ошибка!",detailed:"Без даты, номера и подписи документ не имеет юридической силы и не может быть зарегистрирован."},
-{text:"Только подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает даты и номера — обязательных реквизитов по ГОСТ Р 7.0.97-2016."}]},
-{question:"Если подпись валидна — что делать?",type:"choice",options:[
-{text:"Зарегистрировать в СЭД",correct:true,feedback:"✅ Верно!",detailed:"При валидной подписи и полных реквизитах документ регистрируется в СЭД с присвоением входящего номера. Работа ведётся в электронном виде."},
-{text:"Распечатать и зарегистрировать как бумажный",correct:false,feedback:"❌ Ошибка!",detailed:"Электронный документ регистрируется в электронном виде. Распечатка и регистрация как бумажного — нарушение, теряется юридическая сила ЭП."},
-{text:"Отправить обратно",correct:false,feedback:"❌ Ошибка!",detailed:"Если подпись валидна — документ принимается и регистрируется. Отправка обратно без оснований недопустима."}]},
-{question:"Если подпись недействительна?",type:"choice",options:[
-{text:"Уведомление об отказе с причиной",correct:true,feedback:"✅ Верно!",detailed:"При недействительной подписи формируется уведомление об отказе в регистрации с указанием конкретной причины (истёк сертификат, отозван, не соответствует отправителю и т.д.)."},
-{text:"Всё равно зарегистрировать",correct:false,feedback:"❌ Ошибка!",detailed:"Документ с недействительной подписью не имеет юридической силы. Регистрация такого документа — грубое нарушение."},
-{text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Игнорирование проблемы с подписью недопустимо. Нужно либо запросить документ с валидной подписью, либо оформить отказ."}]}
+{text:"Статус электронной подписи: валидность сертификата, срок действия, отсутствие отзыва",correct:true,feedback:"✅ Верно!",detailed:"Средствами СЭД проверяется статус УКЭП: действительность сертификата, срок его действия, отсутствие в реестре отозванных сертификатов. Без валидной ЭП документ не имеет юридической силы."},
+{text:"Содержание документа",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала — проверка подписи, затем содержание."},
+{text:"Распечатать документ",correct:false,feedback:"❌ Ошибка!",detailed:"Распечатка электронного документа лишает его юридической силы ЭП (подпись существует только в электронной форме)."}]},
+{question:"Какие реквизиты обязательны для электронного документа?",type:"choice",options:[
+{text:"Дата, регистрационный номер, подпись с расшифровкой (инициалы, фамилия)",correct:true,feedback:"✅ Верно!",detailed:"Электронный документ должен содержать обязательные реквизиты по ГОСТ Р 7.0.97-2016, включая дату, номер и ЭП с расшифровкой в формате «И. И. Иванов»."},
+{text:"Только текст",correct:false,feedback:"❌ Ошибка!",detailed:"Без даты, номера и подписи документ не имеет юридической силы."},
+{text:"Только подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает даты и регистрационного номера."}]},
+{question:"Если подпись валидна и реквизиты в порядке?",type:"choice",options:[
+{text:"Зарегистрировать в СЭД, присвоив входящий номер",correct:true,feedback:"✅ Верно!",detailed:"Документ регистрируется в СЭД с присвоением входящего регистрационного номера, работа ведётся в электронном виде."},
+{text:"Распечатать и зарегистрировать как бумажный",correct:false,feedback:"❌ Ошибка!",detailed:"Электронный документ регистрируется в электронном виде. Дублирующая бумажная регистрация нарушает однократность регистрации."},
+{text:"Отправить обратно отправителю",correct:false,feedback:"❌ Ошибка!",detailed:"Валидный документ принимается без вопросов."}]},
+{question:"Что делать, если подпись недействительна?",type:"choice",options:[
+{text:"Сформировать уведомление об отказе в регистрации с конкретной причиной",correct:true,feedback:"✅ Верно!",detailed:"Формируется уведомление об отказе с указанием причины (сертификат отозван, истёк срок, подпись не соответствует отправителю). Документ возвращается отправителю для переоформления."},
+{text:"Зарегистрировать, но с пометкой",correct:false,feedback:"❌ Ошибка!",detailed:"Документ с недействительной ЭП не имеет юридической силы — регистрация недопустима."},
+{text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Проблема с подписью требует оформления отказа и уведомления отправителя."}]}
 ]},
-{title:"🔒 Кейс 8: Конфиденциальный документ",icon:"🔒",source:"В канцелярию поступил документ с грифом «Для служебного пользования» (ДСП). Требуется правильно его обработать, зарегистрировать и обеспечить сохранность.",timeLimit:240,docType:"confidential",steps:[
-{question:"Как регистрируется документ с грифом ДСП?",type:"choice",options:[
-{text:"В отдельном журнале для конфиденциальных документов",correct:true,feedback:"✅ Верно!",detailed:"Документы с грифом ДСП регистрируются в ОТДЕЛЬНОМ журнале (или отдельной картотеке в СЭД с ограниченным доступом). Это обеспечивает контроль доступа и учёт."},
-{text:"В общем журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация ДСП в общем журнале недопустима — это нарушает режим конфиденциальности. Доступ к журналу должен быть ограничен."},
-{text:"Без регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"Все документы подлежат регистрации, включая конфиденциальные. Отсутствие регистрации — нарушение учёта."}]},
-{question:"Кто имеет доступ к документу ДСП?",type:"choice",options:[
-{text:"Только лица, указанные в резолюции, и канцелярия",correct:true,feedback:"✅ Верно!",detailed:"Доступ к документу ДСП имеют: сотрудники канцелярии (для обработки), руководитель (для резолюции), исполнитель (по резолюции). Другие лица — только с разрешения руководителя."},
-{text:"Все сотрудники организации",correct:false,feedback:"❌ Ошибка!",detailed:"ДСП — ограниченный доступ. Не все сотрудники имеют право знакомиться с такими документами."},
-{text:"Только руководитель",correct:false,feedback:"❌ Ошибка!",detailed:"Не только руководитель — исполнитель по резолюции тоже имеет доступ. Иначе невозможно исполнение поручения."}]},
+{title:"🔒 Кейс 8: Документ с грифом ДСП",source:"В канцелярию поступил документ с грифом «Для служебного пользования» (ДСП). Требуется правильно его обработать и обеспечить сохранность.",timeLimit:240,docType:"confidential",steps:[
+{question:"Где размещается гриф ограничения доступа (реквизит 29)?",type:"choice",options:[
+{text:"В правом верхнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.29 ГОСТ Р 7.0.97-2016: гриф ограничения доступа проставляется в правом верхнем углу лицевой стороны первого листа. Дополнительно может указываться основание засекречивания."},
+{text:"В центре первого листа",correct:false,feedback:"❌ Ошибка!",detailed:"По ГОСТ — правый верхний угол."},
+{text:"На оборотной стороне",correct:false,feedback:"❌ Ошибка!",detailed:"Гриф должен быть виден на лицевой стороне первого листа."}]},
+{question:"Как регистрируется документ ДСП?",type:"choice",options:[
+{text:"В отдельном журнале (картотеке) с ограниченным доступом",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП регистрируются в отдельном журнале или в СЭД с ограниченным доступом. Это обеспечивает учёт и контроль доступа."},
+{text:"В общем журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация в общем журнале нарушает режим ДСП."},
+{text:"Без регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"Все документы подлежат регистрации, включая конфиденциальные."}]},
 {question:"Где хранится документ ДСП?",type:"choice",options:[
-{text:"В сейфе или запираемом шкафу",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП хранятся в сейфах или запираемых шкафах. Это требование Инструкции о порядке учёта, хранения и использования документов с грифом ДСП."},
-{text:"На рабочем столе исполнителя",correct:false,feedback:"❌ Ошибка!",detailed:"Хранение на открытом рабочем месте нарушает режим конфиденциальности. Документ должен быть убран в сейф."},
-{text:"В общем архиве организации",correct:false,feedback:"❌ Ошибка!",detailed:"Общий архив не обеспечивает ограниченный доступ. ДСП хранится отдельно, в условиях, исключающих несанкционированный доступ."}]},
-{question:"Как передаётся документ ДСП исполнителю?",type:"choice",options:[
-{text:"Под роспись в журнале учёта",correct:true,feedback:"✅ Верно!",detailed:"Передача ДСП оформляется под роспись в журнале учёта (или через СЭД с электронной подписью). Это обеспечивает отслеживание движения документа."},
-{text:"Просто положить на стол",correct:false,feedback:"❌ Ошибка!",detailed:"Передача без фиксации нарушает учёт. Если документ потеряется — невозможно установить, кто его получил."},
-{text:"По электронной почте без шифрования",correct:false,feedback:"❌ Ошибка!",detailed:"Передача ДСП по открытым каналам связи (email без шифрования) недопустима. Используется защищённый канал или бумажная передача под роспись."}]}
+{text:"В сейфе или запираемом металлическом шкафу",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП хранятся в сейфах/запираемых шкафах, исключающих несанкционированный доступ."},
+{text:"На рабочем столе исполнителя",correct:false,feedback:"❌ Ошибка!",detailed:"Хранение в открытом месте нарушает режим конфиденциальности."},
+{text:"В открытом общем архиве",correct:false,feedback:"❌ Ошибка!",detailed:"Общий архив без ограниченного доступа не подходит для ДСП."}]},
+{question:"Как передавать документ ДСП исполнителю?",type:"choice",options:[
+{text:"Под роспись в журнале учёта (или через защищённый канал СЭД)",correct:true,feedback:"✅ Верно!",detailed:"Передача фиксируется под роспись в журнале учёта движения документов ДСП. По незащищённым каналам связи (обычная почта, открытый email) передача запрещена."},
+{text:"Просто положить на стол",correct:false,feedback:"❌ Ошибка!",detailed:"Без фиксации движения невозможно установить местонахождение документа."},
+{text:"Сканировать и разослать всем по email",correct:false,feedback:"❌ Ошибка!",detailed:"Рассылка ДСП по открытым каналам — грубое нарушение режима."}]}
 ]},
-{title:"📝 Кейс 9: Протокол совещания",icon:"📝",source:"Проведено совещание у главы администрации по вопросам экономического развития. Требуется оформить протокол.",timeLimit:300,docType:"protocol",steps:[
+{title:"📝 Кейс 9: Протокол совещания",source:"Проведено совещание у главы администрации. Требуется оформить протокол и разослать его.",timeLimit:300,docType:"protocol",steps:[
 {question:"Какие реквизиты обязательны для протокола?",type:"choice",options:[
-{text:"Дата, номер, место, повестка, слушали, постановили, подписи",correct:true,feedback:"✅ Верно!",detailed:"Протокол содержит: дату, номер, место проведения, повестку дня, фамилии участников, формулировки «СЛУШАЛИ» и «ПОСТАНОВИЛИ» (или «РЕШИЛИ»), подписи председателя и секретаря."},
-{text:"Только дата и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол — формализованный документ. Обязательны все реквизиты, включая повестку, формулировки «слушали/постановили», подписи."},
-{text:"Дата, текст и подпись руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает повестки, формулировок «слушали/постановили», подписи секретаря. Протокол подписывают председатель и секретарь."}]},
-{question:"В какой срок оформляется протокол?",type:"choice",options:[
-{text:"В течение 3-5 рабочих дней после совещания",correct:true,feedback:"✅ Верно!",detailed:"Протокол оформляется в течение 3-5 рабочих дней после совещания (по Инструкции по делопроизводству). Точный срок устанавливается локальным актом организации."},
-{text:"В день совещания",correct:false,feedback:"❌ Ошибка!",detailed:"Оформление в день совещания желательно, но не обязательно. Стандартный срок — 3-5 рабочих дней."},
-{text:"В течение месяца",correct:false,feedback:"❌ Ошибка!",detailed:"Месяц — слишком долгий срок. Протокол должен быть оформлен оперативно, иначе теряется актуальность решений."}]},
-{question:"Как рассылается протокол?",type:"choice",options:[
-{text:"Участникам совещания и исполнителям решений",correct:true,feedback:"✅ Верно!",detailed:"Протокол рассылается: участникам совещания (для сведения) и исполнителям решений (для исполнения). Рассылка оформляется листом рассылки."},
-{text:"Только участникам",correct:false,feedback:"❌ Ошибка!",detailed:"Если рассылать только участникам — исполнители могут не получить свои поручения. Нужна рассылка и исполнителям."},
-{text:"Всем сотрудникам организации",correct:false,feedback:"❌ Ошибка!",detailed:"Рассылка «всем» нарушает принцип адресности. Протокол получают только участники и исполнители."}]},
+{text:"Дата, номер, место, повестка дня, «СЛУШАЛИ», «ПОСТАНОВИЛИ», подписи председателя и секретаря",correct:true,feedback:"✅ Верно!",detailed:"Протокол содержит: наименование, дату, номер, место, повестку дня, части «СЛУШАЛИ»/«ВЫСТУПИЛИ»/«ПОСТАНОВИЛИ» (решения), подписи председателя и секретаря с расшифровкой «И. И. Иванов»."},
+{text:"Только дата и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол — формализованный документ с обязательной структурой."},
+{text:"Дата, текст и подпись руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает повестки, частей «СЛУШАЛИ/ПОСТАНОВИЛИ» и подписи секретаря."}]},
+{question:"Как оформляется часть «ПОСТАНОВИЛИ»?",type:"choice",options:[
+{text:"С указанием решения, исполнителя и срока",correct:true,feedback:"✅ Верно!",detailed:"В решениях (части «ПОСТАНОВИЛИ») указываются: что поручено, кому (исполнитель), срок исполнения, отметка о контроле (при необходимости)." },
+{text:"Только констатация факта",correct:false,feedback:"❌ Ошибка!",detailed:"Решение без исполнителя и срока неисполнимо."},
+{text:"Устно, без фиксации",correct:false,feedback:"❌ Ошибка!",detailed:"Все решения фиксируются в протоколе письменно."}]},
+{question:"Кому рассылается протокол?",type:"choice",options:[
+{text:"Участникам совещания и исполнителям решений (по листу рассылки)",correct:true,feedback:"✅ Верно!",detailed:"Протокол рассылается участникам (для сведения) и исполнителям решений (для исполнения). Рассылка оформляется листом рассылки или через СЭД."},
+{text:"Только председателю совещания",correct:false,feedback:"❌ Ошибка!",detailed:"Исполнители должны получить свои поручения."},
+{text:"Всем сотрудникам организации",correct:false,feedback:"❌ Ошибка!",detailed:"Рассылка «всем» нарушает принцип адресности."}]},
 {question:"Где хранится протокол?",type:"choice",options:[
-{text:"В деле «Протоколы совещаний» по номенклатуре",correct:true,feedback:"✅ Верно!",detailed:"Протоколы подшиваются в дело «Протоколы совещаний» (или «Протоколы оперативных совещаний») согласно номенклатуре дел. Срок хранения — обычно 5 лет."},
-{text:"У секретаря бессрочно",correct:false,feedback:"❌ Ошибка!",detailed:"Хранение у секретаря без подшивки в дело нарушает систему делопроизводства. Протоколы подшиваются в дело."},
-{text:"В личном деле руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Протоколы совещаний — не личный документ руководителя. Они хранятся в отдельном деле по номенклатуре."}]}
+{text:"В деле «Протоколы совещаний» по номенклатуре (обычно 5 лет)",correct:true,feedback:"✅ Верно!",detailed:"Протоколы подшиваются в соответствующее дело номенклатуры. Срок хранения протоколов совещаний — обычно 5 лет (Приказ Росархива № 236)."},
+{text:"У секретаря в ящике стола",correct:false,feedback:"❌ Ошибка!",detailed:"Документы подшиваются в дела, а не хранятся лично."},
+{text:"Уничтожается после исполнения решений",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол хранится установленный срок независимо от исполнения решений."}]}
 ]},
-{title:"🔄 Кейс 10: Перенаправление обращения",icon:"🔄",source:"Поступило обращение гражданина по вопросу, не входящему в компетенцию администрации (жалоба на действия федерального органа). Требуется перенаправить.",timeLimit:240,docType:"redirect",steps:[
+{title:"🔄 Кейс 10: Перенаправление обращения",source:"Поступило обращение гражданина по вопросу, не входящему в компетенцию администрации. Требуется перенаправить его в компетентный орган.",timeLimit:240,docType:"redirect",steps:[
 {question:"В какой срок перенаправить обращение?",type:"choice",options:[
-{text:"В течение 7 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: если обращение не входит в компетенцию органа, оно перенаправляется в течение 7 дней со дня регистрации в соответствующий орган с уведомлением гражданина."},
-{text:"В течение 3 дней",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — срок регистрации. Перенаправление — 7 дней."},
-{text:"В течение 30 дней",correct:false,feedback:"❌ Ошибка!",detailed:"30 дней — срок рассмотрения. Перенаправление должно быть быстрее — 7 дней."}]},
+{text:"В течение 7 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: обращение, не входящее в компетенцию органа, перенаправляется в течение 7 ДНЕЙ со дня регистрации в соответствующий орган с уведомлением заявителя."},
+{text:"В течение 30 дней",correct:false,feedback:"❌ Ошибка!",detailed:"30 дней — срок рассмотрения. Перенаправление — 7 дней."},
+{text:"Срока нет, можно когда удобно",correct:false,feedback:"❌ Ошибка!",detailed:"Нарушение 7-дневного срока — основание для жалобы на орган."}]},
 {question:"Нужно ли уведомлять гражданина о перенаправлении?",type:"choice",options:[
-{text:"Да, обязательно",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: при перенаправлении обращения гражданин уведомляется об этом. Уведомление направляется по адресу, указанному в обращении."},
-{text:"Нет, не обязательно",correct:false,feedback:"❌ Ошибка!",detailed:"Уведомление обязательно. Без него гражданин не знает, куда обращаться дальше, и может подать обращение повторно."},
-{text:"Только если гражданин просил",correct:false,feedback:"❌ Ошибка!",detailed:"Уведомление обязательно независимо от просьбы гражданина. Это требование закона."}]},
-{question:"Что должно быть в сопроводительном письме?",type:"choice",options:[
-{text:"Ссылка на обращение, причина перенаправления, копия обращения",correct:true,feedback:"✅ Верно!",detailed:"Сопроводительное письмо содержит: ссылку на регистрационный номер и дату обращения, причину перенаправления (не в компетенции), копию обращения и приложений."},
-{text:"Только копия обращения",correct:false,feedback:"❌ Ошибка!",detailed:"Без ссылки на номер и причины перенаправления принимающий орган не поймёт контекст. Нужна полная информация."},
-{text:"Текст обращения без копии",correct:false,feedback:"❌ Ошибка!",detailed:"Пересылается КОПИЯ обращения с приложениями, а не только текст. Это обеспечивает полноту информации для принимающего органа."}]},
+{text:"Да, обязательно, по адресу из обращения",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: о перенаправлении обращения заявитель уведомляется. Без уведомления гражданин не знает, куда обращаться."},
+{text:"Нет, это внутренняя процедура",correct:false,feedback:"❌ Ошибка!",detailed:"Уведомление заявителя — прямое требование закона."},
+{text:"Только если он позвонит",correct:false,feedback:"❌ Ошибка!",detailed:"Уведомление направляется主动, а не по запросу."}]},
+{question:"Что приложить к сопроводительному письму?",type:"choice",options:[
+{text:"Копию обращения и приложений + ссылку на № и дату",correct:true,feedback:"✅ Верно!",detailed:"Пересылается копия обращения с приложениями и реквизит 12 (ссылка на регистрационный номер и дату обращения). Оригинал обращения может пересылаться по решению, но копия — стандарт."},
+{text:"Только устное сообщение",correct:false,feedback:"❌ Ошибка!",detailed:"Пересылка без копий документов невозможна для рассмотрения."},
+{text:"Текст обращения без реквизитов",correct:false,feedback:"❌ Ошибка!",detailed:"Принимающему органу нужны реквизиты для регистрации и контроля срока."}]},
 {question:"Как отразить перенаправление в СЭД?",type:"choice",options:[
-{text:"Отметка о перенаправлении + связь с исходящим письмом",correct:true,feedback:"✅ Верно!",detailed:"В СЭД делается отметка о перенаправлении (дата, куда направлено) и создаётся связка с исходящим сопроводительным письмом. Обращение закрывается с результатом «перенаправлено»."},
-{text:"Только закрыть обращение",correct:false,feedback:"❌ Ошибка!",detailed:"Просто закрыть без отметки о перенаправлении — потеря информации. Нужна полная запись о движении обращения."},
-{text:"Удалить обращение",correct:false,feedback:"❌ Ошибка!",detailed:"Обращения не удаляются. Даже перенаправленное обращение хранится в соответствии с номенклатурой дел."}]}
+{text:"Отметка о перенаправлении + связь с исходящим письмом, закрыть с результатом",correct:true,feedback:"✅ Верно!",detailed:"В карточке обращения фиксируется: куда, когда и каким исходящим перенаправлено; обращение закрывается с результатом «перенаправлено по подведомственности». Обращение хранится по номенклатуре (5 лет)."},
+{text:"Просто удалить карточку",correct:false,feedback:"❌ Ошибка!",detailed:"Удаление нарушает учёт обращений."},
+{text:"Оставить открытым навсегда",correct:false,feedback:"❌ Ошибка!",detailed:"Обращение должно быть закрыто с указанием результата."}]}
 ]},
-{title:"🗑️ Кейс 11: Уничтожение документов",icon:"🗑️",source:"Истекли сроки хранения ряда документов. Требуется провести экспертизу ценности и уничтожить документы, не подлежащие хранению.",timeLimit:300,docType:"destruction",steps:[
-{question:"Кто проводит экспертизу ценности?",type:"choice",options:[
-{text:"Экспертно-проверочная комиссия (ЭПК) организации",correct:true,feedback:"✅ Верно!",detailed:"Экспертизу ценности проводит ЭПК организации — коллегиальный орган, утверждённый приказом руководителя. В состав входят представители структурных подразделений и архива."},
-{text:"Руководитель единолично",correct:false,feedback:"❌ Ошибка!",detailed:"Экспертиза ценности — коллегиальная процедура. Решение руководителя без ЭПК не соответствует требованиям архивного законодательства."},
-{text:"Секретарь самостоятельно",correct:false,feedback:"❌ Ошибка!",detailed:"Секретарь не может единолично решать вопросы уничтожения. Это прерогатива ЭПК."}]},
-{question:"Что составляется для уничтожения?",type:"choice",options:[
-{text:"Акт о выделении к уничтожению",correct:true,feedback:"✅ Верно!",detailed:"Составляется акт о выделении документов к уничтожению, не подлежащих хранению. Акт утверждается руководителем организации после рассмотрения ЭПК."},
-{text:"Приказ об уничтожении",correct:false,feedback:"❌ Ошибка!",detailed:"Основной документ — АКТ, а не приказ. Приказ может быть издан во исполнение акта, но сам акт — первичный документ."},
-{text:"Служебная записка",correct:false,feedback:"❌ Ошибка!",detailed:"Служебная записка — внутренний документ для информации. Для уничтожения нужен акт установленной формы."}]},
+{title:"🗑️ Кейс 11: Уничтожение документов",source:"Истекли сроки хранения ряда дел. Требуется провести экспертизу ценности и уничтожить документы, не подлежащие хранению.",timeLimit:300,docType:"destruction",steps:[
+{question:"Кто проводит экспертизу ценности документов?",type:"choice",options:[
+{text:"Экспертно-проверочная комиссия (ЭПК) организации",correct:true,feedback:"✅ Верно!",detailed:"Экспертизу проводит ЭПК — постоянно действующий коллегиальный орган (приказ Росархива № 236, ФЗ-125 «Об архивном деле»). Состав утверждается руководителем."},
+{text:"Руководитель единолично",correct:false,feedback:"❌ Ошибка!",detailed:"Решения об уничтожении принимаются коллегиально ЭПК."},
+{text:"Секретарь самостоятельно",correct:false,feedback:"❌ Ошибка!",detailed:"Секретарь не обладает полномочиями по экспертизе ценности."}]},
+{question:"Какой документ составляется для уничтожения?",type:"choice",options:[
+{text:"Акт о выделении к уничтожению документов, не подлежащих хранению",correct:true,feedback:"✅ Верно!",detailed:"Составляется акт установленной формы (Приказ Росархива № 236), в котором указываются заголовки дел, крайние даты, количество листов, основание (истечение срока). Акт утверждается руководителем после рассмотрения ЭПК."},
+{text:"Приказ об уничтожении без акта",correct:false,feedback:"❌ Ошибка!",detailed:"Приказ издаётся ВО ИСПОЛНЕНИЕ утверждённого акта, но первичный документ — акт."},
+{text:"Служебная записка",correct:false,feedback:"❌ Ошибка!",detailed:"Для уничтожения требуется акт, а не записка."}]},
 {question:"Какие документы НЕЛЬЗЯ уничтожать?",type:"choice",options:[
-{text:"С постоянным сроком хранения и по личному составу",correct:true,feedback:"✅ Верно!",detailed:"Нельзя уничтожать: документы с постоянным сроком хранения, документы по личному составу (75 лет), документы, не прошедшие экспертизу, документы с неистёкшим сроком хранения."},
-{text:"Только документы текущего года",correct:false,feedback:"❌ Ошибка!",detailed:"Нельзя уничтожать не только текущие, но и все документы с неистёкшим сроком хранения, а также документы постоянного хранения."},
-{text:"Все документы можно уничтожать по истечении 5 лет",correct:false,feedback:"❌ Ошибка!",detailed:"Разные документы имеют разные сроки хранения: 5 лет, 10 лет, 75 лет, постоянно. Нельзя применять единый срок."}]},
-{question:"Как проводится уничтожение?",type:"choice",options:[
-{text:"Передача в специализированную организацию или shredding",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение проводится: передачей в специализированную организацию по переработке бумаги или shredding (измельчение) в организации. Составляется акт об уничтожении."},
-{text:"Выбросить в мусорку",correct:false,feedback:"❌ Ошибка!",detailed:"Выбрасывание в мусорку — грубое нарушение. Документы могут содержать конфиденциальную информацию. Нужно измельчение или передача на переработку."},
-{text:"Сжечь на территории организации",correct:false,feedback:"❌ Ошибка!",detailed:"Сжигание возможно только при соблюдении требований пожарной безопасности и обычно не применяется в городских условиях. Стандартный способ — shredding или передача на переработку."}]}
+{text:"Постоянного хранения, по личному составу и не прошедшие экспертизу",correct:true,feedback:"✅ Верно!",detailed:"Нельзя уничтожать: документы постоянного хранения; документы по личному составу (75/50 лет); документы с неистёкшим сроком; документы без утверждённого ЭПК акта."},
+{text:"Нельзя только документы текущего года",correct:false,feedback:"❌ Ошибка!",detailed:"Запрет шире: все документы с неистёкшим сроком и постоянного хранения."},
+{text:"Все документы можно уничтожать через 5 лет",correct:false,feedback:"❌ Ошибка!",detailed:"Сроки хранения различаются: 3, 5, 10, 15, 50, 75 лет и постоянно."}]},
+{question:"Как правильно уничтожить документы?",type:"choice",options:[
+{text:"Измельчение (шредер) или передача специализированной организации, с оформлением",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение проводится способом, исключающим восстановление (шредирование, переработка), часто специализированной организацией с договором и актом. Выбрасывание в мусор или сжигание на территории — нарушения."},
+{text:"Выбросить в контейнер для макулатуры",correct:false,feedback:"❌ Ошибка!",detailed:"Документы могут содержать персональные данные и конфиденциальную информацию."},
+{text:"Отдать на дачу сотрудникам",correct:false,feedback:"❌ Ошибка!",detailed:"Это утечка информации и нарушение порядка уничтожения."}]}
 ]},
-{title:"📄 Кейс 12: Служебная записка",icon:"📄",source:"Начальник отдела экономического развития пишет служебную записку главе администрации о необходимости закупки оборудования.",timeLimit:240,docType:"memo",steps:[
+{title:"📄 Кейс 12: Служебная записка",source:"Начальник отдела пишет служебную записку главе администрации о необходимости закупки оборудования.",timeLimit:240,docType:"memo",steps:[
 {question:"На каком бланке оформляется служебная записка?",type:"choice",options:[
-{text:"На бланке структурного подразделения или внутреннем бланке",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка оформляется на бланке структурного подразделения (если идёт от подразделения) или на внутреннем бланке организации. Это внутренний документ."},
-{text:"На бланке органа власти",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк органа власти — для внешних документов. Служебная записка — внутренний документ, оформляется на бланке подразделения или внутреннем бланке."},
-{text:"На любом листе бумаги",correct:false,feedback:"❌ Ошибка!",detailed:"Оформление «на любом листе» нарушает стандарты делопроизводства. Нужен установленный бланк."}]},
+{text:"На бланке структурного подразделения (внутренний документ)",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка — внутренний документ, оформляется на бланке структурного подразделения (ГОСТ Р 7.0.97-2016 допускает бланки подразделений)." },
+{text:"На бланке письма организации",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк письма — для внешних документов. Внутренняя переписка — на бланке подразделения или общем внутреннем бланке."},
+{text:"На чистом листе без реквизитов",correct:false,feedback:"❌ Ошибка!",detailed:"Служебная записка — официальный документ с обязательными реквизитами."}]},
+{question:"Как правильно оформить адресата служебной записки?",type:"choice",options:[
+{text:"Должность, звание и ФИО в ДАТЕЛЬНОМ падеже: «Главе администрации Иванову И. И.»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.11 ГОСТ Р 7.0.97-2016: реквизит «Адресат» оформляется в дательном падеже (кому?). У адресата фамилия может стоять перед инициалами (Иванову И. И.) — это отличается от расшифровки ПОДПИСИ (И. И. Иванов)."},
+{text:"В именительном падеже: «Глава администрации Иванов И. И.»",correct:false,feedback:"❌ Ошибка!",detailed:"Адресат — в дательном падеже: «Главе администрации Иванову И. И.»."},
+{text:"Только фамилия без должности",correct:false,feedback:"❌ Ошибка!",detailed:"Без указания должности адресат не определён."}]},
 {question:"Какие реквизиты обязательны?",type:"choice",options:[
-{text:"Адресат, автор, дата, заголовок, текст, подпись",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка содержит: адресата (кому), автора (от кого), дату, заголовок (о чём), текст (суть вопроса и предложение), подпись автора."},
-{text:"Только текст и подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Без адресата, автора и даты служебная записка не может быть зарегистрирована и исполнена."},
-{text:"Только заголовок и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает адресата, автора, даты и подписи. Все эти реквизиты обязательны."}]},
+{text:"Адресат, наименование вида, дата, номер, заголовок, текст, подпись (инициалы, фамилия)",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка содержит: адресата, вид документа, дату, номер, заголовок к тексту («О закупке оборудования»), текст, подпись автора с расшифровкой «С. С. Сидоров»."},
+{text:"Только текст и подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Без адресата, даты и номера документ не зарегистрируется."},
+{text:"Только заголовок и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает адресата, реквизитов оформления и подписи."}]},
 {question:"Регистрируется ли служебная записка?",type:"choice",options:[
-{text:"Да, как внутренний документ",correct:true,feedback:"✅ Верно!",detailed:"Служебные записки регистрируются как внутренние документы (в журнале внутренних документов или в СЭД). Это обеспечивает учёт и контроль исполнения."},
-{text:"Нет, это не официальный документ",correct:false,feedback:"❌ Ошибка!",detailed:"Служебная записка — официальный внутренний документ. Она подлежит регистрации и хранению."},
-{text:"Только если важная",correct:false,feedback:"❌ Ошибка!",detailed:"Все служебные записки регистрируются, независимо от важности. Это обеспечивает полноту учёта."}]},
-{question:"Где хранится служебная записка?",type:"choice",options:[
-{text:"В деле по номенклатуре (обычно 3-5 лет)",correct:true,feedback:"✅ Верно!",detailed:"Служебные записки подшиваются в дела согласно номенклатуре (обычно «Служебные записки» или «Переписка»). Срок хранения — 3-5 лет."},
-{text:"У автора",correct:false,feedback:"❌ Ошибка!",detailed:"Хранение у автора нарушает систему делопроизводства. Документ подшивается в дело."},
-{text:"Уничтожается после исполнения",correct:false,feedback:"❌ Ошибка!",detailed:"Служебные записки не уничтожаются сразу после исполнения. Они хранятся в соответствии с номенклатурой дел."}]}
+{text:"Да, как внутренний документ, с присвоением номера",correct:true,feedback:"✅ Верно!",detailed:"Внутренние документы (служебные записки, акты, протоколы) регистрируются в СЭД или журнале внутренних документов. Хранятся по номенклатуре (обычно 5 лет)."},
+{text:"Нет, это неофициальный документ",correct:false,feedback:"❌ Ошибка!",detailed:"Служебная записка — официальный документ организации."},
+{text:"Только если подписана руководителем",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрируются все служебные записки."}]}
 ]}
 ];
 
 const docTemplates={
-incoming:`<div class="doc-mockup"><div class="header"><strong>МИНИСТЕРСТВО ЭКОНОМИЧЕСКОГО РАЗВИТИЯ</strong><br>региональной области<br><br>Исх. № 1234-ОД от 01.12.2026</div><div class="meta"><span>Главе администрации<br>муниципального района</span><span>На 3 л.</span></div><div class="stamp">СРОЧНО</div><p>Уважаемый Иван Иванович!</p><p>В соответствии с планом работы министерства просим в 3-дневный срок представить информацию о ходе реализации программы экономического развития.</p><p>Приложение: форма отчёта на 1 л.</p><p style="text-align:right;margin-top:20px">Заместитель министра<br>_______________ /Петров П.П./</p></div>`,
-resolution:`<div class="doc-mockup"><div class="header"><strong>РЕЗОЛЮЦИЯ</strong></div><p style="margin-top:20px"><em>Начальнику отдела экономического развития Сидорову С.С.</em></p><p>Подготовить ответ в установленный срок.</p><p style="margin-top:30px">_______________ /Иванов И.И./<br>02.12.2026</p><div style="margin-top:20px;text-align:right"><span class="stamp">КОНТРОЛЬ<br>до 05.12.2026</span></div></div>`,
-outgoing:`<div class="doc-mockup"><div class="header"><strong>АДМИНИСТРАЦИЯ<br>МУНИЦИПАЛЬНОГО РАЙОНА</strong></div><div class="meta"><span>Исх. № 567-АДМ<br>от 03.12.2026</span><span>На 2 л.</span></div><p>Министерству экономического развития<br>региональной области<br>адрес: г. Областной, ул. Ленина, 1</p><p style="margin-top:15px"><strong>О ходе реализации программы</strong></p><p>В ответ на Ваш запрос исх. № 1234-ОД от 01.12.2026 направляем информацию о ходе реализации программы экономического развития.</p><p>Приложение: отчёт на 5 л.</p><p style="text-align:right;margin-top:20px">Глава администрации<br>_______________ /Иванов И.И./<br><br>Исполнитель: Сидоров С.С.<br>тел. (495) 123-45-67</p></div>`,
-order:`<div class="doc-mockup"><div class="header"><strong>АДМИНИСТРАЦИЯ<br>МУНИЦИПАЛЬНОГО РАЙОНА</strong><br><br>ПРИКАЗ</div><div class="meta"><span>от 02.12.2026 № 45-л/с</span><span>г. Районный</span></div><p style="text-align:center;margin:15px 0"><strong>О приёме на работу</strong></p><p>ПРИКАЗЫВАЮ:</p><p>1. Принять ПЕТРОВА Петра Петровича на должность специалиста 1 разряда отдела экономического развития с 05.12.2026 с окладом согласно штатному расписанию.</p><p>2. Контроль за исполнением приказа оставляю за собой.</p><p style="text-align:right;margin-top:20px">Глава администрации<br>_______________ /Иванов И.И./</p><p style="margin-top:30px;font-size:11px">С приказом ознакомлен:<br>_______________ /Петров П.П./ 02.12.2026</p></div>`,
-appeal:`<div class="doc-mockup"><div class="header"><strong>ОБРАЩЕНИЕ ГРАЖДАНИНА</strong></div><div class="meta"><span>От: Смирнова А.А.<br>Адрес: ул. Дорожная, 5, кв. 10<br>Тел.: 8-900-123-45-67</span><span>Дата: 01.12.2026</span></div><p>Главе администрации<br>муниципального района</p><p style="margin-top:15px"><strong>ЖАЛОБА</strong></p><p>Прошу разобраться с качеством ремонта дороги по ул. Дорожной. Работы выполнены некачественно: асфальт уложен неровно, образуются лужи после дождя.</p><p>Прошу провести проверку и устранить недостатки.</p><p style="margin-top:20px">_______________ /Смирнова А.А./</p></div>`,
-filing:`<div class="doc-mockup"><div class="header"><strong>НОМЕНКЛАТУРА ДЕЛ</strong><br>на 2026 год</div><table style="width:100%;border-collapse:collapse;margin-top:15px;font-size:11px"><tr style="background:#f0f0f0"><th style="border:1px solid #999;padding:5px">№</th><th style="border:1px solid #999;padding:5px">Заголовок дела</th><th style="border:1px solid #999;padding:5px">Срок хранения</th></tr><tr><td style="border:1px solid #999;padding:5px">1</td><td style="border:1px solid #999;padding:5px">Приказы по основной деятельности</td><td style="border:1px solid #999;padding:5px">Пост.</td></tr><tr><td style="border:1px solid #999;padding:5px">2</td><td style="border:1px solid #999;padding:5px">Приказы по личному составу</td><td style="border:1px solid #999;padding:5px">75 лет</td></tr><tr><td style="border:1px solid #999;padding:5px">3</td><td style="border:1px solid #999;padding:5px">Входящие письма</td><td style="border:1px solid #999;padding:5px">5 лет</td></tr><tr><td style="border:1px solid #999;padding:5px">4</td><td style="border:1px solid #999;padding:5px">Обращения граждан</td><td style="border:1px solid #999;padding:5px">5 лет</td></tr></table></div>`,
-electronic:`<div class="doc-mockup"><div class="header"><strong>ЭЛЕКТРОННЫЙ ДОКУМЕНТ</strong><br>(МЭДО)</div><div style="background:#e0f2fe;padding:10px;border-radius:5px;margin:10px 0;font-size:11px"><strong>Статус ЭП:</strong> ✅ Валидна<br><strong>Сертификат:</strong> действителен до 15.06.2027<br><strong>Отзыв:</strong> отсутствует<br><strong>Подписант:</strong> Петров П.П., Министерство экономического развития</div><div class="meta"><span>Исх. № 789-МЭДО<br>от 02.12.2026</span><span>Формат: PDF</span></div><p>Информируем о проведении совещания по вопросам экономического развития 10.12.2026.</p><p style="text-align:right;margin-top:20px">Электронная подпись<br>_______________<br>Петров П.П.</p></div>`,
-confidential:`<div class="doc-mockup"><div class="header"><strong>СЛУЖЕБНЫЙ ДОКУМЕНТ</strong></div><div class="confidential">ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ</div><div class="meta"><span>Исх. № 321-ДСП<br>от 02.12.2026</span><span>На 2 л.</span></div><p>О мерах по обеспечению экономической безопасности.</p><p style="margin-top:15px;font-size:11px"><strong>Гриф ограничения доступа:</strong> ДСП<br><strong>Основание:</strong> п. 2 Перечня сведений<br><strong>Кому адресовано:</strong> только указанным лицам</p><p style="text-align:right;margin-top:20px">Руководитель<br>_______________ /Иванов И.И./</p></div>`,
-protocol:`<div class="doc-mockup"><div class="header"><strong>ПРОТОКОЛ</strong><br>совещания у главы администрации</div><div class="meta"><span>от 02.12.2026 № 15</span><span>г. Районный</span></div><p><strong>Председатель:</strong> Иванов И.И.<br><strong>Секретарь:</strong> Сидорова А.А.</p><p><strong>ПОВЕСТКА ДНЯ:</strong></p><p>1. О ходе реализации программы экономического развития.</p><p><strong>СЛУШАЛИ:</strong> Начальника отдела экономического развития Сидорова С.С. о текущем состоянии программы.</p><p><strong>ПОСТАНОВИЛИ:</strong> 1. Утвердить отчёт. 2. Подготовить предложения по корректировке программы до 15.12.2026.</p><p style="margin-top:20px">Председатель: _______________ /Иванов И.И./<br>Секретарь: _______________ /Сидорова А.А./</p></div>`,
-redirect:`<div class="doc-mockup"><div class="header"><strong>СОПРОВОДИТЕЛЬНОЕ ПИСЬМО</strong><br>о перенаправлении обращения</div><div class="meta"><span>Исх. № 890-АДМ<br>от 05.12.2026</span><span>На 1 л.</span></div><p>В Федеральную службу по надзору в сфере защиты прав потребителей</p><p>Направляем для рассмотрения по существу обращение гр. Смирновой А.А. от 01.12.2026 (вх. № 123 от 03.12.2026) о качестве ремонта дороги.</p><p>Данное обращение не входит в компетенцию администрации муниципального района.</p><p>Приложение: копия обращения на 1 л.</p><p style="text-align:right;margin-top:20px">Глава администрации<br>_______________ /Иванов И.И./</p></div>`,
-destruction:`<div class="doc-mockup"><div class="header"><strong>АКТ</strong><br>о выделении к уничтожению документов,<br>не подлежащих хранению</div><div class="meta"><span>от 15.01.2027</span><span>г. Районный</span></div><p>Комиссия в составе: председатель — заместитель главы Петров П.П., члены: начальник отдела кадров Сидорова А.А., секретарь Иванова М.М.</p><p><strong>Составила настоящий акт о нижеследующем:</strong></p><p>Отобраны к уничтожению дела с истёкшими сроками хранения:</p><table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:11px"><tr style="background:#f0f0f0"><th style="border:1px solid #999;padding:3px">№ дела</th><th style="border:1px solid #999;padding:3px">Заголовок</th><th style="border:1px solid #999;padding:3px">Срок</th></tr><tr><td style="border:1px solid #999;padding:3px">45</td><td style="border:1px solid #999;padding:3px">Входящие письма 2021</td><td style="border:1px solid #999;padding:3px">5 лет</td></tr></table><p>Председатель: _______________ /Петров П.П./<br>Члены комиссии: _______________</p></div>`,
-memo:`<div class="doc-mockup"><div class="header"><strong>ОТДЕЛ ЭКОНОМИЧЕСКОГО РАЗВИТИЯ</strong></div><div class="meta"><span>СЛУЖЕБНАЯ ЗАПИСКА</span><span>от 02.12.2026</span></div><p><strong>Главе администрации</strong><br>Иванову И.И.</p><p><strong>О закупке оборудования</strong></p><p>В связи с износом компьютерной техники (срок эксплуатации более 5 лет) прошу рассмотреть вопрос о закупке 5 компьютеров для отдела экономического развития.</p><p>Ориентировочная стоимость: 250 000 руб.</p><p style="margin-top:20px">Начальник отдела<br>_______________ /Сидоров С.С./</p></div>`
+incoming:`<div class="doc-mockup"><div class="header">МИНИСТЕРСТВО ЭКОНОМИЧЕСКОГО РАЗВИТИЯ<br>области<div class="stamp">СРОЧНО</div></div><div class="meta"><span>Исх. № 1234-ОД<br>от 01.12.2026</span><span>На 3 л.</span></div><p>Главе администрации<br>муниципального района<br>Иванову И. И.</p><p><strong>О ходе реализации программы</strong></p><p>Уважаемый Иван Иванович!</p><p>В соответствии с планом работы просим в 3-дневный срок представить информацию о ходе реализации программы экономического развития.</p><p>Приложение: форма отчёта на 1 л.</p><div class="sign"><span>Заместитель министра</span><span class="line"></span><span class="dec">П. П. Петров</span></div></div>`,
+resolution:`<div class="doc-mockup"><div class="meta"><span>РЕЗОЛЮЦИЯ</span><span style="color:#dc2626;font-weight:bold">К до 05.12.2026</span></div><p><em>Начальнику отдела экономического развития<br>Сидорову С. С.</em></p><p>Подготовить ответ в установленный срок.</p><div class="sign"><span>Глава администрации</span><span class="line"></span><span class="dec">И. И. Иванов</span></div><p style="text-align:right;font-size:11px">02.12.2026</p></div>`,
+outgoing:`<div class="doc-mockup"><div class="header">АДМИНИСТРАЦИЯ МУНИЦИПАЛЬНОГО РАЙОНА</div><div class="meta"><span>Исх. № 567-АДМ<br>от 03.12.2026</span><span>На 2 л.</span></div><p>Министерство экономического развития<br>области<br>123456, г. Областной, ул. Ленина, 1</p><p>На № 1234-ОД от 01.12.2026</p><p><strong>О ходе реализации программы</strong></p><p>В ответ на Ваш запрос направляем информацию о ходе реализации программы экономического развития.</p><p>Приложение: отчёт на 5 л.</p><div class="sign"><span>Глава администрации</span><span class="line"></span><span class="dec">И. И. Иванов</span></div><p style="font-size:11px;margin-top:18px">Исполнитель: С. С. Сидоров<br>Тел.: (495) 123-45-67</p></div>`,
+order:`<div class="doc-mockup"><div class="header">АДМИНИСТРАЦИЯ МУНИЦИПАЛЬНОГО РАЙОНА<br>ПРИКАЗ</div><div class="meta"><span>от 02.12.2026 № 45-л/с</span><span>г. Районный</span></div><p><strong>О приёме на работу</strong></p><p>ПРИКАЗЫВАЮ:</p><p>1. Принять Петрова Петра Петровича на должность специалиста 1 разряда отдела экономического развития с 05.12.2026.</p><p>2. Контроль за исполнением приказа оставляю за собой.</p><div class="sign"><span>Глава администрации</span><span class="line"></span><span class="dec">И. И. Иванов</span></div><p style="font-size:11px;margin-top:15px">С приказом ознакомлен:<br><span class="line" style="display:inline-block"></span>&nbsp; П. П. Петров&nbsp;&nbsp;02.12.2026</p></div>`,
+appeal:`<div class="doc-mockup"><div class="meta"><span>Главе администрации<br>муниципального района<br>Иванову И. И.</span><span>от 01.12.2026<br>вх. № 123 от 03.12.2026</span></div><p><strong>ОБРАЩЕНИЕ (ЖАЛОБА)</strong></p><p>Прошу разобраться с качеством ремонта дороги по ул. Дорожной: асфальт уложен неровно, после дождя образуются лужи. Прошу провести проверку и устранить недостатки.</p><p style="font-size:11px">От: Смирновой Анны Александровны,<br>123456, ул. Дорожная, 5, кв. 10,<br>тел. 8-900-123-45-67</p><div class="sign"><span>Заявитель</span><span class="line"></span><span class="dec">А. А. Смирнова</span></div></div>`,
+filing:`<div class="doc-mockup"><div class="header">НОМЕНКЛАТУРА ДЕЛ на 2026 год</div><table style="width:100%;border-collapse:collapse;font-size:11px"><tr style="background:#f0f0f0"><th style="border:1px solid #999;padding:4px">№</th><th style="border:1px solid #999;padding:4px">Заголовок дела</th><th style="border:1px solid #999;padding:4px">Срок хранения</th></tr><tr><td style="border:1px solid #999;padding:4px">1</td><td style="border:1px solid #999;padding:4px">Приказы по основной деятельности</td><td style="border:1px solid #999;padding:4px">Постоянно</td></tr><tr><td style="border:1px solid #999;padding:4px">2</td><td style="border:1px solid #999;padding:4px">Приказы по личному составу</td><td style="border:1px solid #999;padding:4px">75 лет (до 2003), 50 лет (с 2003)</td></tr><tr><td style="border:1px solid #999;padding:4px">3</td><td style="border:1px solid #999;padding:4px">Входящая корреспонденция</td><td style="border:1px solid #999;padding:4px">5 лет</td></tr><tr><td style="border:1px solid #999;padding:4px">4</td><td style="border:1px solid #999;padding:4px">Обращения граждан</td><td style="border:1px solid #999;padding:4px">5 лет</td></tr><tr><td style="border:1px solid #999;padding:4px">5</td><td style="border:1px solid #999;padding:4px">Протоколы совещаний</td><td style="border:1px solid #999;padding:4px">5 лет</td></tr></table></div>`,
+electronic:`<div class="doc-mockup"><div class="header">ЭЛЕКТРОННЫЙ ДОКУМЕНТ (МЭДО)</div><div style="background:#e0f2fe;padding:10px;border-radius:5px;margin:8px 0;font-size:11px"><strong>Проверка УКЭП:</strong> ✅ валидна | сертификат действителен до 15.06.2027 | отзыв: отсутствует</div><div class="meta"><span>Исх. № 789-МЭДО<br>от 02.12.2026</span><span>Формат: PDF</span></div><p>Информируем о проведении совещания по вопросам экономического развития 10.12.2026.</p><div class="sign"><span>Заместитель министра</span><span class="line"></span><span class="dec">П. П. Петров</span></div></div>`,
+confidential:`<div class="doc-mockup"><div class="confidential">ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ</div><div class="header">АДМИНИСТРАЦИЯ МУНИЦИПАЛЬНОГО РАЙОНА</div><div class="meta"><span>Исх. № 321-ДСП<br>от 02.12.2026</span><span>На 2 л.</span></div><p><strong>О мерах по обеспечению<br>экономической безопасности</strong></p><p>Направляем план мероприятий на 2027 год.</p><div class="sign"><span>Глава администрации</span><span class="line"></span><span class="dec">И. И. Иванов</span></div></div>`,
+protocol:`<div class="doc-mockup"><div class="header">ПРОТОКОЛ<br>совещания у главы администрации</div><div class="meta"><span>от 02.12.2026 № 15</span><span>г. Районный</span></div><p><strong>Председатель:</strong> И. И. Иванов<br><strong>Секретарь:</strong> А. А. Сидорова<br><strong>Присутствовали:</strong> П. П. Петров, С. С. Сидоров</p><p><strong>СЛУШАЛИ:</strong> Сидорова С. С. о ходе реализации программы.</p><p><strong>ПОСТАНОВИЛИ:</strong> Утвердить отчёт. Подготовить предложения по корректировке программы до 15.12.2026 (Сидоров С. С.).</p><div class="sign"><span>Председатель</span><span class="line"></span><span class="dec">И. И. Иванов</span></div><div class="sign"><span>Секретарь</span><span class="line"></span><span class="dec">А. А. Сидорова</span></div></div>`,
+redirect:`<div class="doc-mockup"><div class="header">АДМИНИСТРАЦИЯ МУНИЦИПАЛЬНОГО РАЙОНА</div><div class="meta"><span>Исх. № 890-АДМ<br>от 05.12.2026</span><span>На 1 л.</span></div><p>Управление Роспотребнадзора<br>по области<br>123456, г. Областной, ул. Санитарная, 2</p><p><strong>О перенаправлении обращения</strong></p><p>Направляем для рассмотрения по существу обращение гр. Смирновой А. А. от 01.12.2026 (вх. № 123 от 03.12.2026), не входящее в компетенцию администрации.</p><p>О принятых мерах просим сообщить в установленный срок.</p><p>Приложение: копия обращения на 1 л.</p><div class="sign"><span>Глава администрации</span><span class="line"></span><span class="dec">И. И. Иванов</span></div></div>`,
+destruction:`<div class="doc-mockup"><div class="header">АКТ<br>о выделении к уничтожению документов,<br>не подлежащих хранению</div><div class="meta"><span>от 15.01.2027</span><span>г. Районный</span></div><p>ЭПК в составе: председатель — П. П. Петров; члены: А. А. Сидорова, М. М. Иванова.</p><p>Отобраны к уничтожению дела с истёкшими сроками хранения:</p><table style="width:100%;border-collapse:collapse;font-size:11px;margin:8px 0"><tr style="background:#f0f0f0"><th style="border:1px solid #999;padding:3px">№</th><th style="border:1px solid #999;padding:3px">Заголовок дела</th><th style="border:1px solid #999;padding:3px">Крайние даты</th><th style="border:1px solid #999;padding:3px">Листов</th></tr><tr><td style="border:1px solid #999;padding:3px">45</td><td style="border:1px solid #999;padding:3px">Входящая корреспонденция</td><td style="border:1px solid #999;padding:3px">2021</td><td style="border:1px solid #999;padding:3px">120</td></tr></table><p>Основание: истечение срока хранения (5 лет).</p><div class="sign"><span>Председатель ЭПК</span><span class="line"></span><span class="dec">П. П. Петров</span></div></div>`,
+memo:`<div class="doc-mockup"><div class="header">ОТДЕЛ ЭКОНОМИЧЕСКОГО РАЗВИТИЯ<br>СЛУЖЕБНАЯ ЗАПИСКА</div><div class="meta"><span>от 02.12.2026 № 12</span><span>На 1 л.</span></div><p>Главе администрации<br>муниципального района<br>Иванову И. И.</p><p><strong>О закупке оборудования</strong></p><p>В связи с износом компьютерной техники (срок эксплуатации более 5 лет) прошу рассмотреть вопрос о закупке 5 компьютеров для отдела. Ориентировочная стоимость — 250 000 руб.</p><div class="sign"><span>Начальник отдела</span><span class="line"></span><span class="dec">С. С. Сидоров</span></div></div>`
 };
 
 const menu=document.getElementById('menu');
-cases.forEach((c,i)=>{const btn=document.createElement('button');btn.innerHTML=c.title;btn.onclick=()=>showCase(i);menu.appendChild(btn);});
+cases.forEach((c,i)=>{const btn=document.createElement('button');btn.textContent=c.title;btn.onclick=()=>showCase(i);menu.appendChild(btn);});
 
 let currentTimer=null,timeLeft=0,examMode=false;
-let progress=JSON.parse(localStorage.getItem('trenazherProgress2')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let progress=JSON.parse(localStorage.getItem('trenazherProgress3')||'{"score":0,"completed":[],"total":0,"correct":0}');
 updateStats();
 
 function showCase(index){
@@ -359,13 +350,13 @@ const c=cases[index],content=document.getElementById('content');
 timeLeft=c.timeLimit;clearInterval(currentTimer);
 let html=`<div class="mode-toggle"><input type="checkbox" id="examCheck" ${examMode?'checked':''}><label for="examCheck">🎓 Режим экзамена (без подсказок)</label></div>`;
 html+=`<div class="timer" id="timer">⏱ Осталось: ${formatTime(timeLeft)}</div>`;
+html+=`<div class="gost-note">📌 <strong>Обрати внимание на образцы:</strong> в расшифровке ПОДПИСИ по ГОСТ Р 7.0.97-2016 (п. 5.22) инициалы стоят ПЕРЕД фамилией: «И. И. Иванов». У АДРЕСАТА — в дательном падеже: «Иванову И. И.».</div>`;
 html+=`<div class="case active"><h2>${c.title}</h2>`;
 html+=`<div class="source"><strong>📋 Исходные данные:</strong><br>${c.source}</div>`;
-if(docTemplates[c.docType]){html+=`<div class="doc-preview"><h4>📄 Образец документа:</h4>${docTemplates[c.docType]}</div>`;}
+if(docTemplates[c.docType]){html+=`<div class="doc-preview"><h4>📄 Образец документа (оформление по ГОСТ Р 7.0.97-2016):</h4>${docTemplates[c.docType]}</div>`;}
 c.steps.forEach((step,si)=>{
 html+=`<div class="step" id="step-${si}"><p>Шаг ${si+1}. ${step.question}`;
-if(step.type==='text'){html+=`<span class="task-type-badge">✍️ Развёрнутый ответ</span>`;}
-else{html+=`<span class="task-type-badge">✓ Выбор ответа</span>`;}
+if(step.type==='text'){html+=`<span class="task-type-badge">✍️ Развёрнутый ответ</span>`;}else{html+=`<span class="task-type-badge">✓ Выбор</span>`;}
 html+=`</p>`;
 if(step.type==='text'){
 html+=`<textarea class="text-input" id="text-${si}" placeholder="Введите развёрнутый ответ..."></textarea>`;
@@ -380,7 +371,7 @@ html+=`<button class="reset-btn" onclick="showCase(${index})">🔄 Начать 
 html+=`<div class="result" id="result"></div></div>`;
 content.innerHTML=html;
 document.getElementById('examCheck').onchange=(e)=>{examMode=e.target.checked;};
-currentTimer=setInterval(()=>{timeLeft--;const t=document.getElementById('timer');if(t)t.textContent=`⏱ Осталось: ${formatTime(timeLeft)}`;if(timeLeft<=30&&t)t.classList.add('warning');if(timeLeft<=0){clearInterval(currentTimer);checkAnswers(index,true);}},1000);
+currentTimer=setInterval(()=>{timeLeft--;const t=document.getElementById('timer');if(t){t.textContent=`⏱ Осталось: ${formatTime(timeLeft)}`;if(timeLeft<=30)t.classList.add('warning');}if(timeLeft<=0){clearInterval(currentTimer);checkAnswers(index,true);}},1000);
 }
 
 function toggleExam(){examMode=!examMode;showCase(Array.from(document.querySelectorAll('.menu button')).findIndex(b=>b.classList.contains('active')));}
@@ -390,8 +381,7 @@ function formatTime(s){const m=Math.floor(s/60),sec=s%60;return `${m}:${sec.toSt
 function playSound(type){
 try{
 const ctx=new(window.AudioContext||window.webkitAudioContext)();
-const osc=ctx.createOscillator();
-const gain=ctx.createGain();
+const osc=ctx.createOscillator();const gain=ctx.createGain();
 osc.connect(gain);gain.connect(ctx.destination);
 if(type==='correct'){osc.frequency.value=523;gain.gain.value=0.1;osc.start();osc.stop(ctx.currentTime+0.1);setTimeout(()=>{const o2=ctx.createOscillator();const g2=ctx.createGain();o2.connect(g2);g2.connect(ctx.destination);o2.frequency.value=659;g2.gain.value=0.1;o2.start();o2.stop(ctx.currentTime+0.1);},100);}
 else{osc.frequency.value=200;gain.gain.value=0.1;osc.start();osc.stop(ctx.currentTime+0.3);}
@@ -405,25 +395,25 @@ c.steps.forEach((step,si)=>{
 const stepEl=document.getElementById(`step-${si}`),fb=document.getElementById(`fb-${si}`);
 if(step.type==='text'){
 const text=document.getElementById(`text-${si}`).value.toLowerCase();
-const hasKeywords=step.keywords.filter(k=>text.includes(k.toLowerCase())).length;
-if(hasKeywords>=3){stepEl.classList.add('correct');fb.className='feedback show ok';fb.textContent=step.feedback;score++;playSound('correct');}
-else{stepEl.classList.add('wrong');fb.className='feedback show err';fb.textContent=`❌ Ответ неполный. Найдено ключевых элементов: ${hasKeywords} из ${step.keywords.length}.`;errors.push(`Шаг ${si+1}: неполный ответ`);detailedErrors.push({step:si+1,question:step.question,error:`Ответ неполный. Правильный ответ: ${step.detailed}`});playSound('wrong');}
+const has=step.keywords.filter(k=>text.includes(k.toLowerCase())).length;
+if(has>=3){stepEl.classList.add('correct');fb.className='feedback show ok';fb.textContent=step.feedback+'\n\n📚 '+step.detailed;score++;playSound('correct');}
+else{stepEl.classList.add('wrong');fb.className='feedback show err';fb.textContent=`❌ Ответ неполный (найдено ${has} из ${step.keywords.length} ключевых элементов).`;errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Развёрнутый ответ неполный',detailed:step.detailed});playSound('wrong');}
 }else{
 const sel=document.querySelector(`input[name="step-${si}"]:checked`);
-if(!sel){stepEl.classList.add('wrong');fb.className='feedback show err';fb.textContent='⚠ Вы не выбрали ответ';errors.push(`Шаг ${si+1}: пропущен`);detailedErrors.push({step:si+1,question:step.question,error:'Ответ не выбран',detailed:'Нужно выбрать один из вариантов ответа.'});playSound('wrong');return;}
+if(!sel){stepEl.classList.add('wrong');fb.className='feedback show err';fb.textContent='⚠ Вы не выбрали ответ';errors.push(`Шаг ${si+1}: пропущен`);detailedErrors.push({step:si+1,question:step.question,error:'Ответ не выбран',detailed:'Нужно выбрать один из вариантов.'});playSound('wrong');return;}
 const opt=step.options[parseInt(sel.value)];
-if(opt.correct){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=opt.feedback+(opt.detailed?`\n\n📚 ${opt.detailed}`:'');}score++;playSound('correct');}
-else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=opt.feedback+(opt.detailed?`\n\n📚 ${opt.detailed}`:'');}errors.push(`Шаг ${si+1}: ${opt.text}`);detailedErrors.push({step:si+1,question:step.question,error:opt.text,detailed:opt.detailed||'Нет подробного объяснения.'});playSound('wrong');}
+if(opt.correct){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}score++;playSound('correct');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}errors.push(`Шаг ${si+1}: выбрано «${opt.text}»`);detailedErrors.push({step:si+1,question:step.question,error:'Выбрано: '+opt.text,detailed:opt.detailed||'См. пояснение к правильному варианту.'});playSound('wrong');}
 }
 });
 const result=document.getElementById('result');
 const percent=Math.round(score/c.steps.length*100);
-const timePenalty=timeout?'<br><span style="color:#dc2626;">⏰ Время вышло — штраф 20%</span>':'';
+const timePenalty=timeout?'<br><span style="color:#dc2626">⏰ Время вышло — штраф 20%</span>':'';
 const finalScore=timeout?Math.round(percent*0.8):percent;
 let sc='score';if(finalScore<50)sc+=' low';else if(finalScore<80)sc+=' mid';
 progress.score+=finalScore;progress.total+=c.steps.length;progress.correct+=score;
 if(!progress.completed.includes(caseIndex)&&finalScore>=70)progress.completed.push(caseIndex);
-localStorage.setItem('trenazherProgress2',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress3',JSON.stringify(progress));
 updateStats();
 result.className='result show';
 let badges='';
@@ -433,14 +423,13 @@ if(progress.completed.length>=10)badges+='<div class="badge">🥇 Эксперт
 if(progress.completed.length>=12)badges+='<div class="badge">👑 Мастер делопроизводства</div>';
 if(percent===100)badges+='<div class="badge">⭐ Идеально!</div>';
 let detailedHtml='';
-if(detailedErrors.length>0&&!examMode){
-detailedHtml=`<h4 style="margin-top:20px;color:#92400e;">📚 Подробный разбор ошибок:</h4><div style="margin-top:10px;">`;
+if(detailedErrors.length>0){
+detailedHtml=`<h4 style="margin-top:20px;color:#92400e">📚 Подробный разбор ошибок:</h4>`;
 detailedErrors.forEach(e=>{
-detailedHtml+=`<div class="detailed-error"><strong>Шаг ${e.step}:</strong> ${e.question}<br><strong>Ваш ответ:</strong> ${e.error}<br><strong>Правильно:</strong> ${e.detailed}</div>`;
+detailedHtml+=`<div class="detailed-error"><strong>Шаг ${e.step}:</strong> ${e.question}<br><strong>${e.error}</strong><br><strong>Как правильно:</strong> ${e.detailed}</div>`;
 });
-detailedHtml+=`</div>`;
 }
-result.innerHTML=`<h3>📊 Результат кейса</h3><div class="${sc}">${finalScore}%</div><p>Правильных ответов: <strong>${score} из ${c.steps.length}</strong>${timePenalty}</p>${badges?'<div class="badges">'+badges+'</div>':''}${detailedHtml}${errors.length===0?'<p style="color:#065f46;margin-top:15px;font-size:16px;">🎉 Отличная работа! Ошибок нет!</p>':''}`;
+result.innerHTML=`<h3>📊 Результат кейса</h3><div class="${sc}">${finalScore}%</div><p>Правильных ответов: <strong>${score} из ${c.steps.length}</strong>${timePenalty}</p>${badges?'<div class="badges">'+badges+'</div>':''}${detailedHtml}${errors.length===0?'<p style="color:#065f46;margin-top:15px;font-size:16px">🎉 Отличная работа! Ошибок нет!</p>':''}`;
 document.querySelector('.check-btn').style.display='none';
 document.querySelectorAll('.menu button')[caseIndex].classList.add('completed');
 }
@@ -450,7 +439,7 @@ document.getElementById('totalScore').textContent=progress.score;
 document.getElementById('completedCases').textContent=`${progress.completed.length}/12`;
 const acc=progress.total>0?Math.round(progress.correct/progress.total*100):0;
 document.getElementById('accuracy').textContent=`${acc}%`;
-progress.completed.forEach(i=>{if(document.querySelectorAll('.menu button')[i])document.querySelectorAll('.menu button')[i].classList.add('completed');});
+progress.completed.forEach(i=>{const b=document.querySelectorAll('.menu button')[i];if(b)b.classList.add('completed');});
 }
 
 showCase(0);
