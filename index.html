@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр делопроизводителя PRO 4.4</title>
+<title>Тренажёр делопроизводителя PRO 4.5</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;padding:20px}
@@ -141,7 +141,7 @@ header p{opacity:0.95;font-size:15px;position:relative}
 <body>
 <div class="container">
 <header>
-<h1>🎮 Тренажёр делопроизводителя PRO 4.4</h1>
+<h1>🎮 Тренажёр делопроизводителя PRO 4.5</h1>
 <p>12 кейсов по ГОСТ Р 7.0.97-2016, ФЗ-59 и Приказу Росархива № 236 (актуально на 2026 г.)</p>
 <div class="stats">
 <div class="stat-box"><strong id="totalScore">0</strong><span>Баллов</span></div>
@@ -203,7 +203,7 @@ header p{opacity:0.95;font-size:15px;position:relative}
 <div class="content" id="content"></div>
 </div>
 
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.4 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.5 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
 </div>
 
 <script>
@@ -227,7 +227,15 @@ const cases=[
 {text:"В верхней части лицевой стороны первого листа на свободном месте",correct:true,feedback:"✅ Верно!",detailed:"П. 5.21 ГОСТ Р 7.0.97-2016."},
 {text:"Внизу документа под текстом",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — в ВЕРХНЕЙ части."},
 {text:"На оборотной стороне",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — на ЛИЦЕВОЙ стороне."}]},
-{question:"Напишите текст резолюции (исполнитель, поручение, срок, подпись, дата)",type:"text",keywords:["начальник","отдел","эконом","подготов","ответ","срок","иванов"],feedback:"✅ Хорошая резолюция!",detailed:"Пример: «Начальнику отдела экономического развития Сидорову С. С. Подготовить ответ в 3-дневный срок. И. И. Иванов. 02.12.2026»."},
+{question:"🔀 Какие элементы ОБЯЗАТЕЛЬНО должны быть в резолюции руководителя? (несколько правильных)",type:"multi",options:[
+{text:"ФИО исполнителя (кому адресовано поручение)",correct:true,feedback:"✅ Верно! Без указания исполнителя резолюция неисполнима."},
+{text:"Содержание поручения (что нужно сделать)",correct:true,feedback:"✅ Верно! Содержание поручения — обязательный элемент."},
+{text:"Срок исполнения поручения",correct:true,feedback:"✅ Верно! Без срока исполнение не контролируется."},
+{text:"Подпись руководителя",correct:true,feedback:"✅ Верно! Резолюция без подписи не имеет силы."},
+{text:"Дата наложения резолюции",correct:true,feedback:"✅ Верно! Дата обязательна для контроля сроков."},
+{text:"Печать организации",correct:false,feedback:"❌ Ошибка! Печать на резолюции не требуется по ГОСТ."},
+{text:"Согласование с юридическим отделом",correct:false,feedback:"❌ Ошибка! Согласование не является обязательным элементом резолюции."}
+],feedback:"✅ Верно! Все обязательные элементы выбраны.",detailed:"По Методическим рекомендациям ВНИИДАД, резолюция должна содержать: адресата (ФИО исполнителя), содержание поручения, срок исполнения, подпись руководителя и дату. Печать и согласование не обязательны."},
 {question:"Как исчисляется срок исполнения?",type:"choice",options:[
 {text:"В календарных днях со дня, следующего за днём регистрации",correct:true,feedback:"✅ Верно!",detailed:"По Методическим рекомендациям ВНИИДАД."},
 {text:"В рабочих днях со дня регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"По умолчанию — календарные дни."},
@@ -472,7 +480,7 @@ let studentInfo={name:'',group:'',email:''};
 let caseTimes=[];
 let caseResults=[];
 let currentCaseIndex=0;
-let progress=JSON.parse(localStorage.getItem('trenazherProgress10')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let progress=JSON.parse(localStorage.getItem('trenazherProgress11')||'{"score":0,"completed":[],"total":0,"correct":0}');
 let shuffledCases=null;
 
 function selectMode(mode){
@@ -673,7 +681,7 @@ else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err
 const selected=Array.from(document.querySelectorAll(`input[name="step-${si}"]:checked`)).map(cb=>parseInt(cb.value));
 const correct=step.options.map((o,i)=>o.correct?i:-1).filter(i=>i>=0);
 const isCorrect=selected.length===correct.length&&selected.every(s=>correct.includes(s));
-if(isCorrect){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent='✅ Верно! Все правильные ответы выбраны.';}score++;stepCorrect=true;playSound('correct');}
+if(isCorrect){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=step.feedback||'✅ Верно! Все правильные ответы выбраны.';}score++;stepCorrect=true;playSound('correct');}
 else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=`❌ Неверно. Правильные ответы: ${correct.map(i=>step.options[i].text).join('; ')}`;}errors.push(`Шаг ${si+1}`);stepDetails.push({stepNum:si+1,question:step.question,correct:false,error:'Неверный выбор множественных ответов',correctAnswer:'Правильные: '+correct.map(i=>step.options[i].text).join('; '),docType:c.docTypeName});playSound('wrong');}
 }else if(step.type==='order'){
 const shuffled=JSON.parse(document.getElementById(`order-shuffled-${si}`).value);
@@ -703,7 +711,7 @@ const finalScore=timeout?Math.round(percent*0.8):percent;
 caseResults[caseIndex]={percent:finalScore,score,total:totalSteps,time:caseTime,timeout,stepDetails:stepDetails,docTypeName:c.docTypeName};
 progress.score+=finalScore;progress.total+=totalSteps;progress.correct+=score;
 if(!progress.completed.includes(caseIndex)&&finalScore>=70)progress.completed.push(caseIndex);
-localStorage.setItem('trenazherProgress10',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress11',JSON.stringify(progress));
 updateStats();
 
 const result=document.getElementById('result');
@@ -772,7 +780,6 @@ docTypeStats[dt].total++;
 if(s.correct)docTypeStats[dt].correct++;
 else {
 docTypeStats[dt].errors.push({caseTitle:cases[i].title,stepNum:s.stepNum,question:s.question,error:s.error});
-// Определяем тему ошибки для рекомендации
 const q=s.question.toLowerCase();
 if(q.includes('регистрац'))docTypeStats[dt].topics.push('регистрация документов');
 else if(q.includes('реквизит')||q.includes('подпис')||q.includes('адресат'))docTypeStats[dt].topics.push('оформление реквизитов по ГОСТ');
@@ -790,6 +797,7 @@ else if(q.includes('входящ'))docTypeStats[dt].topics.push('обработ�
 else if(q.includes('резолюц'))docTypeStats[dt].topics.push('наложение резолюций');
 else if(q.includes('служебн'))docTypeStats[dt].topics.push('оформление служебных записок');
 else if(q.includes('перенаправ'))docTypeStats[dt].topics.push('перенаправление обращений');
+else if(q.includes('элемент')||q.includes('обязательн'))docTypeStats[dt].topics.push('структура и обязательные элементы документов');
 }
 });
 }
@@ -799,7 +807,6 @@ Object.keys(docTypeStats).forEach(dt=>{
 const stat=docTypeStats[dt];
 const percent=Math.round(stat.correct/stat.total*100);
 if(percent<70){
-// Убираем дубликаты тем
 const uniqueTopics=[...new Set(stat.topics)];
 weaknesses.push({docType:dt,percent,total:stat.total,correct:stat.correct,errors:stat.errors,topics:uniqueTopics});
 }
@@ -863,7 +870,6 @@ html+=`<tr><td>${i+1}</td><td>${c.title}</td><td colspan="3" style="color:#9ca3a
 });
 html+=`</tbody></table>`;
 
-// Рекомендации вместо дублирования "Слабых мест"
 if(weaknesses.length>0){
 html+=`<div class="recommendations-box"><h4>📚 Рекомендации для студента:</h4><p style="margin-bottom:10px;font-size:13px">На основе результатов рекомендуется повторить следующие темы:</p><ul>`;
 weaknesses.forEach(w=>{
@@ -878,7 +884,6 @@ html+=`<div class="recommendations-box" style="background:#d1fae5;border-color:#
 html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Этот отчёт сформирован автоматически тренажёром. В таблице указаны конкретные шаги, где допущены ошибки. В блоке рекомендаций — темы для повторения.</div>`;
 html+=`</div>`;
 
-// Кнопки — только Word (PDF убран)
 html+=`<div class="export-buttons">`;
 html+=`<button class="export-btn word-btn" onclick="downloadWord()">📄 Скачать отчёт в Word (.doc)</button>`;
 if(!examMode){
@@ -925,7 +930,7 @@ td{padding:6px;border-bottom:1px solid #ddd;vertical-align:top}
 ul{margin:4px 0;padding-left:15px}
 li{margin-bottom:3px;font-size:10pt}
 </style></head><body>`;
-html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.4</h1>`;
+html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.5</h1>`;
 html+=`<div class="grade-box"><div class="grade">${r.grade.emoji} ${r.totalPercent}%</div><div class="grade-label">${r.grade.label}</div></div>`;
 html+=`<div class="info-box">`;
 html+=`<p><strong>👤 Студент:</strong> ${r.studentInfo.name}</p>`;
@@ -966,7 +971,7 @@ html+=`</ul></div>`;
 }else{
 html+=`<div class="recommendations-box" style="background:#d1fae5;border-color:#10b981"><h4 style="color:#065f46">✅ Отличный результат! Дополнительных рекомендаций не требуется.</h4></div>`;
 }
-html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.4»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
+html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.5»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
 html+=`</body></html>`;
 const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
 const url=URL.createObjectURL(blob);
@@ -1014,7 +1019,7 @@ return;
 }
 if(confirm('Начать заново? Прогресс будет сброшен.')){
 progress={score:0,completed:[],total:0,correct:0};
-localStorage.setItem('trenazherProgress10',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress11',JSON.stringify(progress));
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
