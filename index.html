@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр делопроизводителя PRO 3.0</title>
-<!-- Библиотека для PDF -->
+<title>Тренажёр делопроизводителя PRO 4.0</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
@@ -18,14 +17,18 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .stat-box{background:rgba(255,255,255,0.2);padding:12px 20px;border-radius:10px;backdrop-filter:blur(10px)}
 .stat-box strong{font-size:20px;display:block}
 .stat-box span{font-size:12px;opacity:0.9}
+.progress-bar-container{background:rgba(255,255,255,0.2);height:8px;border-radius:4px;margin-top:15px;overflow:hidden;position:relative}
+.progress-bar-fill{background:linear-gradient(90deg,#10b981,#3b82f6);height:100%;transition:width 0.5s;width:0%}
 .menu{display:flex;gap:10px;padding:20px;background:#f8fafc;border-bottom:2px solid #e2e8f0;flex-wrap:wrap}
 .menu button{padding:12px 20px;background:white;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;font-size:14px;transition:all 0.3s;position:relative}
 .menu button:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.1);border-color:#3b82f6}
 .menu button.active{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;border-color:#1e3a8a;font-weight:bold}
 .menu button.completed::after{content:'✓';position:absolute;top:-5px;right:-5px;background:#10b981;color:white;width:22px;height:22px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center}
+.menu button.exam-wrong::after{content:'✗';position:absolute;top:-5px;right:-5px;background:#dc2626;color:white;width:22px;height:22px;border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center}
 .content{padding:30px;min-height:500px}
 .timer{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;padding:12px 24px;border-radius:10px;display:inline-block;margin-bottom:20px;font-weight:bold;font-size:16px;box-shadow:0 4px 12px rgba(30,58,138,0.3)}
 .timer.warning{background:linear-gradient(135deg,#dc2626,#ef4444);animation:pulse 1s infinite}
+.exam-timer{background:linear-gradient(135deg,#dc2626,#991b1b);margin-left:15px}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .case h2{color:#1e3a8a;margin-bottom:15px;font-size:24px}
 .source{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:20px;border-left:5px solid #f59e0b;margin-bottom:25px;border-radius:8px;line-height:1.6}
@@ -51,6 +54,12 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .step label input{margin-right:10px}
 .text-input{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:6px;font-size:14px;font-family:inherit;resize:vertical;min-height:90px}
 .text-input:focus{outline:none;border-color:#3b82f6}
+.fill-blank{display:inline-block;border-bottom:2px solid #3b82f6;padding:2px 8px;margin:0 4px;min-width:120px;background:#eff6ff}
+.fill-blank input{border:none;background:transparent;font-size:14px;font-family:inherit;width:100%;outline:none}
+.order-item{padding:10px;background:white;border:2px solid #e5e7eb;border-radius:6px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.order-item select{padding:5px;border:1px solid #cbd5e1;border-radius:4px;font-size:14px}
+.order-item.correct{border-color:#10b981;background:#d1fae5}
+.order-item.wrong{border-color:#ef4444;background:#fee2e2}
 .feedback{margin-top:12px;padding:12px;border-radius:6px;font-size:14px;display:none;line-height:1.5;white-space:pre-line}
 .feedback.show{display:block}
 .feedback.ok{background:#d1fae5;color:#065f46;border-left:4px solid #10b981}
@@ -60,7 +69,7 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .check-btn{background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px 30px;border:none;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold;margin-top:20px}
 .check-btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(16,185,129,0.4)}
 .reset-btn{background:#6b7280;color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:14px;margin-left:10px}
-.exam-btn{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:white;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:14px;margin-left:10px}
+.exam-badge{background:linear-gradient(135deg,#dc2626,#991b1b);color:white;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin-left:10px}
 .result{margin-top:25px;padding:25px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:12px;display:none;border:2px solid #3b82f6}
 .result.show{display:block}
 .result h3{color:#1e3a8a;margin-bottom:10px;font-size:22px}
@@ -72,15 +81,27 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .mode-toggle{background:#f3f4f6;padding:10px;border-radius:8px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mode-toggle label{cursor:pointer;padding:8px 16px;border-radius:6px}
 .task-type-badge{display:inline-block;background:#3b82f6;color:white;padding:3px 9px;border-radius:12px;font-size:11px;margin-left:8px;font-weight:normal;vertical-align:middle}
+.task-type-badge.multi{background:#8b5cf6}
+.task-type-badge.order{background:#f59e0b}
+.task-type-badge.fill{background:#10b981}
+.task-type-badge.error{background:#dc2626}
 .footer{text-align:center;padding:20px;background:#f8fafc;color:#64748b;font-size:13px;border-top:1px solid #e2e8f0}
 .gost-note{background:#e0f2fe;border-left:4px solid #0284c7;padding:10px 14px;border-radius:4px;font-size:12px;margin-bottom:20px;color:#0c4a6e}
-.start-form{max-width:500px;margin:40px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.start-form{max-width:600px;margin:40px auto;background:white;padding:30px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
 .start-form h2{color:#1e3a8a;margin-bottom:20px;text-align:center}
 .start-form label{display:block;margin-bottom:6px;font-weight:600;color:#374151}
 .start-form input{width:100%;padding:10px;border:2px solid #e5e7eb;border-radius:6px;margin-bottom:15px;font-size:14px}
 .start-form input:focus{outline:none;border-color:#3b82f6}
-.start-btn{width:100%;background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+.mode-selector{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.mode-card{padding:20px;border:3px solid #e5e7eb;border-radius:12px;cursor:pointer;transition:all 0.3s;text-align:center}
+.mode-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+.mode-card.selected{border-color:#3b82f6;background:#eff6ff}
+.mode-card h3{color:#1e3a8a;margin-bottom:8px}
+.mode-card p{font-size:13px;color:#6b7280}
+.mode-card .icon{font-size:40px;margin-bottom:10px}
+.start-btn{width:100%;background:linear-gradient(135deg,#10b981,#059669);color:white;padding:14px;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
 .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,185,129,0.4)}
+.start-btn:disabled{background:#9ca3af;cursor:not-allowed}
 .final-report{padding:30px}
 .final-report h2{color:#1e3a8a;font-size:28px;margin-bottom:20px;text-align:center}
 .final-report .grade-box{text-align:center;padding:25px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:12px;margin-bottom:25px;border:3px solid #f59e0b}
@@ -112,32 +133,50 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .email-status.info{background:#dbeafe;color:#1e3a8a}
 .student-info-box{background:#f3f4f6;padding:20px;border-radius:10px;margin-bottom:20px}
 .student-info-box p{margin-bottom:8px;font-size:15px}
+.exam-warning{background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b;padding:15px;border-radius:8px;margin-bottom:20px;color:#92400e;font-weight:bold;text-align:center}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<h1>🎮 Тренажёр делопроизводителя PRO 3.0</h1>
+<h1>🎮 Тренажёр делопроизводителя PRO 4.0</h1>
 <p>12 кейсов по ГОСТ Р 7.0.97-2016, ФЗ-59 и Приказу Росархива № 236 (актуально на 2026 г.)</p>
 <div class="stats">
 <div class="stat-box"><strong id="totalScore">0</strong><span>Баллов</span></div>
 <div class="stat-box"><strong id="completedCases">0/12</strong><span>Кейсов пройдено</span></div>
 <div class="stat-box"><strong id="accuracy">0%</strong><span>Точность</span></div>
-<div class="stat-box" id="sessionTimerBox" style="display:none"><strong id="sessionTimer">00:00</strong><span>⏱ Общее время</span></div>
+<div class="stat-box" id="sessionTimerBox" style="display:none"><strong id="sessionTimer">00:00</strong><span>⏱ Время</span></div>
+</div>
+<div class="progress-bar-container" id="progressBarContainer" style="display:none">
+<div class="progress-bar-fill" id="progressBarFill"></div>
 </div>
 </header>
 
 <div id="startScreen" class="start-form">
-<h2>📝 Регистрация перед началом</h2>
-<p style="text-align:center;color:#6b7280;margin-bottom:20px;font-size:14px">Введите данные для формирования итогового отчёта</p>
+<h2>📝 Регистрация и выбор режима</h2>
 <label for="studentName">ФИО студента *</label>
-<input type="text" id="studentName" placeholder="Иванов Иван Иванович" required>
+<input type="text" id="studentName" placeholder="Иванов Иван Иванович">
 <label for="studentGroup">Группа *</label>
-<input type="text" id="studentGroup" placeholder="ДП-2026" required>
+<input type="text" id="studentGroup" placeholder="ДП-2026">
 <label for="studentEmail">Email для отправки отчёта *</label>
-<input type="email" id="studentEmail" placeholder="student@example.com" required>
-<button class="start-btn" onclick="startTraining()">🚀 Начать тренажёр</button>
-<p style="text-align:center;margin-top:15px;font-size:12px;color:#6b7280">* Обязательные поля. На указанный email можно будет отправить отчёт.</p>
+<input type="email" id="studentEmail" placeholder="student@example.com">
+
+<h3 style="margin:20px 0 10px;color:#1e3a8a">Выберите режим:</h3>
+<div class="mode-selector">
+<div class="mode-card" id="modeTrainer" onclick="selectMode('trainer')">
+<div class="icon">📚</div>
+<h3>Тренажёр</h3>
+<p>• Полное время на кейсы<br>• Подсказки после каждого ответа<br>• Образцы документов<br>• Можно перепройти</p>
+</div>
+<div class="mode-card" id="modeExam" onclick="selectMode('exam')">
+<div class="icon">🎓</div>
+<h3>Экзамен</h3>
+<p>• Время в 2 раза меньше<br>• Без подсказок<br>• Без образцов документов<br>• Случайный порядок вопросов<br>• Результат только в конце</p>
+</div>
+</div>
+
+<button class="start-btn" id="startBtn" onclick="startTraining()" disabled>🚀 Начать</button>
+<p style="text-align:center;margin-top:15px;font-size:12px;color:#6b7280">* Обязательные поля. Выберите режим.</p>
 </div>
 
 <div id="mainContent" class="hidden">
@@ -145,7 +184,7 @@ header p{opacity:0.95;font-size:15px;position:relative}
 <div class="content" id="content"></div>
 </div>
 
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 3.0 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.0 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
 </div>
 
 <script>
@@ -153,39 +192,49 @@ const cases=[
 {title:"📥 Кейс 1: Входящее письмо",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:300,docType:"incoming",steps:[
 {question:"Что вы делаете в первую очередь?",type:"choice",options:[
 {text:"Вскрываю конверт, проверяю адресность и комплектность",correct:true,feedback:"✅ Верно!",detailed:"Согласно Методическим рекомендациям ВНИИДАД к ГОСТ Р 7.0.97-2016, первичная обработка включает: проверку адресности, целостности упаковки, комплектности приложения."},
-{text:"Сразу регистрирую в журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Нельзя регистрировать без проверки комплектности. Если приложение отсутствует — фиксируется ДО регистрации."},
+{text:"Сразу регистрирую в журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Нельзя регистрировать без проверки комплектности."},
 {text:"Передаю руководителю без вскрытия",correct:false,feedback:"❌ Ошибка!",detailed:"Канцелярия обязана провести первичную обработку."}]},
 {question:"Где проставляется отметка о поступлении (реквизит 24)?",type:"choice",options:[
-{text:"В левом нижнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.24 ГОСТ Р 7.0.97-2016: отметка о поступлении — в ЛЕВОМ нижнем углу лицевой стороны первого листа."},
-{text:"В правом нижнем углу первого листа",correct:false,feedback:"❌ Ошибка!",detailed:"По п. 5.24 ГОСТ — в ЛЕВОМ нижнем углу. Правый нижний — типичная ошибка."},
-{text:"На конверте",correct:false,feedback:"❌ Ошибка!",detailed:"Конверт после вскрытия уничтожается. Отметка — на самом документе."}]},
+{text:"В левом нижнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.24 ГОСТ Р 7.0.97-2016: отметка о поступлении — в ЛЕВОМ нижнем углу."},
+{text:"В правом нижнем углу первого листа",correct:false,feedback:"❌ Ошибка!",detailed:"По п. 5.24 ГОСТ — в ЛЕВОМ нижнем углу."},
+{text:"На конверте",correct:false,feedback:"❌ Ошибка!",detailed:"Отметка — на самом документе."}]},
+{question:"🔍 Найдите ошибку в отметке о поступлении на документе:",type:"finderror",document:"<div class='doc-mockup'><div class='header'>МИНИСТЕРСТВО ЭКОНОМИКИ</div><div class='meta'><span>Исх. № 123 от 01.12.2026</span></div><p>Текст письма...</p><div style='position:absolute;bottom:10px;right:10px;border:1px solid #333;padding:3px 8px;font-size:11px'>Вх. № 456 от 02.12.2026</div></div>",errorDescription:"Отметка о поступлении расположена в правом нижнем углу",correctAnswer:"left",options:[
+{text:"Ошибка: отметка в правом нижнем углу (должна быть в левом)",correct:true,feedback:"✅ Верно! По п. 5.24 ГОСТ — левый нижний угол."},
+{text:"Ошибок нет, всё правильно",correct:false,feedback:"❌ Ошибка! Отметка должна быть в ЛЕВОМ нижнем углу."},
+{text:"Ошибка: не указана дата",correct:false,feedback:"❌ Ошибка! Дата указана, но неверное расположение."}]},
 {question:"Когда нужно зарегистрировать документ?",type:"choice",options:[
-{text:"В день поступления или не позднее следующего рабочего дня",correct:true,feedback:"✅ Верно!",detailed:"П. 4.4 Методических рекомендаций ВНИИДАД: регистрация в день поступления или не позднее следующего рабочего дня."},
-{text:"В течение 3 рабочих дней",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — срок ИСПОЛНЕНИЯ, а не регистрации."},
-{text:"После резолюции руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация происходит ДО резолюции."}]},
-{question:"Нужно ли сканировать бумажный оригинал?",type:"choice",options:[
-{text:"Да, приложить электронную копию к карточке в СЭД",correct:true,feedback:"✅ Верно!",detailed:"В СЭД бумажный документ сканируется, электронная копия прикрепляется к карточке."},
-{text:"Нет, работаем только с бумагой",correct:false,feedback:"❌ Ошибка!",detailed:"Работа только с бумагой в СЭД недопустима."},
-{text:"Только если документ срочный",correct:false,feedback:"❌ Ошибка!",detailed:"Сканирование обязательно для ВСЕХ бумажных документов."}]},
-{question:"Что делать с пометкой «Срочно»?",type:"choice",options:[
-{text:"Учесть при регистрации и передать руководителю вне очереди",correct:true,feedback:"✅ Верно!",detailed:"Пометка о срочности учитывается при регистрации и влияет на порядок передачи."},
-{text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Игнорирование — грубое нарушение, ведущее к срыву срока."},
-{text:"Передать сразу исполнителю, минуя руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Даже срочные документы проходят через руководителя для резолюции."}]}
+{text:"В день поступления или не позднее следующего рабочего дня",correct:true,feedback:"✅ Верно!",detailed:"П. 4.4 Методических рекомендаций ВНИИДАД."},
+{text:"В течение 3 рабочих дней",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — срок ИСПОЛНЕНИЯ."},
+{text:"После резолюции руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация — ДО резолюции."}]},
+{question:"🔀 Какие действия входят в первичную обработку документа? (несколько правильных)",type:"multi",options:[
+{text:"Проверка адресности",correct:true,feedback:"✅ Верно! Адресность проверяется первой."},
+{text:"Проверка комплектности приложения",correct:true,feedback:"✅ Верно! Комплектность — обязательный шаг."},
+{text:"Наложение резолюции руководителя",correct:false,feedback:"❌ Ошибка! Резолюция — это следующий этап, после регистрации."},
+{text:"Проверка целостности упаковки (конверта)",correct:true,feedback:"✅ Верно! Целостность упаковки проверяется при вскрытии."},
+{text:"Сканирование документа",correct:false,feedback:"❌ Ошибка! Сканирование — после регистрации, при работе в СЭД."}]}
 ]},
 {title:"✍️ Кейс 2: Резолюция",source:"Глава рассмотрел письмо. Требуется оформить резолюцию: поручить начальнику отдела экономического развития подготовить ответ. Документ на контроле.",timeLimit:240,docType:"resolution",steps:[
 {question:"Где размещается резолюция (реквизит 21)?",type:"choice",options:[
-{text:"В верхней части лицевой стороны первого листа на свободном от текста месте",correct:true,feedback:"✅ Верно!",detailed:"П. 5.21 ГОСТ Р 7.0.97-2016: резолюция — в верхней части лицевой стороны первого листа."},
-{text:"Внизу документа под текстом",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция всегда в ВЕРХНЕЙ части первого листа."},
+{text:"В верхней части лицевой стороны первого листа на свободном от текста месте",correct:true,feedback:"✅ Верно!",detailed:"П. 5.21 ГОСТ Р 7.0.97-2016."},
+{text:"Внизу документа под текстом",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — в ВЕРХНЕЙ части."},
 {text:"На оборотной стороне",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — на ЛИЦЕВОЙ стороне."}]},
-{question:"Напишите текст резолюции (исполнитель, поручение, срок, подпись, дата)",type:"text",keywords:["начальник","отдел","эконом","подготов","ответ","срок","иванов"],feedback:"✅ Хорошая резолюция!",detailed:"Правильная резолюция: «Начальнику отдела экономического развития Сидорову С. С. Подготовить ответ в 3-дневный срок. И. И. Иванов. 02.12.2026»."},
+{question:"Напишите текст резолюции (исполнитель, поручение, срок, подпись, дата)",type:"text",keywords:["начальник","отдел","эконом","подготов","ответ","срок","иванов"],feedback:"✅ Хорошая резолюция!",detailed:"Пример: «Начальнику отдела экономического развития Сидорову С. С. Подготовить ответ в 3-дневный срок. И. И. Иванов. 02.12.2026»."},
+{question:"📝 Заполните пропуски в резолюции:",type:"fill",document:"<div class='doc-mockup'><div class='meta'><span>РЕЗОЛЮЦИЯ</span><span style='color:#dc2626;font-weight:bold'>К до ___(1)___</span></div><p><em>___(2)___ отдела экономического развития Сидорову С. С.</em></p><p>Подготовить ответ в ___(3)___ срок.</p><div class='sign'><span>Глава администрации</span><span class='line'></span><span class='dec'>___(4)___</span></div></div>",blanks:[
+{answer:"05.12.2026",alternatives:["5.12.2026","05.12.26"]},
+{answer:"Начальнику",alternatives:["начальнику"]},
+{answer:"установленный",alternatives:["3-дневный","трехдневный","установленный"]},
+{answer:"И. И. Иванов",alternatives:["Иванов И. И.","И.И. Иванов","И. И.Иванов"]}
+],feedback:"✅ Отлично! Все пропуски заполнены верно.",detailed:"Правильные ответы: (1) срок контроля, (2) должность в дательном падеже, (3) срок исполнения, (4) расшифровка подписи — инициалы перед фамилией."},
 {question:"Как исчисляется срок исполнения?",type:"choice",options:[
-{text:"В календарных днях со дня, следующего за днём регистрации",correct:true,feedback:"✅ Верно!",detailed:"По Методическим рекомендациям ВНИИДАД: календарные дни, начиная со следующего дня после регистрации."},
-{text:"В рабочих днях со дня регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"По умолчанию — календарные дни, счёт со СЛЕДУЮЩЕГО дня."},
+{text:"В календарных днях со дня, следующего за днём регистрации",correct:true,feedback:"✅ Верно!",detailed:"По Методическим рекомендациям ВНИИДАД."},
+{text:"В рабочих днях со дня регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"По умолчанию — календарные дни."},
 {text:"Со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок — со дня, следующего за днём РЕГИСТРАЦИИ."}]},
-{question:"Как оформляется отметка о контроле (реквизит 31)?",type:"choice",options:[
-{text:"В правом верхнем углу первого листа + запись в СЭД",correct:true,feedback:"✅ Верно!",detailed:"П. 5.31 ГОСТ Р 7.0.97-2016: отметка о контроле — в правом верхнем углу (штамп «К» + срок) + запись в СЭД."},
-{text:"Только устная договорённость",correct:false,feedback:"❌ Ошибка!",detailed:"Контроль оформляется ДОКУМЕНТАЛЬНО."},
-{text:"Достаточно слова «контроль» в резолюции",correct:false,feedback:"❌ Ошибка!",detailed:"Нужна отдельная отметка о контроле (реквизит 31)."}]}
+{question:"🔢 Расставьте действия в правильном порядке после получения резолюции:",type:"order",items:[
+{text:"Проставить отметку о контроле на документе",correct:1},
+{text:"Зарегистрировать резолюцию в СЭД",correct:2},
+{text:"Передать документ исполнителю под расписку",correct:3},
+{text:"Исполнитель готовит ответ",correct:4}
+],feedback:"✅ Верный порядок!",detailed:"Правильный порядок: 1) отметка о контроле, 2) регистрация в СЭД, 3) передача исполнителю, 4) подготовка ответа."}
 ]},
 {title:"📤 Кейс 3: Исходящее письмо",source:"Исполнитель подготовил проект ответа на письмо министерства. Нужно оформить исходящее письмо на бланке администрации.",timeLimit:300,docType:"outgoing",steps:[
 {question:"Какой бланк выбрать?",type:"choice",options:[
@@ -194,24 +243,24 @@ const cases=[
 {text:"Любой бланк",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк должен соответствовать уровню подписанта."}]},
 {question:"Какие реквизиты обязательны для письма по ГОСТ?",type:"choice",options:[
 {text:"Наименование, дата, номер, адресат, ссылка на входящий, заголовок, текст, подпись, исполнитель",correct:true,feedback:"✅ Верно!",detailed:"ГОСТ Р 7.0.97-2016: 01, 04, 05, 11, 12, 13, 14, 22, 32."},
-{text:"Только дата, текст и подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает адресата, номера, заголовка, ссылки на входящий и исполнителя."},
+{text:"Только дата, текст и подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает адресата, номера, заголовка и исполнителя."},
 {text:"Адресат, текст и номер",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает наименования, даты, заголовка, подписи и исполнителя."}]},
-{question:"Как оформляется реквизит «Ссылка на регистрационный номер и дату» (12)?",type:"choice",options:[
-{text:"Отдельной строкой под адресатом: «На № 1234-ОД от 01.12.2026»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.12 ГОСТ Р 7.0.97-2016: слово «На» + номер и дата входящего, под адресатом."},
-{text:"В тексте письма",correct:false,feedback:"❌ Ошибка!",detailed:"Ссылка — самостоятельный реквизит 12, отдельной строкой."},
-{text:"Не оформляется",correct:false,feedback:"❌ Ошибка!",detailed:"Для письма-ответа реквизит 12 обязателен."}]},
+{question:"📝 Заполните пропуски в исходящем письме:",type:"fill",document:"<div class='doc-mockup'><div class='header'>АДМИНИСТРАЦИЯ МУНИЦИПАЛЬНОГО РАЙОНА</div><div class='meta'><span>Исх. № ___(1)___<br>от ___(2)___</span></div><p>Министерство экономического развития<br>области</p><p>___(3)___ № 1234-ОД от 01.12.2026</p><p><strong>О ходе реализации программы</strong></p><p>В ответ на Ваш запрос направляем информацию...</p><div class='sign'><span>Глава администрации</span><span class='line'></span><span class='dec'>___(4)___</span></div></div>",blanks:[
+{answer:"567-АДМ",alternatives:["567"]},
+{answer:"03.12.2026",alternatives:["3.12.2026","03.12.26"]},
+{answer:"На",alternatives:["на"]},
+{answer:"И. И. Иванов",alternatives:["Иванов И. И.","И.И. Иванов"]}
+],feedback:"✅ Отлично!",detailed:"Правильно: (1) номер исходящего, (2) дата, (3) слово «На» для ссылки на входящий, (4) расшифровка подписи — инициалы перед фамилией."},
 {question:"Как правильно оформляется расшифровка подписи (реквизит 22)?",type:"choice",options:[
-{text:"Инициалы, фамилия: «И. И. Иванов»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.22 ГОСТ Р 7.0.97-2016: расшифровка подписи — ИНИЦИАЛЫ, ФАМИЛИЯ."},
-{text:"Фамилия, инициалы: «Иванов И. И.»",correct:false,feedback:"❌ Ошибка!",detailed:"По п. 5.22 ГОСТ — ИНИЦИАЛЫ, ФАМИЛИЯ. Порядок «Иванов И. И.» — для адресата."},
-{text:"Только фамилия",correct:false,feedback:"❌ Ошибка!",detailed:"Без инициалов подпись не идентифицирует должностное лицо."}]},
-{question:"Когда регистрируется исходящий документ?",type:"choice",options:[
-{text:"В день подписания (отправления)",correct:true,feedback:"✅ Верно!",detailed:"П. 4.6 Методических рекомендаций ВНИИДАД: в день подписания/отправления."},
-{text:"До подписания руководителем",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация до подписания недопустима."},
-{text:"Через 3 дня после отправления",correct:false,feedback:"❌ Ошибка!",detailed:"Задержка регистрации нарушает контроль."}]},
-{question:"Как связать документы в СЭД?",type:"choice",options:[
-{text:"Создать связь «ответ на» между входящим и исходящим",correct:true,feedback:"✅ Верно!",detailed:"В СЭД создаётся явная связь между входящим и исходящим."},
-{text:"Ничего не делать",correct:false,feedback:"❌ Ошибка!",detailed:"Без связи в СЭД документы формально не связаны."},
-{text:"Достаточно ссылки в тексте",correct:false,feedback:"❌ Ошибка!",detailed:"Нужны и ссылка в тексте, и связь в СЭД."}]}
+{text:"Инициалы, фамилия: «И. И. Иванов»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.22 ГОСТ Р 7.0.97-2016: ИНИЦИАЛЫ, ФАМИЛИЯ."},
+{text:"Фамилия, инициалы: «Иванов И. И.»",correct:false,feedback:"❌ Ошибка!",detailed:"По п. 5.22 ГОСТ — ИНИЦИАЛЫ, ФАМИЛИЯ."},
+{text:"Только фамилия",correct:false,feedback:"❌ Ошибка!",detailed:"Без инициалов подпись не идентифицирует лицо."}]},
+{question:"🔀 Что должно быть в письме-ответе? (несколько правильных)",type:"multi",options:[
+{text:"Ссылка на номер и дату входящего документа",correct:true,feedback:"✅ Верно! Реквизит 12 обязателен."},
+{text:"Заголовок к тексту",correct:true,feedback:"✅ Верно! Реквизит 13."},
+{text:"Копия входящего письма в приложении",correct:false,feedback:"❌ Ошибка! Копия не нужна, только ссылка."},
+{text:"Отметка об исполнителе (ФИО, телефон)",correct:true,feedback:"✅ Верно! Реквизит 32."},
+{text:"Гриф секретности",correct:false,feedback:"❌ Ошибка! Гриф секретности — только для конфиденциальных документов."}]}
 ]},
 {title:"📋 Кейс 4: Приказ по личному составу",source:"Отдел кадров подготовил приказ о приёме сотрудника. Приказ подписан. Требуется зарегистрировать и подшить.",timeLimit:240,docType:"order",steps:[
 {question:"На каком бланке оформляется приказ по личному составу?",type:"choice",options:[
@@ -219,12 +268,19 @@ const cases=[
 {text:"На любом бланке организации",correct:false,feedback:"❌ Ошибка!",detailed:"Вид бланка должен соответствовать виду документа."},
 {text:"На бланке письма",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк письма — для писем."}]},
 {question:"Как нумеруются приказы по личному составу?",type:"choice",options:[
-{text:"Отдельной нумерацией, часто с индексом «л/с»",correct:true,feedback:"✅ Верно!",detailed:"Приказы по личному составу нумеруются ОТДЕЛЬНО (например, № 45-л/с)."},
-{text:"В общем журнале с приказами по основной деятельности",correct:false,feedback:"❌ Ошибка!",detailed:"Смешение нумерации недопустимо — разные сроки хранения."},
+{text:"Отдельной нумерацией, часто с индексом «л/с»",correct:true,feedback:"✅ Верно!",detailed:"Приказы по личному составу нумеруются ОТДЕЛЬНО."},
+{text:"В общем журнале с приказами по основной деятельности",correct:false,feedback:"❌ Ошибка!",detailed:"Смешение нумерации недопустимо."},
 {text:"По алфавиту фамилий сотрудников",correct:false,feedback:"❌ Ошибка!",detailed:"Нумерация хронологическая."}]},
+{question:"🔢 Расставьте этапы работы с приказом о приёме в правильном порядке:",type:"order",items:[
+{text:"Подписание приказа руководителем",correct:1},
+{text:"Регистрация приказа в день подписания",correct:2},
+{text:"Ознакомление работника с приказом под роспись",correct:3},
+{text:"Внесение записи в трудовую книжку",correct:4},
+{text:"Подшивка приказа в дело по номенклатуре",correct:5}
+],feedback:"✅ Верный порядок!",detailed:"Правильно: подписание → регистрация → ознакомление → запись в трудовую → подшивка в дело."},
 {question:"Когда регистрируется приказ?",type:"choice",options:[
 {text:"В день подписания",correct:true,feedback:"✅ Верно!",detailed:"Приказ регистрируется в день подписания."},
-{text:"В течение 3 дней после подписания",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — срок ознакомления работника, не регистрации."},
+{text:"В течение 3 дней после подписания",correct:false,feedback:"❌ Ошибка!",detailed:"3 дня — срок ознакомления работника."},
 {text:"После ознакомления сотрудника под роспись",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала регистрация, затем ознакомление."}]},
 {question:"В какое дело подшивается приказ?",type:"choice",options:[
 {text:"В дело «Приказы по личному составу» (75 лет до 2003, 50 лет с 2003)",correct:true,feedback:"✅ Верно!",detailed:"Приказ Росархива № 236: 75 лет (до 2003), 50 лет (с 2003)."},
@@ -233,39 +289,49 @@ const cases=[
 ]},
 {title:"📨 Кейс 5: Обращение гражданина",source:"В администрацию поступило письменное обращение гражданина с жалобой на некачественный ремонт дороги. Адресовано главе, доставлено почтой.",timeLimit:300,docType:"appeal",steps:[
 {question:"В какой срок зарегистрировать обращение?",type:"choice",options:[
-{text:"В течение 3 дней с момента поступления",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: в течение 3 дней со дня поступления."},
+{text:"В течение 3 дней с момента поступления",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: в течение 3 дней."},
 {text:"В течение 7 дней",correct:false,feedback:"❌ Ошибка!",detailed:"7 дней — срок перенаправления."},
 {text:"Можно не регистрировать",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация обязательна."}]},
-{question:"Какие данные внести в карточку обращения?",type:"choice",options:[
-{text:"ФИО, почтовый адрес, категория вопроса, краткое содержание",correct:true,feedback:"✅ Верно!",detailed:"Карточка содержит: ФИО, адрес, категорию, краткое содержание."},
-{text:"Только ФИО и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Без адреса невозможно направить ответ."},
-{text:"Только краткое содержание",correct:false,feedback:"❌ Ошибка!",detailed:"Обезличенное обращение не рассматривается (ст. 11 ФЗ-59)."}]},
+{question:"🔀 Какие данные обязательны в карточке обращения? (несколько правильных)",type:"multi",options:[
+{text:"ФИО заявителя",correct:true,feedback:"✅ Верно!"},
+{text:"Почтовый адрес для ответа",correct:true,feedback:"✅ Верно!"},
+{text:"Категория вопроса",correct:true,feedback:"✅ Верно!"},
+{text:"Краткое содержание",correct:true,feedback:"✅ Верно!"},
+{text:"Номер паспорта заявителя",correct:false,feedback:"❌ Ошибка! Паспортные данные не обязательны для регистрации."}
+]},
 {question:"Какой срок рассмотрения обращения?",type:"choice",options:[
 {text:"30 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 12 ФЗ-59: 30 дней со дня РЕГИСТРАЦИИ."},
-{text:"30 дней со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок — со дня регистрации, а не поступления."},
+{text:"30 дней со дня поступления",correct:false,feedback:"❌ Ошибка!",detailed:"Срок — со дня регистрации."},
 {text:"15 дней",correct:false,feedback:"❌ Ошибка!",detailed:"Общий срок — 30 дней."}]},
+{question:"🔍 Найдите ошибку в обращении гражданина:",type:"finderror",document:"<div class='doc-mockup'><div class='meta'><span>Главе администрации<br>Иванов И. И.</span><span>от 01.12.2026</span></div><p><strong>ЖАЛОБА</strong></p><p>Прошу разобраться с качеством ремонта дороги.</p><p style='font-size:11px'>От: Смирновой Анны Александровны,<br>ул. Дорожная, 5, кв. 10</p><div class='sign'><span>Заявитель</span><span class='line'></span><span class='dec'>Смирнова А. А.</span></div></div>",errorDescription:"Расшифровка подписи заявителя: фамилия перед инициалами",correctAnswer:"sign",options:[
+{text:"Ошибка: в расшифровке подписи фамилия перед инициалами (должно быть «А. А. Смирнова»)",correct:true,feedback:"✅ Верно! По ГОСТ Р 7.0.97-2016 п. 5.22 — инициалы перед фамилией."},
+{text:"Ошибок нет",correct:false,feedback:"❌ Ошибка! В подписи должен быть порядок «И. И. Иванов», а не «Иванов И. И.»."},
+{text:"Ошибка: не указан телефон",correct:false,feedback:"❌ Ошибка! Телефон желателен, но не обязателен."}]},
 {question:"Как направить ответ гражданину?",type:"choice",options:[
-{text:"По почтовому адресу, указанному в обращении",correct:true,feedback:"✅ Верно!",detailed:"Ст. 10 ФЗ-59: по адресу, указанному в обращении."},
-{text:"По электронной почте, если гражданин просил почтой",correct:false,feedback:"❌ Ошибка!",detailed:"Ответ — способом, соответствующим просьбе заявителя."},
-{text:"Не направлять, обращение закрыто",correct:false,feedback:"❌ Ошибка!",detailed:"По ст. 12 ФЗ-59 ответ ОБЯЗАТЕЛЕН."}]},
-{question:"Что сделать в СЭД после направления ответа?",type:"choice",options:[
-{text:"Закрыть обращение с указанием результата рассмотрения",correct:true,feedback:"✅ Верно!",detailed:"Обращение закрывается с указанием результата. Хранится 5 лет."},
-{text:"Оставить открытым",correct:false,feedback:"❌ Ошибка!",detailed:"Открытое обращение искажает статистику."},
-{text:"Удалить из СЭД",correct:false,feedback:"❌ Ошибка!",detailed:"Удаление нарушает учёт."}]}
+{text:"По почтовому адресу, указанному в обращении",correct:true,feedback:"✅ Верно!",detailed:"Ст. 10 ФЗ-59."},
+{text:"По электронной почте, если гражданин просил почтой",correct:false,feedback:"❌ Ошибка!",detailed:"Ответ — способом, соответствующим просьбе."},
+{text:"Не направлять, обращение закрыто",correct:false,feedback:"❌ Ошибка!",detailed:"По ст. 12 ФЗ-59 ответ ОБЯЗАТЕЛЕН."}]}
 ]},
 {title:"🗂️ Кейс 6: Формирование дел",source:"Закончился календарный год. Нужно сформировать исполненные документы в дела по номенклатуре и подготовить отбор для экспертизы ценности.",timeLimit:300,docType:"filing",steps:[
 {question:"С чего начать формирование дел?",type:"choice",options:[
-{text:"Проверить, что все исполненные документы подшиты в дела согласно номенклатуре",correct:true,feedback:"✅ Верно!",detailed:"Первый шаг — проверка полноты подшивки по номенклатуре."},
-{text:"Сразу уничтожить документы с истёкшими сроками",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение — последний этап, после акта ЭПК."},
+{text:"Проверить, что все исполненные документы подшиты в дела согласно номенклатуре",correct:true,feedback:"✅ Верно!",detailed:"Первый шаг — проверка полноты подшивки."},
+{text:"Сразу уничтожить документы с истёкшими сроками",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение — последний этап."},
 {text:"Передать все документы в архив",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала формирование дел."}]},
+{question:"🔢 Расставьте этапы формирования дел в правильном порядке:",type:"order",items:[
+{text:"Проверка полноты подшивки документов по номенклатуре",correct:1},
+{text:"Систематизация документов внутри дела",correct:2},
+{text:"Оформление обложки дела",correct:3},
+{text:"Передача дел в архив организации",correct:4},
+{text:"Экспертиза ценности и отбор к уничтожению",correct:5}
+],feedback:"✅ Верный порядок!",detailed:"Правильно: проверка → систематизация → обложка → архив → экспертиза ценности."},
 {question:"Как систематизировать документы внутри дела?",type:"choice",options:[
-{text:"По хронологии, номерам или алфавиту — в зависимости от вида дела",correct:true,feedback:"✅ Верно!",detailed:"Принцип зависит от вида дела и закрепляется в номенклатуре."},
+{text:"По хронологии, номерам или алфавиту — в зависимости от вида дела",correct:true,feedback:"✅ Верно!",detailed:"Принцип зависит от вида дела."},
 {text:"В произвольном порядке",correct:false,feedback:"❌ Ошибка!",detailed:"Произвольный порядок недопустим."},
 {text:"Всегда только по алфавиту",correct:false,feedback:"❌ Ошибка!",detailed:"Алфавит — не универсальный принцип."}]},
 {question:"Где хранятся документы со сроками до 10 лет включительно?",type:"choice",options:[
-{text:"В структурных подразделениях, по истечении срока — к уничтожению",correct:true,feedback:"✅ Верно!",detailed:"Приказ Росархива № 236: до 10 лет — в подразделениях, затем к уничтожению."},
+{text:"В структурных подразделениях, по истечении срока — к уничтожению",correct:true,feedback:"✅ Верно!",detailed:"Приказ Росархива № 236."},
 {text:"Сразу передаются в государственный архив",correct:false,feedback:"❌ Ошибка!",detailed:"В госархив — только постоянного хранения."},
-{text:"Хранятся у секретаря бессрочно",correct:false,feedback:"❌ Ошибка!",detailed:"Бессрочное хранение временных документов нарушает требования."}]},
+{text:"Хранятся у секретаря бессрочно",correct:false,feedback:"❌ Ошибка!",detailed:"Бессрочное хранение нарушает требования."}]},
 {question:"Что необходимо для уничтожения документов?",type:"choice",options:[
 {text:"Акт о выделении к уничтожению, утверждённый ЭПК",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение — только по утверждённому акту ЭПК."},
 {text:"Решение руководителя без акта",correct:false,feedback:"❌ Ошибка!",detailed:"Без акта ЭПК уничтожение незаконно."},
@@ -276,44 +342,56 @@ const cases=[
 {text:"Статус электронной подписи: валидность сертификата, срок действия, отсутствие отзыва",correct:true,feedback:"✅ Верно!",detailed:"Средствами СЭД проверяется статус УКЭП."},
 {text:"Содержание документа",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала — проверка подписи."},
 {text:"Распечатать документ",correct:false,feedback:"❌ Ошибка!",detailed:"Распечатка лишает документ юридической силы ЭП."}]},
-{question:"Какие реквизиты обязательны для электронного документа?",type:"choice",options:[
-{text:"Дата, регистрационный номер, подпись с расшифровкой (инициалы, фамилия)",correct:true,feedback:"✅ Верно!",detailed:"Электронный документ содержит обязательные реквизиты по ГОСТ Р 7.0.97-2016."},
-{text:"Только текст",correct:false,feedback:"❌ Ошибка!",detailed:"Без даты, номера и подписи документ не имеет юридической силы."},
-{text:"Только подпись",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает даты и регистрационного номера."}]},
+{question:"🔀 Какие реквизиты обязательны для электронного документа? (несколько правильных)",type:"multi",options:[
+{text:"Дата документа",correct:true,feedback:"✅ Верно!"},
+{text:"Регистрационный номер",correct:true,feedback:"✅ Верно!"},
+{text:"Электронная подпись",correct:true,feedback:"✅ Верно!"},
+{text:"Расшифровка подписи (инициалы, фамилия)",correct:true,feedback:"✅ Верно!"},
+{text:"Печать организации",correct:false,feedback:"❌ Ошибка! Печать не требуется для электронных документов."}
+]},
 {question:"Если подпись валидна и реквизиты в порядке?",type:"choice",options:[
-{text:"Зарегистрировать в СЭД, присвоив входящий номер",correct:true,feedback:"✅ Верно!",detailed:"Документ регистрируется в СЭД с входящим номером."},
-{text:"Распечатать и зарегистрировать как бумажный",correct:false,feedback:"❌ Ошибка!",detailed:"Электронный документ регистрируется в электронном виде."},
+{text:"Зарегистрировать в СЭД, присвоив входящий номер",correct:true,feedback:"✅ Верно!",detailed:"Документ регистрируется в СЭД."},
+{text:"Распечатать и зарегистрировать как бумажный",correct:false,feedback:"❌ Ошибка!",detailed:"Электронный документ — в электронном виде."},
 {text:"Отправить обратно отправителю",correct:false,feedback:"❌ Ошибка!",detailed:"Валидный документ принимается."}]},
 {question:"Что делать, если подпись недействительна?",type:"choice",options:[
-{text:"Сформировать уведомление об отказе в регистрации с конкретной причиной",correct:true,feedback:"✅ Верно!",detailed:"Формируется уведомление об отказе с указанием причины."},
+{text:"Сформировать уведомление об отказе в регистрации с конкретной причиной",correct:true,feedback:"✅ Верно!",detailed:"Формируется уведомление об отказе."},
 {text:"Зарегистрировать, но с пометкой",correct:false,feedback:"❌ Ошибка!",detailed:"Документ с недействительной ЭП не регистрируется."},
 {text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Проблема требует оформления отказа."}]}
 ]},
 {title:"🔒 Кейс 8: Документ с грифом ДСП",source:"В канцелярию поступил документ с грифом «Для служебного пользования» (ДСП). Требуется правильно его обработать и обеспечить сохранность.",timeLimit:240,docType:"confidential",steps:[
 {question:"Где размещается гриф ограничения доступа (реквизит 29)?",type:"choice",options:[
-{text:"В правом верхнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.29 ГОСТ Р 7.0.97-2016: в правом верхнем углу."},
+{text:"В правом верхнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.29 ГОСТ Р 7.0.97-2016."},
 {text:"В центре первого листа",correct:false,feedback:"❌ Ошибка!",detailed:"По ГОСТ — правый верхний угол."},
 {text:"На оборотной стороне",correct:false,feedback:"❌ Ошибка!",detailed:"Гриф должен быть виден на лицевой стороне."}]},
+{question:"🔍 Найдите ошибку в оформлении грифа ДСП:",type:"finderror",document:"<div class='doc-mockup'><div class='header'>АДМИНИСТРАЦИЯ РАЙОНА</div><div style='text-align:center;margin:20px 0;border:2px solid #7c2d12;padding:5px;font-weight:bold'>ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ</div><div class='meta'><span>Исх. № 321-ДСП<br>от 02.12.2026</span></div><p>Текст документа...</p></div>",errorDescription:"Гриф ДСП расположен в центре, а должен быть в правом верхнем углу",correctAnswer:"position",options:[
+{text:"Ошибка: гриф в центре (должен быть в правом верхнем углу)",correct:true,feedback:"✅ Верно! По п. 5.29 ГОСТ — правый верхний угол."},
+{text:"Ошибок нет",correct:false,feedback:"❌ Ошибка! Гриф должен быть в ПРАВОМ ВЕРХНЕМ углу."},
+{text:"Ошибка: не указано основание засекречивания",correct:false,feedback:"❌ Ошибка! Основание желательно, но главное — правильное расположение."}]},
 {question:"Как регистрируется документ ДСП?",type:"choice",options:[
-{text:"В отдельном журнале (картотеке) с ограниченным доступом",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП регистрируются в отдельном журнале или СЭД с ограниченным доступом."},
+{text:"В отдельном журнале (картотеке) с ограниченным доступом",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП — в отдельном журнале."},
 {text:"В общем журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Регистрация в общем журнале нарушает режим ДСП."},
 {text:"Без регистрации",correct:false,feedback:"❌ Ошибка!",detailed:"Все документы подлежат регистрации."}]},
 {question:"Где хранится документ ДСП?",type:"choice",options:[
-{text:"В сейфе или запираемом металлическом шкафу",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП хранятся в сейфах/запираемых шкафах."},
+{text:"В сейфе или запираемом металлическом шкафу",correct:true,feedback:"✅ Верно!",detailed:"Документы ДСП — в сейфах/запираемых шкафах."},
 {text:"На рабочем столе исполнителя",correct:false,feedback:"❌ Ошибка!",detailed:"Хранение в открытом месте нарушает режим."},
 {text:"В открытом общем архиве",correct:false,feedback:"❌ Ошибка!",detailed:"Общий архив без ограниченного доступа не подходит."}]},
 {question:"Как передавать документ ДСП исполнителю?",type:"choice",options:[
-{text:"Под роспись в журнале учёта (или через защищённый канал СЭД)",correct:true,feedback:"✅ Верно!",detailed:"Передача фиксируется под роспись. По незащищённым каналам — запрещено."},
+{text:"Под роспись в журнале учёта (или через защищённый канал СЭД)",correct:true,feedback:"✅ Верно!",detailed:"Передача фиксируется под роспись."},
 {text:"Просто положить на стол",correct:false,feedback:"❌ Ошибка!",detailed:"Без фиксации движения невозможно установить местонахождение."},
 {text:"Сканировать и разослать всем по email",correct:false,feedback:"❌ Ошибка!",detailed:"Рассылка ДСП по открытым каналам — грубое нарушение."}]}
 ]},
 {title:"📝 Кейс 9: Протокол совещания",source:"Проведено совещание у главы администрации. Требуется оформить протокол и разослать его.",timeLimit:300,docType:"protocol",steps:[
 {question:"Какие реквизиты обязательны для протокола?",type:"choice",options:[
-{text:"Дата, номер, место, повестка дня, «СЛУШАЛИ», «ПОСТАНОВИЛИ», подписи председателя и секретаря",correct:true,feedback:"✅ Верно!",detailed:"Протокол содержит все перечисленные реквизиты с расшифровкой подписей «И. И. Иванов»."},
+{text:"Дата, номер, место, повестка дня, «СЛУШАЛИ», «ПОСТАНОВИЛИ», подписи председателя и секретаря",correct:true,feedback:"✅ Верно!",detailed:"Протокол содержит все перечисленные реквизиты."},
 {text:"Только дата и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол — формализованный документ."},
-{text:"Дата, текст и подпись руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает повестки, частей «СЛУШАЛИ/ПОСТАНОВИЛИ» и подписи секретаря."}]},
+{text:"Дата, текст и подпись руководителя",correct:false,feedback:"❌ Ошибка!",detailed:"Не хватает повестки и подписи секретаря."}]},
+{question:"📝 Заполните пропуски в протоколе:",type:"fill",document:"<div class='doc-mockup'><div class='header'>ПРОТОКОЛ<br>совещания у главы администрации</div><div class='meta'><span>от 02.12.2026 № ___(1)___</span><span>г. Районный</span></div><p><strong>Председатель:</strong> ___(2)___<br><strong>Секретарь:</strong> А. А. Сидорова</p><p><strong>СЛУШАЛИ:</strong> Сидорова С. С. о ходе реализации программы.</p><p><strong>___(3)___:</strong> Утвердить отчёт.</p></div>",blanks:[
+{answer:"15",alternatives:["15"]},
+{answer:"И. И. Иванов",alternatives:["Иванов И. И.","И.И. Иванов"]},
+{answer:"ПОСТАНОВИЛИ",alternatives:["постановили","ПОСТАНОВИЛИ"]}
+],feedback:"✅ Отлично!",detailed:"Правильно: (1) номер протокола, (2) председатель — инициалы перед фамилией, (3) «ПОСТАНОВИЛИ»."},
 {question:"Как оформляется часть «ПОСТАНОВИЛИ»?",type:"choice",options:[
-{text:"С указанием решения, исполнителя и срока",correct:true,feedback:"✅ Верно!",detailed:"В решениях указываются: что поручено, кому, срок, отметка о контроле."},
+{text:"С указанием решения, исполнителя и срока",correct:true,feedback:"✅ Верно!",detailed:"В решениях указываются: что, кому, срок."},
 {text:"Только констатация факта",correct:false,feedback:"❌ Ошибка!",detailed:"Решение без исполнителя и срока неисполнимо."},
 {text:"Устно, без фиксации",correct:false,feedback:"❌ Ошибка!",detailed:"Все решения фиксируются письменно."}]},
 {question:"Кому рассылается протокол?",type:"choice",options:[
@@ -321,53 +399,68 @@ const cases=[
 {text:"Только председателю совещания",correct:false,feedback:"❌ Ошибка!",detailed:"Исполнители должны получить свои поручения."},
 {text:"Всем сотрудникам организации",correct:false,feedback:"❌ Ошибка!",detailed:"Рассылка «всем» нарушает принцип адресности."}]},
 {question:"Где хранится протокол?",type:"choice",options:[
-{text:"В деле «Протоколы совещаний» по номенклатуре (обычно 5 лет)",correct:true,feedback:"✅ Верно!",detailed:"Протоколы подшиваются в дело по номенклатуре. Срок — обычно 5 лет."},
+{text:"В деле «Протоколы совещаний» по номенклатуре (обычно 5 лет)",correct:true,feedback:"✅ Верно!",detailed:"Протоколы подшиваются в дело по номенклатуре."},
 {text:"У секретаря в ящике стола",correct:false,feedback:"❌ Ошибка!",detailed:"Документы подшиваются в дела."},
 {text:"Уничтожается после исполнения решений",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол хранится установленный срок."}]}
 ]},
 {title:"🔄 Кейс 10: Перенаправление обращения",source:"Поступило обращение гражданина по вопросу, не входящему в компетенцию администрации. Требуется перенаправить его в компетентный орган.",timeLimit:240,docType:"redirect",steps:[
 {question:"В какой срок перенаправить обращение?",type:"choice",options:[
-{text:"В течение 7 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: в течение 7 дней со дня регистрации."},
+{text:"В течение 7 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: в течение 7 дней."},
 {text:"В течение 30 дней",correct:false,feedback:"❌ Ошибка!",detailed:"30 дней — срок рассмотрения."},
 {text:"Срока нет, можно когда удобно",correct:false,feedback:"❌ Ошибка!",detailed:"Нарушение 7-дневного срока — основание для жалобы."}]},
 {question:"Нужно ли уведомлять гражданина о перенаправлении?",type:"choice",options:[
 {text:"Да, обязательно, по адресу из обращения",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: о перенаправлении заявитель уведомляется."},
 {text:"Нет, это внутренняя процедура",correct:false,feedback:"❌ Ошибка!",detailed:"Уведомление заявителя — прямое требование закона."},
 {text:"Только если он позвонит",correct:false,feedback:"❌ Ошибка!",detailed:"Уведомление направляется主动."}]},
-{question:"Что приложить к сопроводительному письму?",type:"choice",options:[
-{text:"Копию обращения и приложений + ссылку на № и дату",correct:true,feedback:"✅ Верно!",detailed:"Пересылается копия обращения с приложениями и реквизит 12."},
-{text:"Только устное сообщение",correct:false,feedback:"❌ Ошибка!",detailed:"Пересылка без копий невозможна."},
-{text:"Текст обращения без реквизитов",correct:false,feedback:"❌ Ошибка!",detailed:"Принимающему органу нужны реквизиты."}]},
+{question:"🔀 Что должно быть в сопроводительном письме о перенаправлении? (несколько правильных)",type:"multi",options:[
+{text:"Ссылка на регистрационный номер и дату обращения",correct:true,feedback:"✅ Верно! Реквизит 12."},
+{text:"Копия обращения с приложениями",correct:true,feedback:"✅ Верно!"},
+{text:"Причина перенаправления (не в компетенции)",correct:true,feedback:"✅ Верно!"},
+{text:"Оригинал обращения",correct:false,feedback:"❌ Ошибка! Пересылается копия, оригинал остаётся."},
+{text:"Резолюция руководителя",correct:false,feedback:"❌ Ошибка! Резолюция не пересылается."}
+]},
 {question:"Как отразить перенаправление в СЭД?",type:"choice",options:[
-{text:"Отметка о перенаправлении + связь с исходящим письмом, закрыть с результатом",correct:true,feedback:"✅ Верно!",detailed:"В карточке фиксируется: куда, когда, каким исходящим. Обращение закрывается."},
+{text:"Отметка о перенаправлении + связь с исходящим письмом, закрыть с результатом",correct:true,feedback:"✅ Верно!",detailed:"В карточке фиксируется: куда, когда, каким исходящим."},
 {text:"Просто удалить карточку",correct:false,feedback:"❌ Ошибка!",detailed:"Удаление нарушает учёт."},
 {text:"Оставить открытым навсегда",correct:false,feedback:"❌ Ошибка!",detailed:"Обращение должно быть закрыто."}]}
 ]},
 {title:"🗑️ Кейс 11: Уничтожение документов",source:"Истекли сроки хранения ряда дел. Требуется провести экспертизу ценности и уничтожить документы, не подлежащие хранению.",timeLimit:300,docType:"destruction",steps:[
 {question:"Кто проводит экспертизу ценности документов?",type:"choice",options:[
-{text:"Экспертно-проверочная комиссия (ЭПК) организации",correct:true,feedback:"✅ Верно!",detailed:"Экспертизу проводит ЭПК — коллегиальный орган (Приказ Росархива № 236)."},
+{text:"Экспертно-проверочная комиссия (ЭПК) организации",correct:true,feedback:"✅ Верно!",detailed:"Экспертизу проводит ЭПК."},
 {text:"Руководитель единолично",correct:false,feedback:"❌ Ошибка!",detailed:"Решения принимаются коллегиально ЭПК."},
 {text:"Секретарь самостоятельно",correct:false,feedback:"❌ Ошибка!",detailed:"Секретарь не обладает полномочиями."}]},
+{question:"🔢 Расставьте этапы уничтожения документов в правильном порядке:",type:"order",items:[
+{text:"Отбор дел с истёкшими сроками хранения",correct:1},
+{text:"Составление акта о выделении к уничтожению",correct:2},
+{text:"Рассмотрение акта экспертно-проверочной комиссией (ЭПК)",correct:3},
+{text:"Утверждение акта руководителем",correct:4},
+{text:"Физическое уничтожение документов (шредер/переработка)",correct:5}
+],feedback:"✅ Верный порядок!",detailed:"Правильно: отбор → акт → ЭПК → утверждение → уничтожение."},
 {question:"Какой документ составляется для уничтожения?",type:"choice",options:[
-{text:"Акт о выделении к уничтожению документов, не подлежащих хранению",correct:true,feedback:"✅ Верно!",detailed:"Составляется акт установленной формы, утверждается руководителем после ЭПК."},
-{text:"Приказ об уничтожении без акта",correct:false,feedback:"❌ Ошибка!",detailed:"Приказ издаётся во исполнение акта, но первичный документ — акт."},
+{text:"Акт о выделении к уничтожению документов, не подлежащих хранению",correct:true,feedback:"✅ Верно!",detailed:"Составляется акт установленной формы."},
+{text:"Приказ об уничтожении без акта",correct:false,feedback:"❌ Ошибка!",detailed:"Приказ издаётся во исполнение акта."},
 {text:"Служебная записка",correct:false,feedback:"❌ Ошибка!",detailed:"Для уничтожения требуется акт."}]},
 {question:"Какие документы НЕЛЬЗЯ уничтожать?",type:"choice",options:[
-{text:"Постоянного хранения, по личному составу и не прошедшие экспертизу",correct:true,feedback:"✅ Верно!",detailed:"Нельзя уничтожать: постоянного хранения, по личному составу, с неистёкшим сроком, без акта ЭПК."},
+{text:"Постоянного хранения, по личному составу и не прошедшие экспертизу",correct:true,feedback:"✅ Верно!",detailed:"Нельзя уничтожать: постоянного хранения, по личному составу, с неистёкшим сроком."},
 {text:"Нельзя только документы текущего года",correct:false,feedback:"❌ Ошибка!",detailed:"Запрет шире."},
 {text:"Все документы можно уничтожать через 5 лет",correct:false,feedback:"❌ Ошибка!",detailed:"Сроки хранения различаются."}]},
 {question:"Как правильно уничтожить документы?",type:"choice",options:[
-{text:"Измельчение (шредер) или передача специализированной организации, с оформлением",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение способом, исключающим восстановление, с оформлением."},
+{text:"Измельчение (шредер) или передача специализированной организации, с оформлением",correct:true,feedback:"✅ Верно!",detailed:"Уничтожение способом, исключающим восстановление."},
 {text:"Выбросить в контейнер для макулатуры",correct:false,feedback:"❌ Ошибка!",detailed:"Документы могут содержать персональные данные."},
 {text:"Отдать на дачу сотрудникам",correct:false,feedback:"❌ Ошибка!",detailed:"Это утечка информации."}]}
 ]},
 {title:"📄 Кейс 12: Служебная записка",source:"Начальник отдела пишет служебную записку главе администрации о необходимости закупки оборудования.",timeLimit:240,docType:"memo",steps:[
 {question:"На каком бланке оформляется служебная записка?",type:"choice",options:[
-{text:"На бланке структурного подразделения (внутренний документ)",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка — внутренний документ, на бланке подразделения."},
+{text:"На бланке структурного подразделения (внутренний документ)",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка — внутренний документ."},
 {text:"На бланке письма организации",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк письма — для внешних документов."},
 {text:"На чистом листе без реквизитов",correct:false,feedback:"❌ Ошибка!",detailed:"Служебная записка — официальный документ."}]},
+{question:"📝 Заполните пропуски в служебной записке:",type:"fill",document:"<div class='doc-mockup'><div class='header'>ОТДЕЛ ЭКОНОМИЧЕСКОГО РАЗВИТИЯ<br>СЛУЖЕБНАЯ ЗАПИСКА</div><div class='meta'><span>от 02.12.2026 № 12</span></div><p>___(1)___ администрации<br>муниципального района<br>___(2)___</p><p><strong>О закупке оборудования</strong></p><p>Прошу рассмотреть вопрос о закупке 5 компьютеров.</p><div class='sign'><span>Начальник отдела</span><span class='line'></span><span class='dec'>___(3)___</span></div></div>",blanks:[
+{answer:"Главе",alternatives:["главе","ГЛАВЕ"]},
+{answer:"Иванову И. И.",alternatives:["И. И. Иванову","Иванову И.И."]},
+{answer:"С. С. Сидоров",alternatives:["Сидоров С. С.","С.С. Сидоров","С. С.Сидоров"]}
+],feedback:"✅ Отлично!",detailed:"Правильно: (1) «Главе» — дательный падеж, (2) «Иванову И. И.» — адресат в дательном падеже, (3) «С. С. Сидоров» — инициалы перед фамилией."},
 {question:"Как правильно оформить адресата служебной записки?",type:"choice",options:[
-{text:"Должность и ФИО в ДАТЕЛЬНОМ падеже: «Главе администрации Иванову И. И.»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.11 ГОСТ Р 7.0.97-2016: адресат в дательном падеже. У адресата фамилия может стоять перед инициалами."},
+{text:"Должность и ФИО в ДАТЕЛЬНОМ падеже: «Главе администрации Иванову И. И.»",correct:true,feedback:"✅ Верно!",detailed:"П. 5.11 ГОСТ Р 7.0.97-2016: адресат в дательном падеже."},
 {text:"В именительном падеже: «Глава администрации Иванов И. И.»",correct:false,feedback:"❌ Ошибка!",detailed:"Адресат — в дательном падеже."},
 {text:"Только фамилия без должности",correct:false,feedback:"❌ Ошибка!",detailed:"Без должности адресат не определён."}]},
 {question:"Какие реквизиты обязательны?",type:"choice",options:[
@@ -396,41 +489,115 @@ destruction:`<div class="doc-mockup"><div class="header">АКТ<br>о выдел
 memo:`<div class="doc-mockup"><div class="header">ОТДЕЛ ЭКОНОМИЧЕСКОГО РАЗВИТИЯ<br>СЛУЖЕБНАЯ ЗАПИСКА</div><div class="meta"><span>от 02.12.2026 № 12</span><span>На 1 л.</span></div><p>Главе администрации<br>муниципального района<br>Иванову И. И.</p><p><strong>О закупке оборудования</strong></p><p>В связи с износом компьютерной техники (срок эксплуатации более 5 лет) прошу рассмотреть вопрос о закупке 5 компьютеров для отдела. Ориентировочная стоимость — 250 000 руб.</p><div class="sign"><span>Начальник отдела</span><span class="line"></span><span class="dec">С. С. Сидоров</span></div></div>`
 };
 
-let currentTimer=null,timeLeft=0,examMode=false;
-let sessionStartTime=null,sessionTimerInterval=null;
+let currentTimer=null,timeLeft=0,examMode=false,currentMode='trainer';
+let sessionStartTime=null,sessionTimerInterval=null,examTotalTimer=null,examTimeLeft=3600;
 let studentInfo={name:'',group:'',email:''};
 let caseTimes=[];
 let caseResults=[];
 let currentCaseIndex=0;
-let progress=JSON.parse(localStorage.getItem('trenazherProgress5')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let progress=JSON.parse(localStorage.getItem('trenazherProgress6')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let shuffledCases=null;
+
+function selectMode(mode){
+currentMode=mode;
+document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+document.getElementById(mode==='trainer'?'modeTrainer':'modeExam').classList.add('selected');
+checkStartReady();
+}
+
+function checkStartReady(){
+const name=document.getElementById('studentName').value.trim();
+const group=document.getElementById('studentGroup').value.trim();
+const email=document.getElementById('studentEmail').value.trim();
+document.getElementById('startBtn').disabled=!(name&&group&&email&&currentMode);
+}
+
+['studentName','studentGroup','studentEmail'].forEach(id=>{
+document.getElementById(id).addEventListener('input',checkStartReady);
+});
+
+function shuffleArray(arr){
+const a=[...arr];
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
 
 function startTraining(){
 const name=document.getElementById('studentName').value.trim();
 const group=document.getElementById('studentGroup').value.trim();
 const email=document.getElementById('studentEmail').value.trim();
-if(!name||!group||!email){alert('Пожалуйста, заполните ФИО, группу и email!');return;}
+if(!name||!group||!email){alert('Пожалуйста, заполните все обязательные поля!');return;}
 if(!email.includes('@')){alert('Пожалуйста, введите корректный email!');return;}
+if(!currentMode){alert('Пожалуйста, выберите режим!');return;}
+
 studentInfo={name,group,email};
+examMode=currentMode==='exam';
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
+
+if(examMode){
+examTimeLeft=3600;
+if(!confirm('⚠️ РЕЖИМ ЭКЗАМЕНА:\n\n• Время на каждый кейс в 2 раза меньше\n• Общий таймер: 60 минут\n• Без подсказок и образцов документов\n• Случайный порядок вопросов\n• Результат только в конце\n\nНачать экзамен?'))return;
+}
+
 document.getElementById('startScreen').classList.add('hidden');
 document.getElementById('mainContent').classList.remove('hidden');
 document.getElementById('sessionTimerBox').style.display='block';
+document.getElementById('progressBarContainer').style.display='block';
 sessionTimerInterval=setInterval(updateSessionTimer,1000);
-buildMenu();
+
+if(examMode){
+examTotalTimer=setInterval(()=>{
+examTimeLeft--;
+const t=document.getElementById('sessionTimer');
+if(t)t.textContent=`⏱ Экзамен: ${formatTime(examTimeLeft)}`;
+if(examTimeLeft<=300&&t)t.classList.add('exam-timer');
+if(examTimeLeft<=0){
+clearInterval(examTotalTimer);
+alert('⏰ Время экзамена вышло!');
+showFinalReport();
+}
+},1000);
+
+window.onbeforeunload=function(e){
+e.preventDefault();
+e.returnValue='Вы уверены, что хотите покинуть экзамен? Прогресс будет потерян!';
+return e.returnValue;
+};
+}
+
+if(examMode){
+shuffledCases=cases.map((c,i)=>({...c,originalIndex:i,steps:shuffleArray(c.steps)}));
+buildMenu(shuffledCases);
 showCase(0);
+}else{
+buildMenu(cases);
+showCase(0);
+}
 }
 
 function updateSessionTimer(){
 const elapsed=Math.floor((Date.now()-sessionStartTime)/1000);
+if(!examMode){
 document.getElementById('sessionTimer').textContent=formatTime(elapsed);
 }
+updateProgressBar();
+}
 
-function buildMenu(){
+function updateProgressBar(){
+const completed=caseResults.filter(r=>r!==null).length;
+const percent=(completed/cases.length)*100;
+document.getElementById('progressBarFill').style.width=percent+'%';
+}
+
+function buildMenu(casesList){
 const menu=document.getElementById('menu');
 menu.innerHTML='';
-cases.forEach((c,i)=>{
+casesList.forEach((c,i)=>{
 const btn=document.createElement('button');
 btn.textContent=c.title;
 btn.onclick=()=>showCase(i);
@@ -440,37 +607,87 @@ menu.appendChild(btn);
 
 function showCase(index){
 currentCaseIndex=index;
+const casesList=examMode?shuffledCases:cases;
+const c=casesList[index];
 document.querySelectorAll('.menu button').forEach((b,i)=>{b.classList.toggle('active',i===index);});
-const c=cases[index],content=document.getElementById('content');
-timeLeft=c.timeLimit;clearInterval(currentTimer);
+const content=document.getElementById('content');
+timeLeft=examMode?Math.floor(c.timeLimit/2):c.timeLimit;
+clearInterval(currentTimer);
 const caseStartTime=Date.now();
-let html=`<div class="mode-toggle"><input type="checkbox" id="examCheck" ${examMode?'checked':''}><label for="examCheck">🎓 Режим экзамена (без подсказок)</label></div>`;
+
+let html='';
+if(examMode){
+html+=`<div class="exam-warning">🎓 РЕЖИМ ЭКЗАМЕНА: время ограничено, подсказки отключены, результат — только в конце</div>`;
+}
+html+=`<div class="mode-toggle">`;
+if(!examMode){
+html+=`<input type="checkbox" id="examCheck" onchange="toggleExamMode()"><label for="examCheck">🎓 Режим экзамена для этого кейса</label>`;
+}
+html+=`</div>`;
 html+=`<div class="timer" id="timer">⏱ На кейс: ${formatTime(timeLeft)}</div>`;
+if(!examMode){
 html+=`<div class="gost-note">📌 <strong>Памятка:</strong> расшифровка ПОДПИСИ по ГОСТ Р 7.0.97-2016 (п. 5.22) — инициалы ПЕРЕД фамилией: «И. И. Иванов». АДРЕСАТ — в дательном падеже: «Иванову И. И.».</div>`;
+}
 html+=`<div class="case active"><h2>${c.title}</h2>`;
 html+=`<div class="source"><strong>📋 Исходные данные:</strong><br>${c.source}</div>`;
-if(docTemplates[c.docType]){html+=`<div class="doc-preview"><h4>📄 Образец документа (оформление по ГОСТ Р 7.0.97-2016):</h4>${docTemplates[c.docType]}</div>`;}
+if(!examMode&&docTemplates[c.docType]){html+=`<div class="doc-preview"><h4>📄 Образец документа (оформление по ГОСТ Р 7.0.97-2016):</h4>${docTemplates[c.docType]}</div>`;}
 c.steps.forEach((step,si)=>{
 html+=`<div class="step" id="step-${si}"><p>Шаг ${si+1}. ${step.question}`;
-if(step.type==='text'){html+=`<span class="task-type-badge">✍️ Развёрнутый ответ</span>`;}else{html+=`<span class="task-type-badge">✓ Выбор</span>`;}
+if(step.type==='text'){html+=`<span class="task-type-badge">✍️ Развёрнутый ответ</span>`;}
+else if(step.type==='multi'){html+=`<span class="task-type-badge multi">🔀 Несколько ответов</span>`;}
+else if(step.type==='order'){html+=`<span class="task-type-badge order">🔢 Расставить по порядку</span>`;}
+else if(step.type==='fill'){html+=`<span class="task-type-badge fill">📝 Заполнить пропуски</span>`;}
+else if(step.type==='finderror'){html+=`<span class="task-type-badge error">🔍 Найти ошибку</span>`;}
+else{html+=`<span class="task-type-badge">✓ Выбор</span>`;}
 html+=`</p>`;
+
 if(step.type==='text'){
 html+=`<textarea class="text-input" id="text-${si}" placeholder="Введите развёрнутый ответ..."></textarea>`;
+}else if(step.type==='multi'){
+step.options.forEach((opt,oi)=>{html+=`<label><input type="checkbox" name="step-${si}" value="${oi}"> ${opt.text}</label>`;});
+}else if(step.type==='order'){
+const shuffled=shuffleArray(step.items.map((it,i)=>({...it,originalIndex:i})));
+html+=`<p style="font-size:13px;color:#6b7280;margin-bottom:10px">Выберите правильный порядок (1 — первое действие, ${step.items.length} — последнее):</p>`;
+shuffled.forEach((item,ii)=>{
+html+=`<div class="order-item"><span>${item.text}</span><select id="order-${si}-${ii}">`;
+for(let n=1;n<=step.items.length;n++){html+=`<option value="${n}">${n}</option>`;}
+html+=`</select></div>`;
+});
+html+=`<input type="hidden" id="order-shuffled-${si}" value='${JSON.stringify(shuffled)}'>`;
+}else if(step.type==='fill'){
+let docHtml=step.document;
+step.blanks.forEach((blank,bi)=>{
+docHtml=docHtml.replace(`___(${bi+1})___`,`<span class="fill-blank"><input type="text" id="fill-${si}-${bi}" placeholder="${bi+1}"></span>`);
+});
+html+=`<div class="doc-mockup" style="margin:15px auto">${docHtml}</div>`;
+}else if(step.type==='finderror'){
+html+=`<div class="doc-mockup" style="margin:15px auto">${step.document}</div>`;
+html+=`<p style="font-size:13px;color:#6b7280;margin:10px 0"><em>Описание ошибки: ${step.errorDescription}</em></p>`;
+step.options.forEach((opt,oi)=>{html+=`<label><input type="radio" name="step-${si}" value="${oi}"> ${opt.text}</label>`;});
 }else{
 step.options.forEach((opt,oi)=>{html+=`<label><input type="radio" name="step-${si}" value="${oi}"> ${opt.text}</label>`;});
 }
 html+=`<div class="feedback" id="fb-${si}"></div></div>`;
 });
 html+=`<button class="check-btn" onclick="checkAnswers(${index},${caseStartTime})">✔ Проверить ответы</button>`;
-html+=`<button class="exam-btn" onclick="toggleExam()">🎓 ${examMode?'Обычный режим':'Режим экзамена'}</button>`;
+if(!examMode){
 html+=`<button class="reset-btn" onclick="showCase(${index})">🔄 Начать заново</button>`;
+}
 html+=`<div class="result" id="result"></div></div>`;
 content.innerHTML=html;
-document.getElementById('examCheck').onchange=(e)=>{examMode=e.target.checked;};
-currentTimer=setInterval(()=>{timeLeft--;const t=document.getElementById('timer');if(t){t.textContent=`⏱ На кейс: ${formatTime(timeLeft)}`;if(timeLeft<=30)t.classList.add('warning');}if(timeLeft<=0){clearInterval(currentTimer);checkAnswers(index,caseStartTime,true);}},1000);
+
+currentTimer=setInterval(()=>{
+timeLeft--;
+const t=document.getElementById('timer');
+if(t){t.textContent=`⏱ На кейс: ${formatTime(timeLeft)}`;if(timeLeft<=30)t.classList.add('warning');}
+if(timeLeft<=0){clearInterval(currentTimer);checkAnswers(index,caseStartTime,true);}
+},1000);
 }
 
-function toggleExam(){examMode=!examMode;showCase(currentCaseIndex);}
+function toggleExamMode(){
+examMode=document.getElementById('examCheck').checked;
+showCase(currentCaseIndex);
+}
 
 function formatTime(s){const m=Math.floor(s/60),sec=s%60;return `${m}:${sec.toString().padStart(2,'0')}`;}
 
@@ -488,32 +705,84 @@ function checkAnswers(caseIndex,caseStartTime,timeout=false){
 clearInterval(currentTimer);
 const caseTime=Math.floor((Date.now()-caseStartTime)/1000);
 caseTimes[caseIndex]=caseTime;
-const c=cases[caseIndex];let score=0,errors=[],detailedErrors=[];
+const casesList=examMode?shuffledCases:cases;
+const c=casesList[caseIndex];
+let score=0,totalSteps=c.steps.length,errors=[],detailedErrors=[];
+
 c.steps.forEach((step,si)=>{
 const stepEl=document.getElementById(`step-${si}`),fb=document.getElementById(`fb-${si}`);
+
 if(step.type==='text'){
 const text=document.getElementById(`text-${si}`).value.toLowerCase();
 const has=step.keywords.filter(k=>text.includes(k.toLowerCase())).length;
-if(has>=3){stepEl.classList.add('correct');fb.className='feedback show ok';fb.textContent=step.feedback+'\n\n📚 '+step.detailed;score++;playSound('correct');}
-else{stepEl.classList.add('wrong');fb.className='feedback show err';fb.textContent=`❌ Ответ неполный (найдено ${has} из ${step.keywords.length} ключевых элементов).`;errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Развёрнутый ответ неполный',detailed:step.detailed});playSound('wrong');}
+if(has>=3){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=step.feedback+'\n\n📚 '+step.detailed;}score++;playSound('correct');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=`❌ Ответ неполный (найдено ${has} из ${step.keywords.length}).`;}errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Развёрнутый ответ неполный',detailed:step.detailed});playSound('wrong');}
+}else if(step.type==='multi'){
+const selected=Array.from(document.querySelectorAll(`input[name="step-${si}"]:checked`)).map(cb=>parseInt(cb.value));
+const correct=step.options.map((o,i)=>o.correct?i:-1).filter(i=>i>=0);
+const isCorrect=selected.length===correct.length&&selected.every(s=>correct.includes(s));
+if(isCorrect){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent='✅ Верно! Все правильные ответы выбраны.';}score++;playSound('correct');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=`❌ Неверно. Правильные ответы: ${correct.map(i=>step.options[i].text).join('; ')}`;}errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Неверный выбор',detailed:'Правильные: '+correct.map(i=>step.options[i].text).join('; ')});playSound('wrong');}
+}else if(step.type==='order'){
+const shuffled=JSON.parse(document.getElementById(`order-shuffled-${si}`).value);
+const userOrder={};
+shuffled.forEach((item,ii)=>{
+const val=parseInt(document.getElementById(`order-${si}-${ii}`).value);
+userOrder[item.originalIndex]=val;
+});
+let orderCorrect=true;
+shuffled.forEach(item=>{
+if(userOrder[item.originalIndex]!==item.correct)orderCorrect=false;
+});
+if(orderCorrect){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=step.feedback;}score++;playSound('correct');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent='❌ Неверный порядок.';}errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Неверный порядок',detailed:step.detailed});playSound('wrong');}
+}else if(step.type==='fill'){
+let fillCorrect=true;
+step.blanks.forEach((blank,bi)=>{
+const input=document.getElementById(`fill-${si}-${bi}`);
+const val=input.value.trim();
+const isCorrect=val.toLowerCase()===blank.answer.toLowerCase()||(blank.alternatives&&blank.alternatives.some(a=>a.toLowerCase()===val.toLowerCase()));
+if(isCorrect){input.style.background='#d1fae5';input.style.borderColor='#10b981';}
+else{input.style.background='#fee2e2';input.style.borderColor='#ef4444';fillCorrect=false;}
+});
+if(fillCorrect){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=step.feedback;}score++;playSound('correct');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent='❌ Есть ошибки в заполнении пропусков.';}errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Ошибки в заполнении пропусков',detailed:step.detailed});playSound('wrong');}
+}else if(step.type==='finderror'){
+const sel=document.querySelector(`input[name="step-${si}"]:checked`);
+if(!sel){stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent='⚠ Вы не выбрали ответ';}errors.push(`Шаг ${si+1}: пропущен`);playSound('wrong');return;}
+const opt=step.options[parseInt(sel.value)];
+if(opt.correct){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=opt.feedback;}score++;playSound('correct');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=opt.feedback;}errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Выбрано: '+opt.text,detailed:step.detailed});playSound('wrong');}
 }else{
 const sel=document.querySelector(`input[name="step-${si}"]:checked`);
-if(!sel){stepEl.classList.add('wrong');fb.className='feedback show err';fb.textContent='⚠ Вы не выбрали ответ';errors.push(`Шаг ${si+1}: пропущен`);detailedErrors.push({step:si+1,question:step.question,error:'Ответ не выбран',detailed:'Нужно выбрать один из вариантов.'});playSound('wrong');return;}
+if(!sel){stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent='⚠ Вы не выбрали ответ';}errors.push(`Шаг ${si+1}: пропущен`);playSound('wrong');return;}
 const opt=step.options[parseInt(sel.value)];
 if(opt.correct){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}score++;playSound('correct');}
-else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}errors.push(`Шаг ${si+1}: выбрано «${opt.text}»`);detailedErrors.push({step:si+1,question:step.question,error:'Выбрано: '+opt.text,detailed:opt.detailed||'См. пояснение к правильному варианту.'});playSound('wrong');}
+else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}errors.push(`Шаг ${si+1}`);detailedErrors.push({step:si+1,question:step.question,error:'Выбрано: '+opt.text,detailed:opt.detailed||''});playSound('wrong');}
 }
 });
-const percent=Math.round(score/c.steps.length*100);
+
+const percent=Math.round(score/totalSteps*100);
 const timePenalty=timeout?'<br><span style="color:#dc2626">⏰ Время вышло — штраф 20%</span>':'';
 const finalScore=timeout?Math.round(percent*0.8):percent;
-caseResults[caseIndex]={percent:finalScore,score,total:c.steps.length,time:caseTime,timeout};
-progress.score+=finalScore;progress.total+=c.steps.length;progress.correct+=score;
+caseResults[caseIndex]={percent:finalScore,score,total:totalSteps,time:caseTime,timeout};
+progress.score+=finalScore;progress.total+=totalSteps;progress.correct+=score;
 if(!progress.completed.includes(caseIndex)&&finalScore>=70)progress.completed.push(caseIndex);
-localStorage.setItem('trenazherProgress5',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress6',JSON.stringify(progress));
 updateStats();
+
 const result=document.getElementById('result');
 result.className='result show';
+
+if(examMode){
+if(caseIndex<casesList.length-1){
+result.innerHTML=`<h3>✅ Кейс завершён</h3><p>Переход к следующему кейсу...</p><button class="check-btn" onclick="showCase(${caseIndex+1})">➡️ Следующий кейс</button>`;
+setTimeout(()=>showCase(caseIndex+1),1500);
+}else{
+result.innerHTML=`<h3>🏆 Экзамен завершён!</h3><p>Загрузка итогового отчёта...</p>`;
+setTimeout(()=>showFinalReport(),1500);
+}
+}else{
 let badges='';
 if(progress.completed.length>=3)badges+='<div class="badge">🥉 Новичок</div>';
 if(progress.completed.length>=6)badges+='<div class="badge">🥈 Специалист</div>';
@@ -523,19 +792,22 @@ if(percent===100)badges+='<div class="badge">⭐ Идеально!</div>';
 let detailedHtml='';
 if(detailedErrors.length>0){
 detailedHtml=`<h4 style="margin-top:20px;color:#92400e">📚 Подробный разбор ошибок:</h4>`;
-detailedErrors.forEach(e=>{
-detailedHtml+=`<div class="detailed-error"><strong>Шаг ${e.step}:</strong> ${e.question}<br><strong>${e.error}</strong><br><strong>Как правильно:</strong> ${e.detailed}</div>`;
-});
+detailedErrors.forEach(e=>{detailedHtml+=`<div class="detailed-error"><strong>Шаг ${e.step}:</strong> ${e.question}<br><strong>${e.error}</strong><br><strong>Как правильно:</strong> ${e.detailed}</div>`;});
 }
 let nextBtn='';
-if(caseIndex<cases.length-1){
+if(caseIndex<casesList.length-1){
 nextBtn=`<button class="check-btn" style="background:linear-gradient(135deg,#3b82f6,#1e3a8a);margin-left:10px" onclick="showCase(${caseIndex+1})">➡️ Следующий кейс</button>`;
 }else{
 nextBtn=`<button class="check-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);margin-left:10px" onclick="showFinalReport()">🏆 Посмотреть итоговый отчёт</button>`;
 }
-result.innerHTML=`<h3>📊 Результат кейса</h3><div class="score ${finalScore<50?'low':finalScore<80?'mid':''}">${finalScore}%</div><p>Правильных ответов: <strong>${score} из ${c.steps.length}</strong> | Затрачено времени: <strong>${formatTime(caseTime)}</strong>${timePenalty}</p>${badges?'<div class="badges">'+badges+'</div>':''}${detailedHtml}${errors.length===0?'<p style="color:#065f46;margin-top:15px;font-size:16px">🎉 Отличная работа! Ошибок нет!</p>':''}<div style="margin-top:20px">${nextBtn}</div>`;
+result.innerHTML=`<h3>📊 Результат кейса</h3><div class="score ${finalScore<50?'low':finalScore<80?'mid':''}">${finalScore}%</div><p>Правильных ответов: <strong>${score} из ${totalSteps}</strong> | Затрачено времени: <strong>${formatTime(caseTime)}</strong>${timePenalty}</p>${badges?'<div class="badges">'+badges+'</div>':''}${detailedHtml}${errors.length===0?'<p style="color:#065f46;margin-top:15px;font-size:16px">🎉 Отличная работа! Ошибок нет!</p>':''}<div style="margin-top:20px">${nextBtn}</div>`;
+}
+
 document.querySelector('.check-btn').style.display='none';
-document.querySelectorAll('.menu button')[caseIndex].classList.add('completed');
+const menuBtn=document.querySelectorAll('.menu button')[caseIndex];
+if(menuBtn){
+menuBtn.classList.add(finalScore>=70?'completed':'exam-wrong');
+}
 }
 
 function updateStats(){
@@ -543,7 +815,6 @@ document.getElementById('totalScore').textContent=progress.score;
 document.getElementById('completedCases').textContent=`${progress.completed.length}/12`;
 const acc=progress.total>0?Math.round(progress.correct/progress.total*100):0;
 document.getElementById('accuracy').textContent=`${acc}%`;
-progress.completed.forEach(i=>{const b=document.querySelectorAll('.menu button')[i];if(b)b.classList.add('completed');});
 }
 
 function getGrade(percent){
@@ -555,7 +826,10 @@ return{label:'Неудовлетворительно',class:'grade-fail',emoji:'
 
 function showFinalReport(){
 clearInterval(sessionTimerInterval);
-const totalSessionTime=Math.floor((Date.now()-sessionStartTime)/1000);
+if(examTotalTimer)clearInterval(examTotalTimer);
+window.onbeforeunload=null;
+
+const totalSessionTime=examMode?(3600-examTimeLeft):Math.floor((Date.now()-sessionStartTime)/1000);
 let totalScore=0,totalMax=0;
 caseResults.forEach(r=>{if(r){totalScore+=r.score;totalMax+=r.total;}});
 const totalPercent=totalMax>0?Math.round(totalScore/totalMax*100):0;
@@ -566,13 +840,14 @@ const dateStr=now.toLocaleDateString('ru-RU')+' '+now.toLocaleTimeString('ru-RU'
 
 let content=document.getElementById('content');
 let html=`<div class="final-report" id="reportContent">`;
-html+=`<h2>🏆 ИТОГОВЫЙ ОТЧЁТ</h2>`;
+html+=`<h2>🏆 ИТОГОВЫЙ ОТЧЁТ ${examMode?'(ЭКЗАМЕН)':''}</h2>`;
 html+=`<div class="grade-box"><div class="grade">${grade.emoji} ${totalPercent}%</div><div class="grade-label">${grade.label}</div></div>`;
 html+=`<div class="student-info-box">`;
 html+=`<p><strong>👤 Студент:</strong> ${studentInfo.name}</p>`;
 html+=`<p><strong>📚 Группа:</strong> ${studentInfo.group}</p>`;
 html+=`<p><strong>📧 Email:</strong> ${studentInfo.email}</p>`;
 html+=`<p><strong>📅 Дата прохождения:</strong> ${dateStr}</p>`;
+html+=`<p><strong>🎓 Режим:</strong> ${examMode?'Экзамен':'Тренажёр'}</p>`;
 html+=`<p><strong>⏱ Общее время:</strong> ${formatTime(totalSessionTime)}</p>`;
 html+=`<p><strong>✅ Пройдено кейсов:</strong> ${completedCount} из ${cases.length}</p>`;
 html+=`<p><strong>🎯 Правильных ответов:</strong> ${totalScore} из ${totalMax}</p>`;
@@ -580,7 +855,8 @@ html+=`</div>`;
 
 html+=`<h3 style="margin:20px 0 10px;color:#1e3a8a">📋 Детализация по кейсам:</h3>`;
 html+=`<table class="report-table"><thead><tr><th>№</th><th>Кейс</th><th>Результат</th><th>Время</th><th>Оценка</th></tr></thead><tbody>`;
-cases.forEach((c,i)=>{
+const casesList=examMode?shuffledCases:cases;
+casesList.forEach((c,i)=>{
 const r=caseResults[i];
 if(r){
 const g=getGrade(r.percent);
@@ -592,10 +868,8 @@ html+=`<tr><td>${i+1}</td><td>${c.title}</td><td colspan="3" style="color:#9ca3a
 html+=`</tbody></table>`;
 
 html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Этот отчёт сформирован автоматически тренажёром. Студент может скопировать его, скачать в формате Word/PDF или отправить на указанный email.</div>`;
-
 html+=`</div>`;
 
-// Кнопки — вне блока reportContent, чтобы не попали в PDF/Word
 html+=`<div class="export-buttons">`;
 html+=`<button class="export-btn email-btn" onclick="sendEmail()">📧 Отправить на email</button>`;
 html+=`<button class="export-btn word-btn" onclick="downloadWord()">📄 Скачать Word (.doc)</button>`;
@@ -603,64 +877,35 @@ html+=`<button class="export-btn pdf-btn" onclick="downloadPDF()">📕 Скач�
 html+=`<button class="export-btn copy-btn" onclick="copyReport()">📋 Скопировать текст</button>`;
 html+=`<button class="export-btn restart-btn" onclick="restartTraining()">🔄 Пройти заново</button>`;
 html+=`</div>`;
-
 html+=`<div id="emailStatus"></div>`;
 
 content.innerHTML=html;
-
-window.lastReport={studentInfo,dateStr,totalSessionTime,totalPercent,grade,caseResults,cases,totalScore,totalMax};
+window.lastReport={studentInfo,dateStr,totalSessionTime,totalPercent,grade,caseResults,cases:casesList,totalScore,totalMax,mode:examMode?'Экзамен':'Тренажёр'};
 }
 
 function sendEmail(){
 const r=window.lastReport;
 if(!r){alert('Отчёт не сформирован!');return;}
-
-const subject=encodeURIComponent(`Отчёт о прохождении тренажёра — ${r.studentInfo.name}, ${r.studentInfo.group}`);
-
-let body=`Уважаемый преподаватель!\n\n`;
-body+=`Направляю отчёт о прохождении тренажёра «Делопроизводитель PRO 3.0».\n\n`;
-body+=`ФИО студента: ${r.studentInfo.name}\n`;
-body+=`Группа: ${r.studentInfo.group}\n`;
-body+=`Дата прохождения: ${r.dateStr}\n`;
-body+=`Общее время: ${formatTime(r.totalSessionTime)}\n\n`;
-body+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\n`;
-body+=`Оценка: ${r.grade.label} ${r.grade.emoji}\n`;
-body+=`Правильных ответов: ${r.totalScore} из ${r.totalMax}\n`;
-body+=`Пройдено кейсов: ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}\n\n`;
-body+=`ДЕТАЛИЗАЦИЯ ПО КЕЙСАМ:\n`;
-body+=`----------------------------------------\n`;
+const subject=encodeURIComponent(`Отчёт о прохождении тренажёра (${r.mode}) — ${r.studentInfo.name}, ${r.studentInfo.group}`);
+let body=`Уважаемый преподаватель!\n\nНаправляю отчёт о прохождении тренажёра «Делопроизводитель PRO 4.0».\n\n`;
+body+=`ФИО студента: ${r.studentInfo.name}\nГруппа: ${r.studentInfo.group}\nРежим: ${r.mode}\nДата: ${r.dateStr}\nОбщее время: ${formatTime(r.totalSessionTime)}\n\n`;
+body+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\nОценка: ${r.grade.label} ${r.grade.emoji}\nПравильных ответов: ${r.totalScore} из ${r.totalMax}\n\n`;
+body+=`ДЕТАЛИЗАЦИЯ:\n----------------------------------------\n`;
 r.cases.forEach((c,i)=>{
 const res=r.caseResults[i];
-if(res){
-const g=getGrade(res.percent);
-body+=`${i+1}. ${c.title}\n`;
-body+=`   Результат: ${res.percent}% (${res.score}/${res.total})\n`;
-body+=`   Время: ${formatTime(res.time)}${res.timeout?' (время вышло)':''}\n`;
-body+=`   Оценка: ${g.label} ${g.emoji}\n\n`;
-}
+if(res){const g=getGrade(res.percent);body+=`${i+1}. ${c.title}: ${res.percent}% (${res.score}/${res.total}), ${g.label}, время: ${formatTime(res.time)}\n`;}
 });
-body+=`----------------------------------------\n`;
-body+=`Отчёт сформирован автоматически тренажёром.\n`;
-body+=`Дата формирования: ${r.dateStr}\n`;
-
 const mailtoLink=`mailto:${r.studentInfo.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-
 const statusEl=document.getElementById('emailStatus');
-if(statusEl){
-statusEl.innerHTML=`<div class="email-status info">📧 Открываю почтовый клиент для отправки на <strong>${r.studentInfo.email}</strong>...<br>Если окно не открылось — проверьте настройки почтового приложения или скопируйте отчёт вручную.</div>`;
-}
-
+if(statusEl)statusEl.innerHTML=`<div class="email-status info">📧 Открываю почтовый клиент...</div>`;
 window.location.href=mailtoLink;
 }
 
 function downloadWord(){
 const r=window.lastReport;
 if(!r){alert('Отчёт не сформирован!');return;}
-
-// Формируем HTML для Word
 let html=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>`;
-html+=`<head><meta charset='utf-8'><title>Отчёт</title>`;
-html+=`<style>
+html+=`<head><meta charset='utf-8'><title>Отчёт</title><style>
 body{font-family:Calibri,sans-serif;font-size:12pt;color:#333}
 h1{color:#1e3a8a;font-size:18pt;text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px}
 h2{color:#1e3a8a;font-size:14pt;margin-top:20px}
@@ -678,141 +923,76 @@ td{padding:8px;border-bottom:1px solid #ddd}
 .grade-fail{color:#dc2626;font-weight:bold}
 .footer{margin-top:30px;padding-top:10px;border-top:1px solid #ccc;font-size:10pt;color:#666;text-align:center}
 </style></head><body>`;
-
-html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ<br>Тренажёр делопроизводителя PRO 3.0</h1>`;
+html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.0</h1>`;
 html+=`<div class="grade-box"><div class="grade">${r.grade.emoji} ${r.totalPercent}%</div><div class="grade-label">${r.grade.label}</div></div>`;
 html+=`<div class="info-box">`;
 html+=`<p><strong>👤 Студент:</strong> ${r.studentInfo.name}</p>`;
 html+=`<p><strong>📚 Группа:</strong> ${r.studentInfo.group}</p>`;
 html+=`<p><strong>📧 Email:</strong> ${r.studentInfo.email}</p>`;
-html+=`<p><strong>📅 Дата прохождения:</strong> ${r.dateStr}</p>`;
-html+=`<p><strong>⏱ Общее время:</strong> ${formatTime(r.totalSessionTime)}</p>`;
-html+=`<p><strong>✅ Пройдено кейсов:</strong> ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}</p>`;
-html+=`<p><strong>🎯 Правильных ответов:</strong> ${r.totalScore} из ${r.totalMax}</p>`;
+html+=`<p><strong>🎓 Режим:</strong> ${r.mode}</p>`;
+html+=`<p><strong>📅 Дата:</strong> ${r.dateStr}</p>`;
+html+=`<p><strong>⏱ Время:</strong> ${formatTime(r.totalSessionTime)}</p>`;
+html+=`<p><strong>✅ Кейсов:</strong> ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}</p>`;
+html+=`<p><strong>🎯 Правильных:</strong> ${r.totalScore} из ${r.totalMax}</p>`;
 html+=`</div>`;
-
 html+=`<h2>📋 Детализация по кейсам:</h2>`;
 html+=`<table><thead><tr><th>№</th><th>Кейс</th><th>Результат</th><th>Время</th><th>Оценка</th></tr></thead><tbody>`;
 r.cases.forEach((c,i)=>{
 const res=r.caseResults[i];
-if(res){
-const g=getGrade(res.percent);
-html+=`<tr><td>${i+1}</td><td>${c.title}</td><td><strong>${res.percent}%</strong> (${res.score}/${res.total})</td><td>${formatTime(res.time)}${res.timeout?' ⏰':''}</td><td class="${g.class}">${g.emoji} ${g.label}</td></tr>`;
-}
+if(res){const g=getGrade(res.percent);html+=`<tr><td>${i+1}</td><td>${c.title}</td><td><strong>${res.percent}%</strong> (${res.score}/${res.total})</td><td>${formatTime(res.time)}${res.timeout?' ⏰':''}</td><td class="${g.class}">${g.emoji} ${g.label}</td></tr>`;}
 });
 html+=`</tbody></table>`;
-
-html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 3.0»<br>Дата формирования: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
+html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.0»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
 html+=`</body></html>`;
-
-// Создаём Blob и скачиваем
 const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
-a.href=url;
-a.download=`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.doc`;
-document.body.appendChild(a);a.click();document.body.removeChild(a);
-URL.revokeObjectURL(url);
-
+a.href=url;a.download=`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.doc`;
+document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
 const statusEl=document.getElementById('emailStatus');
-if(statusEl){
-statusEl.innerHTML=`<div class="email-status success">✅ Word-документ скачан! Откройте файл в Microsoft Word или LibreOffice.</div>`;
-}
+if(statusEl)statusEl.innerHTML=`<div class="email-status success">✅ Word-документ скачан!</div>`;
 }
 
 function downloadPDF(){
 const r=window.lastReport;
 if(!r){alert('Отчёт не сформирован!');return;}
-
 const element=document.getElementById('reportContent');
-if(!element){alert('Не удалось найти отчёт на странице!');return;}
-
-const opt={
-margin:[10,10,10,10],
-filename:`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`,
-image:{type:'jpeg',quality:0.98},
-html2canvas:{scale:2,useCORS:true},
-jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-pagebreak:{mode:['avoid-all','css','legacy']}
-};
-
+if(!element){alert('Не удалось найти отчёт!');return;}
+const opt={margin:[10,10,10,10],filename:`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`,image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['avoid-all','css','legacy']}};
 const statusEl=document.getElementById('emailStatus');
-if(statusEl){
-statusEl.innerHTML=`<div class="email-status info">📕 Генерирую PDF... Пожалуйста, подождите 2-3 секунды.</div>`;
-}
-
-html2pdf().set(opt).from(element).save().then(()=>{
-if(statusEl){
-statusEl.innerHTML=`<div class="email-status success">✅ PDF-файл скачан! Файл сохранён в папке «Загрузки».</div>`;
-}
-}).catch(err=>{
-if(statusEl){
-statusEl.innerHTML=`<div class="email-status error">❌ Ошибка при создании PDF: ${err.message}. Попробуйте ещё раз.</div>`;
-}
-});
-}
-
-function generateReportText(){
-const r=window.lastReport;
-let text=`ОТЧЁТ О ПРОХОЖДЕНИИ ТРЕНАЖЁРА\n`;
-text+=`========================================\n`;
-text+=`Тренажёр делопроизводителя PRO 3.0\n`;
-text+=`ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236\n`;
-text+=`========================================\n\n`;
-text+=`ФИО студента: ${r.studentInfo.name}\n`;
-text+=`Группа: ${r.studentInfo.group}\n`;
-text+=`Email: ${r.studentInfo.email}\n`;
-text+=`Дата прохождения: ${r.dateStr}\n`;
-text+=`Общее время: ${formatTime(r.totalSessionTime)}\n\n`;
-text+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\n`;
-text+=`Оценка: ${r.grade.label} ${r.grade.emoji}\n`;
-text+=`Правильных ответов: ${r.totalScore} из ${r.totalMax}\n`;
-text+=`Пройдено кейсов: ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}\n\n`;
-text+=`ДЕТАЛИЗАЦИЯ ПО КЕЙСАМ:\n`;
-text+=`----------------------------------------\n`;
-r.cases.forEach((c,i)=>{
-const res=r.caseResults[i];
-if(res){
-const g=getGrade(res.percent);
-text+=`${i+1}. ${c.title}\n`;
-text+=`   Результат: ${res.percent}% (${res.score}/${res.total})\n`;
-text+=`   Время: ${formatTime(res.time)}${res.timeout?' (время вышло)':''}\n`;
-text+=`   Оценка: ${g.label} ${g.emoji}\n\n`;
-}
-});
-text+=`========================================\n`;
-text+=`Отчёт сформирован автоматически тренажёром.\n`;
-text+=`Дата формирования: ${r.dateStr}\n`;
-return text;
+if(statusEl)statusEl.innerHTML=`<div class="email-status info">📕 Генерирую PDF...</div>`;
+html2pdf().set(opt).from(element).save().then(()=>{if(statusEl)statusEl.innerHTML=`<div class="email-status success">✅ PDF скачан!</div>`;}).catch(err=>{if(statusEl)statusEl.innerHTML=`<div class="email-status error">❌ Ошибка: ${err.message}</div>`;});
 }
 
 function copyReport(){
-const text=generateReportText();
-navigator.clipboard.writeText(text).then(()=>{
-const statusEl=document.getElementById('emailStatus');
-if(statusEl){statusEl.innerHTML=`<div class="email-status success">✅ Отчёт скопирован в буфер обмена! Теперь вставьте его куда нужно (Ctrl+V).</div>`;}
-}).catch(()=>{
-const ta=document.createElement('textarea');
-ta.value=text;document.body.appendChild(ta);ta.select();
-document.execCommand('copy');document.body.removeChild(ta);
-const statusEl=document.getElementById('emailStatus');
-if(statusEl){statusEl.innerHTML=`<div class="email-status success">✅ Отчёт скопирован!</div>`;}
-});
+const r=window.lastReport;
+let text=`ОТЧЁТ О ПРОХОЖДЕНИИ ТРЕНАЖЁРА (${r.mode})\n========================================\n`;
+text+=`ФИО: ${r.studentInfo.name}\nГруппа: ${r.studentInfo.group}\nEmail: ${r.studentInfo.email}\nДата: ${r.dateStr}\nВремя: ${formatTime(r.totalSessionTime)}\n\n`;
+text+=`РЕЗУЛЬТАТ: ${r.totalPercent}% | ${r.grade.label} ${r.grade.emoji}\nПравильных: ${r.totalScore} из ${r.totalMax}\n\nДЕТАЛИЗАЦИЯ:\n----------------------------------------\n`;
+r.cases.forEach((c,i)=>{const res=r.caseResults[i];if(res){const g=getGrade(res.percent);text+=`${i+1}. ${c.title}: ${res.percent}% (${res.score}/${res.total}), ${g.label}, ${formatTime(res.time)}\n`;}});
+navigator.clipboard.writeText(text).then(()=>{const s=document.getElementById('emailStatus');if(s)s.innerHTML=`<div class="email-status success">✅ Скопировано!</div>`;}).catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);const s=document.getElementById('emailStatus');if(s)s.innerHTML=`<div class="email-status success">✅ Скопировано!</div>`;});
 }
 
 function restartTraining(){
-if(confirm('Начать тренажёр заново? Текущий прогресс будет сброшен.')){
+if(confirm('Начать заново? Прогресс будет сброшен.')){
 progress={score:0,completed:[],total:0,correct:0};
-localStorage.setItem('trenazherProgress5',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress6',JSON.stringify(progress));
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
 updateStats();
-document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('completed'));
+document.querySelectorAll('.menu button').forEach(b=>{b.classList.remove('completed','exam-wrong');});
 document.getElementById('startScreen').classList.remove('hidden');
 document.getElementById('mainContent').classList.add('hidden');
 document.getElementById('sessionTimerBox').style.display='none';
+document.getElementById('progressBarContainer').style.display='none';
 clearInterval(sessionTimerInterval);
+if(examTotalTimer)clearInterval(examTotalTimer);
+window.onbeforeunload=null;
+examMode=false;
+currentMode='trainer';
+document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
+document.getElementById('startBtn').disabled=true;
 }
 }
 
