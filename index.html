@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр делопроизводителя PRO 4.1</title>
+<title>Тренажёр делопроизводителя PRO 4.2</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
@@ -28,7 +28,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .content{padding:30px;min-height:500px}
 .timer{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:white;padding:12px 24px;border-radius:10px;display:inline-block;margin-bottom:20px;font-weight:bold;font-size:16px;box-shadow:0 4px 12px rgba(30,58,138,0.3)}
 .timer.warning{background:linear-gradient(135deg,#dc2626,#ef4444);animation:pulse 1s infinite}
-.exam-timer-badge{background:linear-gradient(135deg,#dc2626,#991b1b);color:white;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin-left:10px}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .case h2{color:#1e3a8a;margin-bottom:15px;font-size:24px}
 .source{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:20px;border-left:5px solid #f59e0b;margin-bottom:25px;border-radius:8px;line-height:1.6}
@@ -88,7 +87,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .footer{text-align:center;padding:20px;background:#f8fafc;color:#64748b;font-size:13px;border-top:1px solid #e2e8f0}
 .gost-note{background:#e0f2fe;border-left:4px solid #0284c7;padding:10px 14px;border-radius:4px;font-size:12px;margin-bottom:20px;color:#0c4a6e}
 
-/* Экран выбора режима */
 .start-screen{padding:40px 30px}
 .start-screen h2{color:#1e3a8a;text-align:center;margin-bottom:10px;font-size:28px}
 .start-screen .subtitle{text-align:center;color:#6b7280;margin-bottom:30px}
@@ -111,7 +109,6 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .start-btn:disabled{background:#9ca3af;cursor:not-allowed;transform:none}
 .exam-warning-box{background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #f59e0b;padding:15px;border-radius:8px;margin:20px 0;color:#92400e;font-weight:bold;text-align:center}
 
-/* Итоговый отчёт */
 .final-report{padding:30px}
 .final-report h2{color:#1e3a8a;font-size:28px;margin-bottom:20px;text-align:center}
 .final-report .grade-box{text-align:center;padding:25px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:12px;margin-bottom:25px;border:3px solid #f59e0b}
@@ -143,16 +140,11 @@ header p{opacity:0.95;font-size:15px;position:relative}
 .email-status.success{background:#d1fae5;color:#065f46}
 .email-status.error{background:#fee2e2;color:#991b1b}
 .email-status.info{background:#dbeafe;color:#1e3a8a}
-
-/* Подробная детализация */
 .case-detail{background:white;border:1px solid #e5e7eb;border-radius:8px;padding:15px;margin-bottom:15px}
 .case-detail h4{color:#1e3a8a;margin-bottom:10px;font-size:15px}
-.case-detail .case-score{font-weight:bold;font-size:14px;margin-bottom:8px}
 .problem-list{list-style:none;padding:0;margin:10px 0}
 .problem-list li{padding:8px 12px;margin-bottom:6px;background:#fee2e2;border-left:3px solid #ef4444;border-radius:4px;font-size:13px}
 .problem-list li.ok{background:#d1fae5;border-left-color:#10b981}
-.problem-tag{display:inline-block;background:#ef4444;color:white;padding:2px 8px;border-radius:10px;font-size:11px;margin-left:5px}
-.problem-tag.ok{background:#10b981}
 .doc-type-tag{display:inline-block;background:#3b82f6;color:white;padding:2px 8px;border-radius:10px;font-size:11px;margin-right:5px}
 .weakness-box{background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:15px;margin-top:20px}
 .weakness-box h4{color:#92400e;margin-bottom:10px}
@@ -163,15 +155,13 @@ header p{opacity:0.95;font-size:15px;position:relative}
 body{background:white;padding:0}
 .container{box-shadow:none}
 .export-buttons,.menu,.timer{display:none!important}
-.report-table{page-break-inside:auto}
-.report-table tr{page-break-inside:avoid}
 }
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<h1>🎮 Тренажёр делопроизводителя PRO 4.1</h1>
+<h1>🎮 Тренажёр делопроизводителя PRO 4.2</h1>
 <p>12 кейсов по ГОСТ Р 7.0.97-2016, ФЗ-59 и Приказу Росархива № 236 (актуально на 2026 г.)</p>
 <div class="stats">
 <div class="stat-box"><strong id="totalScore">0</strong><span>Баллов</span></div>
@@ -221,10 +211,10 @@ body{background:white;padding:0}
 <input type="text" id="studentName" placeholder="Иванов Иван Иванович">
 <label for="studentGroup">Группа *</label>
 <input type="text" id="studentGroup" placeholder="ДП-2026">
-<label for="studentEmail" id="emailLabel">Email для отправки отчёта</label>
+<label for="studentEmail">Email (необязательно, для отправки отчёта)</label>
 <input type="email" id="studentEmail" placeholder="student@example.com">
 <button class="start-btn" id="startBtn" onclick="startTraining()" disabled>🚀 Начать</button>
-<p style="text-align:center;margin-top:10px;font-size:12px;color:#6b7280" id="formNote">* Обязательные поля. Сначала выберите режим.</p>
+<p style="text-align:center;margin-top:10px;font-size:12px;color:#6b7280" id="formNote">* Обязательные поля: ФИО и группа. Сначала выберите режим.</p>
 </div>
 </div>
 
@@ -233,12 +223,12 @@ body{background:white;padding:0}
 <div class="content" id="content"></div>
 </div>
 
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.1 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.2 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
 </div>
 
 <script>
 const cases=[
-{title:"📥 Кейс 1: Входящее письмо",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:150,docType:"incoming",docTypeName:"Входящее письмо",steps:[
+{title:"📥 Кейс 1: Входящее письмо",source:"В канцелярию администрации поступило письмо от регионального министерства с пометкой «Срочно». Требование — в 3-дневный срок представить информацию. Письмо адресовано главе, доставлено на бумаге утром в понедельник.",timeLimit:240,docType:"incoming",docTypeName:"Входящее письмо",steps:[
 {question:"Что вы делаете в первую очередь?",type:"choice",options:[
 {text:"Вскрываю конверт, проверяю адресность и комплектность",correct:true,feedback:"✅ Верно!",detailed:"Согласно Методическим рекомендациям ВНИИДАД к ГОСТ Р 7.0.97-2016, первичная обработка включает: проверку адресности, целостности упаковки, комплектности приложения."},
 {text:"Сразу регистрирую в журнале входящих",correct:false,feedback:"❌ Ошибка!",detailed:"Нельзя регистрировать без проверки комплектности."},
@@ -262,7 +252,7 @@ const cases=[
 {text:"Проверка целостности упаковки",correct:true,feedback:"✅ Верно!"},
 {text:"Сканирование документа",correct:false,feedback:"❌ Ошибка! Сканирование — после регистрации."}]}
 ]},
-{title:"✍️ Кейс 2: Резолюция",source:"Глава рассмотрел письмо. Требуется оформить резолюцию: поручить начальнику отдела экономического развития подготовить ответ. Документ на контроле.",timeLimit:150,docType:"resolution",docTypeName:"Резолюция",steps:[
+{title:"✍️ Кейс 2: Резолюция",source:"Глава рассмотрел письмо. Требуется оформить резолюцию: поручить начальнику отдела экономического развития подготовить ответ. Документ на контроле.",timeLimit:240,docType:"resolution",docTypeName:"Резолюция",steps:[
 {question:"Где размещается резолюция (реквизит 21)?",type:"choice",options:[
 {text:"В верхней части лицевой стороны первого листа на свободном месте",correct:true,feedback:"✅ Верно!",detailed:"П. 5.21 ГОСТ Р 7.0.97-2016."},
 {text:"Внизу документа под текстом",correct:false,feedback:"❌ Ошибка!",detailed:"Резолюция — в ВЕРХНЕЙ части."},
@@ -285,7 +275,7 @@ const cases=[
 {text:"Исполнитель готовит ответ",correct:4}
 ],feedback:"✅ Верный порядок!",detailed:"Правильный порядок: 1) отметка о контроле, 2) регистрация в СЭД, 3) передача исполнителю, 4) подготовка ответа."}
 ]},
-{title:"📤 Кейс 3: Исходящее письмо",source:"Исполнитель подготовил проект ответа на письмо министерства. Нужно оформить исходящее письмо на бланке администрации.",timeLimit:150,docType:"outgoing",docTypeName:"Исходящее письмо",steps:[
+{title:"📤 Кейс 3: Исходящее письмо",source:"Исполнитель подготовил проект ответа на письмо министерства. Нужно оформить исходящее письмо на бланке администрации.",timeLimit:240,docType:"outgoing",docTypeName:"Исходящее письмо",steps:[
 {question:"Какой бланк выбрать?",type:"choice",options:[
 {text:"Бланк органа власти (администрации)",correct:true,feedback:"✅ Верно!",detailed:"Если подписывает руководитель органа — бланк ОРГАНА."},
 {text:"Бланк структурного подразделения",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк отдела — только если подписывает начальник отдела."},
@@ -311,7 +301,7 @@ const cases=[
 {text:"Отметка об исполнителе (ФИО, телефон)",correct:true,feedback:"✅ Верно! Реквизит 32."},
 {text:"Гриф секретности",correct:false,feedback:"❌ Ошибка! Гриф — только для конфиденциальных документов."}]}
 ]},
-{title:"📋 Кейс 4: Приказ по личному составу",source:"Отдел кадров подготовил приказ о приёме сотрудника. Приказ подписан. Требуется зарегистрировать и подшить.",timeLimit:150,docType:"order",docTypeName:"Приказ по личному составу",steps:[
+{title:"📋 Кейс 4: Приказ по личному составу",source:"Отдел кадров подготовил приказ о приёме сотрудника. Приказ подписан. Требуется зарегистрировать и подшить.",timeLimit:240,docType:"order",docTypeName:"Приказ по личному составу",steps:[
 {question:"На каком бланке оформляется приказ по личному составу?",type:"choice",options:[
 {text:"На бланке приказа с указанием вида («по личному составу»)",correct:true,feedback:"✅ Верно!",detailed:"ГОСТ Р 7.0.97-2016: отдельный бланк или общий с указанием вида."},
 {text:"На любом бланке организации",correct:false,feedback:"❌ Ошибка!",detailed:"Вид бланка должен соответствовать виду документа."},
@@ -336,7 +326,7 @@ const cases=[
 {text:"В дело «Приказы по основной деятельности»",correct:false,feedback:"❌ Ошибка!",detailed:"Смешение видов недопустимо."},
 {text:"Оставляется в отделе кадров без подшивки",correct:false,feedback:"❌ Ошибка!",detailed:"Все приказы подшиваются в дела."}]}
 ]},
-{title:"📨 Кейс 5: Обращение гражданина",source:"В администрацию поступило письменное обращение гражданина с жалобой на некачественный ремонт дороги. Адресовано главе, доставлено почтой.",timeLimit:150,docType:"appeal",docTypeName:"Обращение гражданина",steps:[
+{title:"📨 Кейс 5: Обращение гражданина",source:"В администрацию поступило письменное обращение гражданина с жалобой на некачественный ремонт дороги. Адресовано главе, доставлено почтой.",timeLimit:240,docType:"appeal",docTypeName:"Обращение гражданина",steps:[
 {question:"В какой срок зарегистрировать обращение?",type:"choice",options:[
 {text:"В течение 3 дней с момента поступления",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: в течение 3 дней."},
 {text:"В течение 7 дней",correct:false,feedback:"❌ Ошибка!",detailed:"7 дней — срок перенаправления."},
@@ -361,7 +351,7 @@ const cases=[
 {text:"По электронной почте, если гражданин просил почтой",correct:false,feedback:"❌ Ошибка!",detailed:"Ответ — способом, соответствующим просьбе."},
 {text:"Не направлять, обращение закрыто",correct:false,feedback:"❌ Ошибка!",detailed:"По ст. 12 ФЗ-59 ответ ОБЯЗАТЕЛЕН."}]}
 ]},
-{title:"🗂️ Кейс 6: Формирование дел",source:"Закончился календарный год. Нужно сформировать исполненные документы в дела по номенклатуре и подготовить отбор для экспертизы ценности.",timeLimit:150,docType:"filing",docTypeName:"Номенклатура дел",steps:[
+{title:"🗂️ Кейс 6: Формирование дел",source:"Закончился календарный год. Нужно сформировать исполненные документы в дела по номенклатуре и подготовить отбор для экспертизы ценности.",timeLimit:240,docType:"filing",docTypeName:"Номенклатура дел",steps:[
 {question:"С чего начать формирование дел?",type:"choice",options:[
 {text:"Проверить, что все исполненные документы подшиты в дела согласно номенклатуре",correct:true,feedback:"✅ Верно!",detailed:"Первый шаг — проверка полноты подшивки."},
 {text:"Сразу уничтожить документы с истёкшими сроками",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение — последний этап."},
@@ -386,7 +376,7 @@ const cases=[
 {text:"Решение руководителя без акта",correct:false,feedback:"❌ Ошибка!",detailed:"Без акта ЭПК уничтожение незаконно."},
 {text:"Выбросить после истечения срока",correct:false,feedback:"❌ Ошибка!",detailed:"Уничтожение проводится установленным способом."}]}
 ]},
-{title:"🔐 Кейс 7: Электронный документ с ЭП",source:"В СЭД по каналу МЭДО поступил электронный документ от другого органа власти, подписанный УКЭП. Требуется принять, проверить и зарегистрировать.",timeLimit:90,docType:"electronic",docTypeName:"Электронный документ",steps:[
+{title:"🔐 Кейс 7: Электронный документ с ЭП",source:"В СЭД по каналу МЭДО поступил электронный документ от другого органа власти, подписанный УКЭП. Требуется принять, проверить и зарегистрировать.",timeLimit:180,docType:"electronic",docTypeName:"Электронный документ",steps:[
 {question:"Что проверить в первую очередь?",type:"choice",options:[
 {text:"Статус электронной подписи: валидность сертификата, срок действия, отсутствие отзыва",correct:true,feedback:"✅ Верно!",detailed:"Средствами СЭД проверяется статус УКЭП."},
 {text:"Содержание документа",correct:false,feedback:"❌ Ошибка!",detailed:"Сначала — проверка подписи."},
@@ -407,7 +397,7 @@ const cases=[
 {text:"Зарегистрировать, но с пометкой",correct:false,feedback:"❌ Ошибка!",detailed:"Документ с недействительной ЭП не регистрируется."},
 {text:"Проигнорировать",correct:false,feedback:"❌ Ошибка!",detailed:"Проблема требует оформления отказа."}]}
 ]},
-{title:"🔒 Кейс 8: Документ с грифом ДСП",source:"В канцелярию поступил документ с грифом «Для служебного пользования» (ДСП). Требуется правильно его обработать и обеспечить сохранность.",timeLimit:90,docType:"confidential",docTypeName:"Документ с грифом ДСП",steps:[
+{title:"🔒 Кейс 8: Документ с грифом ДСП",source:"В канцелярию поступил документ с грифом «Для служебного пользования» (ДСП). Требуется правильно его обработать и обеспечить сохранность.",timeLimit:240,docType:"confidential",docTypeName:"Документ с грифом ДСП",steps:[
 {question:"Где размещается гриф ограничения доступа (реквизит 29)?",type:"choice",options:[
 {text:"В правом верхнем углу лицевой стороны первого листа",correct:true,feedback:"✅ Верно!",detailed:"П. 5.29 ГОСТ Р 7.0.97-2016."},
 {text:"В центре первого листа",correct:false,feedback:"❌ Ошибка!",detailed:"По ГОСТ — правый верхний угол."},
@@ -429,7 +419,7 @@ const cases=[
 {text:"Просто положить на стол",correct:false,feedback:"❌ Ошибка!",detailed:"Без фиксации движения невозможно установить местонахождение."},
 {text:"Сканировать и разослать всем по email",correct:false,feedback:"❌ Ошибка!",detailed:"Рассылка ДСП по открытым каналам — грубое нарушение."}]}
 ]},
-{title:"📝 Кейс 9: Протокол совещания",source:"Проведено совещание у главы администрации. Требуется оформить протокол и разослать его.",timeLimit:150,docType:"protocol",docTypeName:"Протокол совещания",steps:[
+{title:"📝 Кейс 9: Протокол совещания",source:"Проведено совещание у главы администрации. Требуется оформить протокол и разослать его.",timeLimit:240,docType:"protocol",docTypeName:"Протокол совещания",steps:[
 {question:"Какие реквизиты обязательны для протокола?",type:"choice",options:[
 {text:"Дата, номер, место, повестка дня, «СЛУШАЛИ», «ПОСТАНОВИЛИ», подписи председателя и секретаря",correct:true,feedback:"✅ Верно!",detailed:"Протокол содержит все перечисленные реквизиты."},
 {text:"Только дата и текст",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол — формализованный документ."},
@@ -452,7 +442,7 @@ const cases=[
 {text:"У секретаря в ящике стола",correct:false,feedback:"❌ Ошибка!",detailed:"Документы подшиваются в дела."},
 {text:"Уничтожается после исполнения решений",correct:false,feedback:"❌ Ошибка!",detailed:"Протокол хранится установленный срок."}]}
 ]},
-{title:"🔄 Кейс 10: Перенаправление обращения",source:"Поступило обращение гражданина по вопросу, не входящему в компетенцию администрации. Требуется перенаправить его в компетентный орган.",timeLimit:90,docType:"redirect",docTypeName:"Перенаправление обращения",steps:[
+{title:"🔄 Кейс 10: Перенаправление обращения",source:"Поступило обращение гражданина по вопросу, не входящему в компетенцию администрации. Требуется перенаправить его в компетентный орган.",timeLimit:180,docType:"redirect",docTypeName:"Перенаправление обращения",steps:[
 {question:"В какой срок перенаправить обращение?",type:"choice",options:[
 {text:"В течение 7 дней со дня регистрации",correct:true,feedback:"✅ Верно!",detailed:"Ст. 8 ФЗ-59: в течение 7 дней."},
 {text:"В течение 30 дней",correct:false,feedback:"❌ Ошибка!",detailed:"30 дней — срок рассмотрения."},
@@ -473,7 +463,7 @@ const cases=[
 {text:"Просто удалить карточку",correct:false,feedback:"❌ Ошибка!",detailed:"Удаление нарушает учёт."},
 {text:"Оставить открытым навсегда",correct:false,feedback:"❌ Ошибка!",detailed:"Обращение должно быть закрыто."}]}
 ]},
-{title:"🗑️ Кейс 11: Уничтожение документов",source:"Истекли сроки хранения ряда дел. Требуется провести экспертизу ценности и уничтожить документы, не подлежащие хранению.",timeLimit:150,docType:"destruction",docTypeName:"Акт об уничтожении",steps:[
+{title:"🗑️ Кейс 11: Уничтожение документов",source:"Истекли сроки хранения ряда дел. Требуется провести экспертизу ценности и уничтожить документы, не подлежащие хранению.",timeLimit:240,docType:"destruction",docTypeName:"Акт об уничтожении",steps:[
 {question:"Кто проводит экспертизу ценности документов?",type:"choice",options:[
 {text:"Экспертно-проверочная комиссия (ЭПК) организации",correct:true,feedback:"✅ Верно!",detailed:"Экспертизу проводит ЭПК."},
 {text:"Руководитель единолично",correct:false,feedback:"❌ Ошибка!",detailed:"Решения принимаются коллегиально ЭПК."},
@@ -498,7 +488,7 @@ const cases=[
 {text:"Выбросить в контейнер для макулатуры",correct:false,feedback:"❌ Ошибка!",detailed:"Документы могут содержать персональные данные."},
 {text:"Отдать на дачу сотрудникам",correct:false,feedback:"❌ Ошибка!",detailed:"Это утечка информации."}]}
 ]},
-{title:"📄 Кейс 12: Служебная записка",source:"Начальник отдела пишет служебную записку главе администрации о необходимости закупки оборудования.",timeLimit:90,docType:"memo",docTypeName:"Служебная записка",steps:[
+{title:"📄 Кейс 12: Служебная записка",source:"Начальник отдела пишет служебную записку главе администрации о необходимости закупки оборудования.",timeLimit:180,docType:"memo",docTypeName:"Служебная записка",steps:[
 {question:"На каком бланке оформляется служебная записка?",type:"choice",options:[
 {text:"На бланке структурного подразделения (внутренний документ)",correct:true,feedback:"✅ Верно!",detailed:"Служебная записка — внутренний документ."},
 {text:"На бланке письма организации",correct:false,feedback:"❌ Ошибка!",detailed:"Бланк письма — для внешних документов."},
@@ -539,44 +529,28 @@ memo:`<div class="doc-mockup"><div class="header">ОТДЕЛ ЭКОНОМИЧЕ�
 };
 
 let currentTimer=null,timeLeft=0,examMode=false,currentMode='';
-let sessionStartTime=null,sessionTimerInterval=null,examTotalTimer=null,examTimeLeft=1200;
+let sessionStartTime=null,sessionTimerInterval=null,examTotalTimer=null,examTimeLeft=1800;
 let studentInfo={name:'',group:'',email:''};
 let caseTimes=[];
 let caseResults=[];
 let currentCaseIndex=0;
-let progress=JSON.parse(localStorage.getItem('trenazherProgress7')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let progress=JSON.parse(localStorage.getItem('trenazherProgress8')||'{"score":0,"completed":[],"total":0,"correct":0}');
 let shuffledCases=null;
-let caseStepResults=[];
 
 function selectMode(mode){
 currentMode=mode;
 document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('selected'));
 document.getElementById(mode==='trainer'?'modeTrainer':'modeExam').classList.add('selected');
-const emailLabel=document.getElementById('emailLabel');
-const emailInput=document.getElementById('studentEmail');
-const formNote=document.getElementById('formNote');
-if(mode==='exam'){
-emailLabel.innerHTML='Email (необязательно)';
-emailInput.required=false;
-formNote.textContent='* Обязательные поля: ФИО и группа. В режиме экзамена email не требуется.';
-}else{
-emailLabel.innerHTML='Email для отправки отчёта *';
-emailInput.required=true;
-formNote.textContent='* Обязательные поля. Email нужен для отправки отчёта.';
-}
 checkStartReady();
 }
 
 function checkStartReady(){
 const name=document.getElementById('studentName').value.trim();
 const group=document.getElementById('studentGroup').value.trim();
-const email=document.getElementById('studentEmail').value.trim();
-let ready=name&&group&&currentMode;
-if(currentMode==='trainer')ready=ready&&email&&email.includes('@');
-document.getElementById('startBtn').disabled=!ready;
+document.getElementById('startBtn').disabled=!(name&&group&&currentMode);
 }
 
-['studentName','studentGroup','studentEmail'].forEach(id=>{
+['studentName','studentGroup'].forEach(id=>{
 document.getElementById(id).addEventListener('input',checkStartReady);
 });
 
@@ -595,18 +569,16 @@ const group=document.getElementById('studentGroup').value.trim();
 const email=document.getElementById('studentEmail').value.trim();
 if(!name||!group){alert('Пожалуйста, заполните ФИО и группу!');return;}
 if(!currentMode){alert('Пожалуйста, выберите режим!');return;}
-if(currentMode==='trainer'&&(!email||!email.includes('@'))){alert('Пожалуйста, введите корректный email!');return;}
 
 studentInfo={name,group,email};
 examMode=currentMode==='exam';
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
-caseStepResults=new Array(cases.length).fill(null).map(()=>[]);
 
 if(examMode){
-examTimeLeft=1200;
-if(!confirm('⚠️ РЕЖИМ ЭКЗАМЕНА:\n\n• Время на каждый кейс в 2 раза меньше\n• Общий таймер: 20 минут\n• Без подсказок и образцов документов\n• Случайный порядок вопросов\n• Результат только в конце\n• ❌ Нельзя перепройти\n\nНачать экзамен?'))return;
+examTimeLeft=1800;
+if(!confirm('⚠️ РЕЖИМ ЭКЗАМЕНА:\n\n• Время на каждый кейс в 2 раза меньше\n• Общий таймер: 30 минут\n• Без подсказок и образцов документов\n• Случайный порядок вопросов\n• Результат только в конце\n• ❌ Нельзя перепройти\n\nНачать экзамен?'))return;
 }
 
 document.getElementById('startScreen').classList.add('hidden');
@@ -758,12 +730,11 @@ const caseTime=Math.floor((Date.now()-caseStartTime)/1000);
 caseTimes[caseIndex]=caseTime;
 const casesList=examMode?shuffledCases:cases;
 const c=casesList[caseIndex];
-let score=0,totalSteps=c.steps.length,errors=[],detailedErrors=[],stepDetails=[];
+let score=0,totalSteps=c.steps.length,errors=[],stepDetails=[];
 
 c.steps.forEach((step,si)=>{
 const stepEl=document.getElementById(`step-${si}`),fb=document.getElementById(`fb-${si}`);
 let stepCorrect=false;
-let stepError='';
 
 if(step.type==='text'){
 const text=document.getElementById(`text-${si}`).value.toLowerCase();
@@ -814,10 +785,7 @@ const opt=step.options[parseInt(sel.value)];
 if(opt.correct){stepEl.classList.add('correct');if(!examMode){fb.className='feedback show ok';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}score++;stepCorrect=true;playSound('correct');}
 else{stepEl.classList.add('wrong');if(!examMode){fb.className='feedback show err';fb.textContent=opt.feedback+(opt.detailed?'\n\n📚 '+opt.detailed:'');}errors.push(`Шаг ${si+1}`);stepDetails.push({stepNum:si+1,question:step.question,correct:false,error:'Выбрано: '+opt.text,correctAnswer:opt.detailed||'См. правильный вариант',docType:c.docTypeName});playSound('wrong');}
 }
-stepDetails.push({stepNum:si+1,question:step.question,correct:stepCorrect,docType:c.docTypeName});
 });
-
-caseStepResults[caseIndex]=stepDetails;
 
 const percent=Math.round(score/totalSteps*100);
 const timePenalty=timeout?'<br><span style="color:#dc2626">⏰ Время вышло — штраф 20%</span>':'';
@@ -825,7 +793,7 @@ const finalScore=timeout?Math.round(percent*0.8):percent;
 caseResults[caseIndex]={percent:finalScore,score,total:totalSteps,time:caseTime,timeout,stepDetails:stepDetails,docTypeName:c.docTypeName};
 progress.score+=finalScore;progress.total+=totalSteps;progress.correct+=score;
 if(!progress.completed.includes(caseIndex)&&finalScore>=70)progress.completed.push(caseIndex);
-localStorage.setItem('trenazherProgress7',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress8',JSON.stringify(progress));
 updateStats();
 
 const result=document.getElementById('result');
@@ -885,16 +853,14 @@ return{label:'Неудовлетворительно',class:'grade-fail',emoji:'
 
 function analyzeWeaknesses(){
 const docTypeStats={};
-const allSteps=[];
 caseResults.forEach((r,i)=>{
 if(r&&r.stepDetails){
 r.stepDetails.forEach(s=>{
-const dt=s.docType||cases[i].docTypeName||'Неизвестно';
+const dt=s.docType||cases[i].docTypeName||'Документ';
 if(!docTypeStats[dt])docTypeStats[dt]={total:0,correct:0,errors:[]};
 docTypeStats[dt].total++;
 if(s.correct)docTypeStats[dt].correct++;
 else docTypeStats[dt].errors.push({caseTitle:cases[i].title,stepNum:s.stepNum,question:s.question,error:s.error});
-allSteps.push(s);
 });
 }
 });
@@ -906,7 +872,7 @@ if(percent<70){
 weaknesses.push({docType:dt,percent,total:stat.total,correct:stat.correct,errors:stat.errors});
 }
 });
-return {docTypeStats,weaknesses,allSteps};
+return {docTypeStats,weaknesses};
 }
 
 function showFinalReport(){
@@ -914,7 +880,7 @@ clearInterval(sessionTimerInterval);
 if(examTotalTimer)clearInterval(examTotalTimer);
 window.onbeforeunload=null;
 
-const totalSessionTime=examMode?(1200-examTimeLeft):Math.floor((Date.now()-sessionStartTime)/1000);
+const totalSessionTime=examMode?(1800-examTimeLeft):Math.floor((Date.now()-sessionStartTime)/1000);
 let totalScore=0,totalMax=0;
 caseResults.forEach(r=>{if(r){totalScore+=r.score;totalMax+=r.total;}});
 const totalPercent=totalMax>0?Math.round(totalScore/totalMax*100):0;
@@ -940,7 +906,6 @@ html+=`<p><strong>✅ Пройдено кейсов:</strong> ${completedCount} 
 html+=`<p><strong>🎯 Правильных ответов:</strong> ${totalScore} из ${totalMax}</p>`;
 html+=`</div>`;
 
-// Подробная детализация по кейсам
 html+=`<h3 style="margin:25px 0 15px;color:#1e3a8a">📋 Подробная детализация по кейсам:</h3>`;
 html+=`<table class="report-table"><thead><tr><th style="width:5%">№</th><th style="width:30%">Кейс / Документ</th><th style="width:15%">Результат</th><th style="width:10%">Время</th><th style="width:40%">Проблемные шаги</th></tr></thead><tbody>`;
 const casesList=examMode?shuffledCases:cases;
@@ -966,7 +931,6 @@ html+=`<tr><td>${i+1}</td><td>${c.title}</td><td colspan="3" style="color:#9ca3a
 });
 html+=`</tbody></table>`;
 
-// Анализ слабых мест по типам документов
 if(weaknesses.length>0){
 html+=`<div class="weakness-box"><h4>⚠️ Слабые места — типы документов, требующие повторения:</h4><ul>`;
 weaknesses.forEach(w=>{
@@ -980,17 +944,21 @@ html+=`<div class="weakness-box" style="background:#d1fae5;border-color:#10b981"
 html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Этот отчёт сформирован автоматически тренажёром. В таблице указаны конкретные шаги, где допущены ошибки, и типы документов, с которыми у студента проблемы.</div>`;
 html+=`</div>`;
 
-// Кнопки — только для тренажёра
-if(!examMode){
+// Кнопки — Word и PDF для обоих режимов, email и "Пройти заново" только для тренажёра
 html+=`<div class="export-buttons">`;
+if(!examMode&&studentInfo.email){
 html+=`<button class="export-btn email-btn" onclick="sendEmail()">📧 Отправить на email</button>`;
+}
 html+=`<button class="export-btn word-btn" onclick="downloadWord()">📄 Скачать Word (.doc)</button>`;
 html+=`<button class="export-btn pdf-btn" onclick="downloadPDF()">📕 Скачать PDF</button>`;
+if(!examMode){
 html+=`<button class="export-btn copy-btn" onclick="copyReport()">📋 Скопировать текст</button>`;
 html+=`<button class="export-btn restart-btn" onclick="restartTraining()">🔄 Пройти заново</button>`;
+}
 html+=`</div>`;
-}else{
-html+=`<div style="text-align:center;margin-top:25px;padding:20px;background:#fef3c7;border-radius:8px;color:#92400e"><strong>⚠️ Режим экзамена завершён.</strong><br>Результаты зафиксированы. Перепрохождение невозможно.</div>`;
+
+if(examMode){
+html+=`<div style="text-align:center;margin-top:25px;padding:20px;background:#fef3c7;border-radius:8px;color:#92400e"><strong>⚠️ Режим экзамена завершён.</strong><br>Результаты зафиксированы. Перепрохождение невозможно. Сохраните отчёт в формате Word или PDF.</div>`;
 }
 html+=`<div id="emailStatus"></div>`;
 
@@ -1002,7 +970,7 @@ function sendEmail(){
 const r=window.lastReport;
 if(!r){alert('Отчёт не сформирован!');return;}
 const subject=encodeURIComponent(`Отчёт о прохождении тренажёра (${r.mode}) — ${r.studentInfo.name}, ${r.studentInfo.group}`);
-let body=`Уважаемый преподаватель!\n\nНаправляю отчёт о прохождении тренажёра «Делопроизводитель PRO 4.1».\n\n`;
+let body=`Уважаемый преподаватель!\n\nНаправляю отчёт о прохождении тренажёра «Делопроизводитель PRO 4.2».\n\n`;
 body+=`ФИО студента: ${r.studentInfo.name}\nГруппа: ${r.studentInfo.group}\nРежим: ${r.mode}\nДата: ${r.dateStr}\nОбщее время: ${formatTime(r.totalSessionTime)}\n\n`;
 body+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\nОценка: ${r.grade.label} ${r.grade.emoji}\nПравильных ответов: ${r.totalScore} из ${r.totalMax}\n\n`;
 body+=`ДЕТАЛИЗАЦИЯ:\n----------------------------------------\n`;
@@ -1055,7 +1023,7 @@ td{padding:6px;border-bottom:1px solid #ddd;vertical-align:top}
 ul{margin:4px 0;padding-left:15px}
 li{margin-bottom:3px;font-size:10pt}
 </style></head><body>`;
-html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.1</h1>`;
+html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.2</h1>`;
 html+=`<div class="grade-box"><div class="grade">${r.grade.emoji} ${r.totalPercent}%</div><div class="grade-label">${r.grade.label}</div></div>`;
 html+=`<div class="info-box">`;
 html+=`<p><strong>👤 Студент:</strong> ${r.studentInfo.name}</p>`;
@@ -1091,7 +1059,7 @@ html+=`<div class="weakness-box"><h4>⚠️ Слабые места — типы
 r.weaknesses.forEach(w=>{html+=`<li><strong>${w.docType}</strong> — ${w.percent}% правильных (${w.correct} из ${w.total}). Ошибки: ${w.errors.slice(0,3).map(e=>`«${e.error}»`).join('; ')}</li>`;});
 html+=`</ul></div>`;
 }
-html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.1»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
+html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.2»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
 html+=`</body></html>`;
 const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
 const url=URL.createObjectURL(blob);
@@ -1147,11 +1115,10 @@ return;
 }
 if(confirm('Начать заново? Прогресс будет сброшен.')){
 progress={score:0,completed:[],total:0,correct:0};
-localStorage.setItem('trenazherProgress7',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress8',JSON.stringify(progress));
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
-caseStepResults=new Array(cases.length).fill(null).map(()=>[]);
 updateStats();
 document.querySelectorAll('.menu button').forEach(b=>{b.classList.remove('completed','exam-wrong');});
 document.getElementById('startScreen').classList.remove('hidden');
