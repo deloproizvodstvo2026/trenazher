@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тренажёр делопроизводителя PRO 4.2</title>
+<title>Тренажёр делопроизводителя PRO 4.3</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
@@ -161,7 +161,7 @@ body{background:white;padding:0}
 <body>
 <div class="container">
 <header>
-<h1>🎮 Тренажёр делопроизводителя PRO 4.2</h1>
+<h1>🎮 Тренажёр делопроизводителя PRO 4.3</h1>
 <p>12 кейсов по ГОСТ Р 7.0.97-2016, ФЗ-59 и Приказу Росархива № 236 (актуально на 2026 г.)</p>
 <div class="stats">
 <div class="stat-box"><strong id="totalScore">0</strong><span>Баллов</span></div>
@@ -223,7 +223,7 @@ body{background:white;padding:0}
 <div class="content" id="content"></div>
 </div>
 
-<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.2 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
+<div class="footer">© 2026 Тренажёр делопроизводителя PRO 4.3 | ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>
 </div>
 
 <script>
@@ -534,7 +534,7 @@ let studentInfo={name:'',group:'',email:''};
 let caseTimes=[];
 let caseResults=[];
 let currentCaseIndex=0;
-let progress=JSON.parse(localStorage.getItem('trenazherProgress8')||'{"score":0,"completed":[],"total":0,"correct":0}');
+let progress=JSON.parse(localStorage.getItem('trenazherProgress9')||'{"score":0,"completed":[],"total":0,"correct":0}');
 let shuffledCases=null;
 
 function selectMode(mode){
@@ -793,7 +793,7 @@ const finalScore=timeout?Math.round(percent*0.8):percent;
 caseResults[caseIndex]={percent:finalScore,score,total:totalSteps,time:caseTime,timeout,stepDetails:stepDetails,docTypeName:c.docTypeName};
 progress.score+=finalScore;progress.total+=totalSteps;progress.correct+=score;
 if(!progress.completed.includes(caseIndex)&&finalScore>=70)progress.completed.push(caseIndex);
-localStorage.setItem('trenazherProgress8',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress9',JSON.stringify(progress));
 updateStats();
 
 const result=document.getElementById('result');
@@ -944,21 +944,21 @@ html+=`<div class="weakness-box" style="background:#d1fae5;border-color:#10b981"
 html+=`<div class="teacher-note"><strong>📌 Для преподавателя:</strong> Этот отчёт сформирован автоматически тренажёром. В таблице указаны конкретные шаги, где допущены ошибки, и типы документов, с которыми у студента проблемы.</div>`;
 html+=`</div>`;
 
-// Кнопки — Word и PDF для обоих режимов, email и "Пройти заново" только для тренажёра
+// Кнопки — PDF для обоих режимов, Word/email/копировать/заново только для тренажёра
 html+=`<div class="export-buttons">`;
-if(!examMode&&studentInfo.email){
+html+=`<button class="export-btn pdf-btn" onclick="downloadPDF()">📕 Скачать PDF (нельзя редактировать)</button>`;
+if(!examMode){
+html+=`<button class="export-btn word-btn" onclick="downloadWord()">📄 Скачать Word (.doc)</button>`;
+if(studentInfo.email){
 html+=`<button class="export-btn email-btn" onclick="sendEmail()">📧 Отправить на email</button>`;
 }
-html+=`<button class="export-btn word-btn" onclick="downloadWord()">📄 Скачать Word (.doc)</button>`;
-html+=`<button class="export-btn pdf-btn" onclick="downloadPDF()">📕 Скачать PDF</button>`;
-if(!examMode){
 html+=`<button class="export-btn copy-btn" onclick="copyReport()">📋 Скопировать текст</button>`;
 html+=`<button class="export-btn restart-btn" onclick="restartTraining()">🔄 Пройти заново</button>`;
 }
 html+=`</div>`;
 
 if(examMode){
-html+=`<div style="text-align:center;margin-top:25px;padding:20px;background:#fef3c7;border-radius:8px;color:#92400e"><strong>⚠️ Режим экзамена завершён.</strong><br>Результаты зафиксированы. Перепрохождение невозможно. Сохраните отчёт в формате Word или PDF.</div>`;
+html+=`<div style="text-align:center;margin-top:25px;padding:20px;background:#fef3c7;border-radius:8px;color:#92400e"><strong>⚠️ Режим экзамена завершён.</strong><br>Результаты зафиксированы. Перепрохождение невозможно. Сохраните отчёт в формате PDF.</div>`;
 }
 html+=`<div id="emailStatus"></div>`;
 
@@ -970,7 +970,7 @@ function sendEmail(){
 const r=window.lastReport;
 if(!r){alert('Отчёт не сформирован!');return;}
 const subject=encodeURIComponent(`Отчёт о прохождении тренажёра (${r.mode}) — ${r.studentInfo.name}, ${r.studentInfo.group}`);
-let body=`Уважаемый преподаватель!\n\nНаправляю отчёт о прохождении тренажёра «Делопроизводитель PRO 4.2».\n\n`;
+let body=`Уважаемый преподаватель!\n\nНаправляю отчёт о прохождении тренажёра «Делопроизводитель PRO 4.3».\n\n`;
 body+=`ФИО студента: ${r.studentInfo.name}\nГруппа: ${r.studentInfo.group}\nРежим: ${r.mode}\nДата: ${r.dateStr}\nОбщее время: ${formatTime(r.totalSessionTime)}\n\n`;
 body+=`ИТОГОВЫЙ РЕЗУЛЬТАТ: ${r.totalPercent}%\nОценка: ${r.grade.label} ${r.grade.emoji}\nПравильных ответов: ${r.totalScore} из ${r.totalMax}\n\n`;
 body+=`ДЕТАЛИЗАЦИЯ:\n----------------------------------------\n`;
@@ -1023,7 +1023,7 @@ td{padding:6px;border-bottom:1px solid #ddd;vertical-align:top}
 ul{margin:4px 0;padding-left:15px}
 li{margin-bottom:3px;font-size:10pt}
 </style></head><body>`;
-html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.2</h1>`;
+html+=`<h1>🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.3</h1>`;
 html+=`<div class="grade-box"><div class="grade">${r.grade.emoji} ${r.totalPercent}%</div><div class="grade-label">${r.grade.label}</div></div>`;
 html+=`<div class="info-box">`;
 html+=`<p><strong>👤 Студент:</strong> ${r.studentInfo.name}</p>`;
@@ -1059,7 +1059,7 @@ html+=`<div class="weakness-box"><h4>⚠️ Слабые места — типы
 r.weaknesses.forEach(w=>{html+=`<li><strong>${w.docType}</strong> — ${w.percent}% правильных (${w.correct} из ${w.total}). Ошибки: ${w.errors.slice(0,3).map(e=>`«${e.error}»`).join('; ')}</li>`;});
 html+=`</ul></div>`;
 }
-html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.2»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
+html+=`<div class="footer">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.3»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236</div>`;
 html+=`</body></html>`;
 const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
 const url=URL.createObjectURL(blob);
@@ -1075,10 +1075,71 @@ const r=window.lastReport;
 if(!r){alert('Отчёт не сформирован!');return;}
 const element=document.getElementById('reportContent');
 if(!element){alert('Не удалось найти отчёт!');return;}
-const opt={margin:[8,8,8,8],filename:`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`,image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,logging:false},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}};
+
+// Создаём отдельный контейнер для PDF с правильными стилями
+const pdfContainer=document.createElement('div');
+pdfContainer.style.cssText='font-family:Calibri,sans-serif;font-size:11pt;color:#333;padding:20px;max-width:800px;margin:0 auto;';
+
+let pdfHtml=`<h1 style="color:#1e3a8a;font-size:16pt;text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px">🏆 ИТОГОВЫЙ ОТЧЁТ (${r.mode})<br>Тренажёр делопроизводителя PRO 4.3</h1>`;
+pdfHtml+=`<div style="text-align:center;padding:15px;background:#fef3c7;border:2px solid #f59e0b;border-radius:6px;margin:15px 0"><div style="font-size:28pt;font-weight:bold;color:#92400e">${r.grade.emoji} ${r.totalPercent}%</div><div style="font-size:12pt;color:#78350f">${r.grade.label}</div></div>`;
+pdfHtml+=`<div style="background:#f3f4f6;padding:12px;border-radius:6px;margin:12px 0">`;
+pdfHtml+=`<p style="margin:4px 0"><strong>👤 Студент:</strong> ${r.studentInfo.name}</p>`;
+pdfHtml+=`<p style="margin:4px 0"><strong>📚 Группа:</strong> ${r.studentInfo.group}</p>`;
+if(r.studentInfo.email)pdfHtml+=`<p style="margin:4px 0"><strong>📧 Email:</strong> ${r.studentInfo.email}</p>`;
+pdfHtml+=`<p style="margin:4px 0"><strong>🎓 Режим:</strong> ${r.mode}</p>`;
+pdfHtml+=`<p style="margin:4px 0"><strong>📅 Дата:</strong> ${r.dateStr}</p>`;
+pdfHtml+=`<p style="margin:4px 0"><strong>⏱ Время:</strong> ${formatTime(r.totalSessionTime)}</p>`;
+pdfHtml+=`<p style="margin:4px 0"><strong>✅ Кейсов:</strong> ${r.caseResults.filter(x=>x!==null).length} из ${r.cases.length}</p>`;
+pdfHtml+=`<p style="margin:4px 0"><strong>🎯 Правильных:</strong> ${r.totalScore} из ${r.totalMax}</p>`;
+pdfHtml+=`</div>`;
+pdfHtml+=`<h2 style="color:#1e3a8a;font-size:13pt;margin-top:15px">📋 Подробная детализация по кейсам:</h2>`;
+pdfHtml+=`<table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:10pt"><thead><tr><th style="background:#1e3a8a;color:white;padding:6px;text-align:left">№</th><th style="background:#1e3a8a;color:white;padding:6px;text-align:left">Кейс / Документ</th><th style="background:#1e3a8a;color:white;padding:6px;text-align:left">Результат</th><th style="background:#1e3a8a;color:white;padding:6px;text-align:left">Время</th><th style="background:#1e3a8a;color:white;padding:6px;text-align:left">Проблемные шаги</th></tr></thead><tbody>`;
+r.cases.forEach((c,i)=>{
+const res=r.caseResults[i];
+if(res){
+const g=getGrade(res.percent);
+const wrongSteps=res.stepDetails?res.stepDetails.filter(s=>!s.correct):[];
+let problemsHtml='';
+if(wrongSteps.length>0){
+problemsHtml='<ul style="margin:4px 0;padding-left:15px">';
+wrongSteps.forEach(ws=>{problemsHtml+=`<li style="margin-bottom:3px;font-size:10pt"><strong>Шаг ${ws.stepNum}:</strong> ${ws.error}</li>`;});
+problemsHtml+='</ul>';
+}else{
+problemsHtml='<span style="color:#059669">✓ Ошибок нет</span>';
+}
+pdfHtml+=`<tr><td style="padding:6px;border-bottom:1px solid #ddd">${i+1}</td><td style="padding:6px;border-bottom:1px solid #ddd;vertical-align:top"><strong>${c.title}</strong><br><em>${c.docTypeName||''}</em></td><td style="padding:6px;border-bottom:1px solid #ddd;vertical-align:top" class="${g.class}"><strong>${res.percent}%</strong> (${res.score}/${res.total})<br>${g.emoji} ${g.label}</td><td style="padding:6px;border-bottom:1px solid #ddd">${formatTime(res.time)}${res.timeout?' ⏰':''}</td><td style="padding:6px;border-bottom:1px solid #ddd;vertical-align:top">${problemsHtml}</td></tr>`;
+}
+});
+pdfHtml+=`</tbody></table>`;
+if(r.weaknesses&&r.weaknesses.length>0){
+pdfHtml+=`<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:12px;margin-top:15px"><h4 style="color:#92400e;margin-bottom:8px">⚠️ Слабые места — типы документов, требующие повторения:</h4><ul style="padding-left:18px">`;
+r.weaknesses.forEach(w=>{pdfHtml+=`<li style="margin-bottom:4px;font-size:10pt"><strong>${w.docType}</strong> — ${w.percent}% правильных (${w.correct} из ${w.total}). Ошибки: ${w.errors.slice(0,3).map(e=>`«${e.error}»`).join('; ')}</li>`;});
+pdfHtml+=`</ul></div>`;
+}
+pdfHtml+=`<div style="margin-top:20px;padding-top:8px;border-top:1px solid #ccc;font-size:9pt;color:#666;text-align:center">Отчёт сформирован автоматически тренажёром «Делопроизводитель PRO 4.3»<br>Дата: ${r.dateStr}<br>ГОСТ Р 7.0.97-2016 | ФЗ-59 | Приказ Росархива № 236<br><strong>Этот документ защищён от редактирования.</strong></div>`;
+
+pdfContainer.innerHTML=pdfHtml;
+document.body.appendChild(pdfContainer);
+
+const opt={
+margin:[10,10,10,10],
+filename:`Отчёт_${r.studentInfo.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`,
+image:{type:'jpeg',quality:0.98},
+html2canvas:{scale:2,useCORS:true,logging:false,letterRendering:true},
+jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
+pagebreak:{mode:['avoid-all','css','legacy']}
+};
+
 const statusEl=document.getElementById('emailStatus');
-if(statusEl)statusEl.innerHTML=`<div class="email-status info">📕 Генерирую PDF...</div>`;
-html2pdf().set(opt).from(element).save().then(()=>{if(statusEl)statusEl.innerHTML=`<div class="email-status success">✅ PDF скачан!</div>`;}).catch(err=>{if(statusEl)statusEl.innerHTML=`<div class="email-status error">❌ Ошибка: ${err.message}</div>`;});
+if(statusEl)statusEl.innerHTML=`<div class="email-status info">📕 Генерирую PDF... Пожалуйста, подождите.</div>`;
+
+html2pdf().set(opt).from(pdfContainer).save().then(()=>{
+document.body.removeChild(pdfContainer);
+if(statusEl)statusEl.innerHTML=`<div class="email-status success">✅ PDF скачан! Документ защищён от редактирования.</div>`;
+}).catch(err=>{
+document.body.removeChild(pdfContainer);
+if(statusEl)statusEl.innerHTML=`<div class="email-status error">❌ Ошибка: ${err.message}</div>`;
+});
 }
 
 function copyReport(){
@@ -1115,7 +1176,7 @@ return;
 }
 if(confirm('Начать заново? Прогресс будет сброшен.')){
 progress={score:0,completed:[],total:0,correct:0};
-localStorage.setItem('trenazherProgress8',JSON.stringify(progress));
+localStorage.setItem('trenazherProgress9',JSON.stringify(progress));
 sessionStartTime=Date.now();
 caseTimes=new Array(cases.length).fill(0);
 caseResults=new Array(cases.length).fill(null);
